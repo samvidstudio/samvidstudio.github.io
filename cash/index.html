@@ -64,6 +64,10 @@ input[type=text]{width:100%;background:#111311;border:1px solid rgba(255,255,255
 .btn.o{background:var(--red)}.btn.g{background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--txt)}
 .cta{display:block;text-align:center;margin:26px 0 0;padding:16px;border-radius:16px;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.07);color:var(--txt);text-decoration:none}.cta b{color:var(--lime)}
 footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer a{color:var(--mut)}
+@media(min-width:900px){.wrap,.hd{max-width:1040px}.wrap{padding-left:28px;padding-right:28px}
+.wrap>.seg,.wrap>.day,.wrap>.bal,.wrap>.two,.wrap>.add{float:left;clear:left;width:420px}
+.wrap>:not(.seg):not(.day):not(.bal):not(.two):not(.add):not(footer){margin-left:456px;width:calc(100% - 456px)}
+.wrap>.seg{margin-top:20px}.wrap>footer{clear:both;padding-top:20px}}
 </style>
 </head>
 <body data-tab="cash">

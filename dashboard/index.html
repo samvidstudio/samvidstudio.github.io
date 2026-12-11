@@ -73,6 +73,20 @@ header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-fi
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.acts .btn{width:100%}
 .pro{margin-top:16px;border:1px solid rgba(163,230,53,.4);border-radius:18px;padding:16px;background:rgba(163,230,53,.06)}
 .pro b{font-family:'Plus Jakarta Sans',Inter,sans-serif}.pro p{margin:4px 0 12px;font-size:14px;color:var(--mut)}
+@media(min-width:900px){
+.wrap,.hd{max-width:1180px;padding-left:28px;padding-right:28px}
+.wrap{padding-bottom:60px}
+.hm{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}
+.intro{margin:44px 0 10px}.intro h1{font-size:46px;max-width:780px}.intro p{font-size:18px}
+.st{grid-template-columns:1fr 1fr 1fr}.st button{min-height:96px}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.ctls{display:flex;gap:24px;flex-wrap:wrap}.ctls .ctl{margin-top:12px}
+.ttl{font-size:34px;margin-top:28px}
+.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.kp.big{grid-column:span 2}.kp.big b{font-size:38px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.g2 .cd{margin-top:16px}.g2 .full{grid-column:1/-1}
+.acts{grid-template-columns:repeat(4,1fr)}
+.dn svg{width:170px;height:170px}
+}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#F4F4F0;color:#111311;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 svg text{font-family:Inter,system-ui,sans-serif}
@@ -207,13 +221,13 @@ addEventListener('popstate',e=>{const v=e.state&&e.state.v;if(v==='dash'&&S)dash
 function home(){const last=load();let cashN=0;try{cashN=(JSON.parse(localStorage.getItem('samvid_cash_v1')||'{}').e||[]).length}catch(e){}
  let h=`<div class="intro"><h1>Your data as a <span>dashboard</span> in one tap.</h1><p>Totals, charts and clear insights from Excel, CSV or any list. Free, no sign up.</p></div>`;
  if(last)h+=`<button class="li hi" id="last"><span class="ic">${IC.last}</span><span class="tx"><b>Open last dashboard</b><span>${esc(last.title)}, ${last.rows.length} rows</span></span><span class="ar">&rsaquo;</span></button>`;
- h+=`<div class="lbl">Add your data</div>
+ h+=`<div class="hm"><div><div class="lbl">Add your data</div>
  <button class="li" id="up"><span class="ic">${IC.up}</span><span class="tx"><b>Upload Excel or CSV</b><span>First row should have the headings</span></span><span class="ar">&rsaquo;</span></button>
  <button class="li" id="pb"><span class="ic">${IC.paste}</span><span class="tx"><b>Paste or type a list</b><span>From Google Sheets, Excel or WhatsApp</span></span><span class="ar">&rsaquo;</span></button>
  <div class="pz" id="pz" hidden><p>Copy cells from a sheet and paste here, or type with commas. Keep headings in the first line.</p><textarea id="pt" placeholder="Date, Item, Amount&#10;2026-12-01, Tea, 450&#10;2026-12-01, Snacks, 300&#10;2026-12-02, Tea, 520"></textarea><div class="bar2"><button class="btn" id="pc">Cancel</button><button class="btn pri" id="pm">Make dashboard</button></div></div>`;
  if(cashN)h+=`<button class="li" id="cb"><span class="ic">${IC.cash}</span><span class="tx"><b>Use my Cash Book</b><span>${cashN} entries on this phone</span></span><span class="ar">&rsaquo;</span></button>`;
- h+=`<div class="lbl">Or start from an example</div><div class="st">${STARTERS.map((s,i)=>`<button data-s="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div>
- <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this phone. Nothing is uploaded to Samvid.</p>`;
+ h+=`</div><div><div class="lbl">Or start from an example</div><div class="st">${STARTERS.map((s,i)=>`<button data-s="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div>
+ <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this device. Nothing is uploaded to Samvid.</p></div></div>`;
  app.innerHTML=h;
  const $=id=>document.getElementById(id);
  if(last)$('last').onclick=()=>{S=last;go('dash')};
@@ -227,9 +241,11 @@ function dash(){const G=groups(),st=stats(),se=series(),ins=insights(G,st,se);co
  const nums=types.map((t,i)=>t==='num'?i:-1).filter(i=>i>=0),grp=types.map((t,i)=>t==='cat'||t==='text'?i:-1).filter(i=>i>=0);
  const mN=S.m>=0?head[S.m]:'Entries',gN=S.g>=0?head[S.g]:'';
  let h=`<input class="ttl" id="ttl" value="${esc(S.title)}" aria-label="Dashboard title" maxlength="60"><div class="meta">${S.rows.length} rows, ${head.length} columns${S.src==='sample'?'. Example data, try your own next.':''}</div>`;
+ h+=`<div class="ctls">`;
  if(nums.length>1)h+=`<div class="ctl"><small>Measure</small><div class="chips">${nums.map(i=>`<button data-m="${i}" class="${i===S.m?'on':''}">${esc(head[i])}</button>`).join('')}</div></div>`;
  if(grp.length>1)h+=`<div class="ctl"><small>Group by</small><div class="chips">${grp.map(i=>`<button data-g="${i}" class="${i===S.g?'on':''}">${esc(head[i])}</button>`).join('')}</div></div>`;
  if(S.m>=0)h+=`<div class="ctl"><small>Show</small><div class="chips"><button data-a="sum" class="${S.agg==='sum'?'on':''}">Total</button><button data-a="avg" class="${S.agg==='avg'?'on':''}">Average</button></div></div>`;
+ h+=`</div>`;
  h+=`<div class="kpis">`;
  if(S.m>=0){h+=`<div class="kp big"><small>${S.agg==='avg'?'Average':'Total'} ${esc(mN.toLowerCase())}</small><b>${fm(S.agg==='avg'?st.avg:st.tot)}</b><em>${st.cnt} entries</em></div>
   <div class="kp"><small>${S.agg==='avg'?'Total':'Average'}</small><b>${fm(S.agg==='avg'?st.tot:st.avg)}</b><em>per entry</em></div>
@@ -238,11 +254,12 @@ function dash(){const G=groups(),st=stats(),se=series(),ins=insights(G,st,se);co
   <div class="kp"><small>Lowest entry</small><b>${fm(st.lo?st.lo.v:0)}</b><em>${esc(st.lo?label(st.lo.r):'')}</em></div>`;}
  else h+=`<div class="kp big"><small>Entries</small><b>${st.n}</b><em>No number column found, so we count rows</em></div>`;
  h+=`</div>`;
+ h+=`<div class="g2">`;
  if(ins.length)h+=`<div class="cd"><h3>What this shows</h3><div class="s">Written for you from your data</div><ul class="ins">${ins.map(t=>`<li><i></i><span>${esc(t)}</span></li>`).join('')}</ul></div>`;
  if(S.g>=0&&G.length>1)h+=`<div class="cd"><h3>${S.agg==='avg'?'Average':'Total'} ${esc(mN.toLowerCase())} by ${esc(gN.toLowerCase())}</h3><div class="s">Highest first</div>${bars(G)}</div>`;
  if(se)h+=`<div class="cd"><h3>${esc(mN)} over time</h3><div class="s">${se.monthly?'By month':'By day'}</div>${line(se)}</div>`;
  if(S.g>=0&&G.length>1&&S.agg!=='avg'&&G.every(x=>x.v>=0))h+=`<div class="cd"><h3>Share by ${esc(gN.toLowerCase())}</h3><div class="s">Part of the total</div>${donut(G)}</div>`;
- h+=`<div class="cd"><h3>Your data</h3><div class="s">${S.rows.length>20?'First 20 of '+S.rows.length+' rows':'All rows'}</div><div class="tb"><table><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${S.rows.slice(0,20).map(r=>`<tr>${r.map((c,i)=>`<td class="${types[i]==='num'?'r':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
+ h+=`<div class="cd full"><h3>Your data</h3><div class="s">${S.rows.length>20?'First 20 of '+S.rows.length+' rows':'All rows'}</div><div class="tb"><table><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${S.rows.slice(0,20).map(r=>`<tr>${r.map((c,i)=>`<td class="${types[i]==='num'?'r':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div></div></div>`;
  h+=`<div class="acts"><button class="btn pri" id="pdf">Download PDF</button><button class="btn" id="wa">Share on WhatsApp</button><button class="btn" id="new">New dashboard</button><button class="btn" id="csv">Summary CSV</button></div>
  <div class="pro"><b>Dashboard Maker Pro</b><p>Your logo on reports, no Samvid line, live Google Sheet link that updates by itself, and saved dashboards.</p><a class="btn" href="../pricing/#pro">See Pro</a></div>`;
  app.innerHTML=h;
