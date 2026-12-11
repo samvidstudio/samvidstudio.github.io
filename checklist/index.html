@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free checklist app for any business or daily routine | Samvid Checklist</title>
+<meta name="description" content="Make a checklist for anything in seconds: shop opening, kitchen hygiene, car before a trip, morning routine. Daily score, streak, action plan, PDF and WhatsApp sharing. Free, no signup.">
+<meta name="theme-color" content="#111311">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Samvid">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="canonical" href="https://samvidstudio.com/checklist/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Samvid Checklist","url":"https://samvidstudio.com/checklist/","description":"Free checklist app for any business or daily routine. Daily score, streak, action plan, PDF and WhatsApp sharing.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"creator":{"@type":"Organization","name":"Samvid","url":"https://samvidstudio.com/"}}</script>
+<script src="/stats.js" defer></script>
+<style>
+:root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--lime2:#C8F27A;--txt:#F4F4F0;--mut:#A9ADA6;--warn:#FBBF77;--red:#F87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.hd a.b{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font:800 15px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:2px}
+.hd img{width:28px;height:28px;border-radius:8px}
+.hd nav{margin-left:auto;display:flex;gap:6px}
+.hd nav a{font-size:13px;color:var(--mut);text-decoration:none;padding:6px 8px;border-radius:8px}.hd nav a.on{color:var(--lime)}
+.eyebrow{color:var(--lime2);font-weight:600;font-size:14px;margin:18px 0 4px}
+h1{font-size:28px;line-height:1.15;margin:4px 0 8px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+input[type=text],input[type=time],input[type=date],textarea,select{width:100%;background:#111311;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
+input:focus,textarea:focus{border-color:var(--lime)}
+.search{position:relative}.search input{padding-left:44px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.st b{display:block;font:800 24px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--lime)}.st span{font-size:12px;color:var(--mut)}
+.li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
+.li .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 13px Inter,system-ui,sans-serif;background:rgba(163,230,53,.14);color:var(--lime)}
+.li .ic.done{background:var(--lime);color:#111311}
+.li .tx{flex:1;min-width:0}.li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li span{font-size:13px;color:var(--mut)}
+.li .go{flex:none;color:var(--lime);font-weight:700;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:#111311;border-color:var(--lime)}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:var(--lime);transition:width .25s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.q .t{font-weight:600;margin-bottom:10px;display:flex;gap:8px}
+.crit{flex:none;font-size:11px;font-weight:800;color:#111311;background:var(--warn);border-radius:99px;padding:2px 8px;height:fit-content;margin-top:2px}
+.ans{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ans button{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;font-weight:700;font-size:14px;cursor:pointer}
+.ans button[aria-pressed=true][data-v=y]{background:var(--lime);color:#111311;border-color:var(--lime)}
+.ans button[aria-pressed=true][data-v=p]{background:var(--warn);color:#111311;border-color:var(--warn)}
+.ans button[aria-pressed=true][data-v=n]{background:var(--red);color:#111311;border-color:var(--red)}
+.ans button[aria-pressed=true][data-v=na]{background:#3A3E3A;border-color:#3A3E3A}
+.sec{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:18px 0 0;text-transform:uppercase}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(17,19,17,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border-radius:14px;border:0;font-weight:700;font-size:16px;cursor:pointer}
+.pri{background:var(--lime);color:#111311}.sec2{background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--txt);flex:.55}
+.btn:disabled{opacity:.45}
+.score{text-align:center;padding:22px 16px;border-radius:20px;margin:14px 0;border:1px solid rgba(163,230,53,.45);background:linear-gradient(160deg,rgba(163,230,53,.22),rgba(163,230,53,.04))}
+.score.mid{border-color:rgba(251,191,119,.5);background:linear-gradient(160deg,rgba(251,191,119,.2),rgba(251,191,119,.03))}
+.score.low{border-color:rgba(248,113,113,.5);background:linear-gradient(160deg,rgba(248,113,113,.2),rgba(248,113,113,.03))}
+.score b{display:block;font:800 56px/1 'Plus Jakarta Sans',Inter,sans-serif}
+.score small{display:block;margin-top:8px;color:var(--mut);font-size:14px}
+.flag{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#FECACA;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px}
+.tip{background:rgba(163,230,53,.08);border:1px dashed rgba(163,230,53,.45);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
+.gap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.gap b{display:block;margin-bottom:8px}.gap .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gap input{padding:10px 12px;font-size:15px}
+.acts{display:grid;gap:10px;margin:14px 0}
+.act{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;width:100%;color:var(--txt);text-decoration:none}
+.act b{display:block}.act span{font-size:13px;color:var(--mut)}
+.act i{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(163,230,53,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:8px 4px 0}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
+.chart i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--lime);min-height:3px}
+.ed{display:flex;gap:8px;align-items:center;margin:8px 0}
+.ed input{flex:1}.ed button{flex:none;width:44px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;cursor:pointer;font-weight:800}
+.ed button.c[aria-pressed=true]{background:var(--warn);color:#111311;border-color:var(--warn)}
+.link{background:none;border:0;color:var(--lime);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px}
+.cta{display:block;text-align:center;margin:26px 0 0;padding:16px;border-radius:16px;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.07);color:var(--txt);text-decoration:none}
+.cta b{color:var(--lime)}
+footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer a{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--lime);color:#111311;font-weight:700;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.empty{text-align:center;color:var(--mut);padding:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="hd"><a class="b" href="../"><img src="../logo.png" alt="">SAMVID</a><nav><a href="./" class="on">Checklist</a><a href="../planner/">Fixtures</a><a href="../cv/">CV</a></nav></div></header>
+<main class="wrap" id="app"></main>
+<div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
+<div class="toast" id="toast"></div>
+<script src="library.js"></script>
+<script>
+const KEY='samvid_checks_v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const fmt=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});}catch(e){return d;}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
+let D;try{D=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+if(!D||!D.lists)D={lists:[],runs:[]};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+let V={view:'home'};
+
+/* Library */
+const LIB=CK_LIB.trim().split('\n').map(l=>{const p=l.split('|');return{n:p[0],g:p[1],f:p[2],k:(p[3]+' '+p[0]).toLowerCase(),items:p[4].split(';').map(t=>({t:t.replace(/^!/,''),crit:t.startsWith('!')}))};});
+const GROUPS=[...new Set(LIB.map(x=>x.g))];
+
+/* Universal builder: a starting checklist for anything */
+const MOD={
+ safety:['Safety',['!Fire extinguisher reachable and within date','!Exits and walkways clear','First aid kit stocked','Wires and plugs safe']],
+ clean:['Cleanliness',['Floors and surfaces clean','Bins emptied','Washroom clean and stocked']],
+ people:['People',['Team present on time','Everyone knows today\'s tasks','Uniform or ID worn']],
+ equip:['Equipment',['Equipment switched on and working','Faulty items reported','Tools put back in place']],
+ docs:['Documents',['Licences and permits valid','Today\'s records updated']],
+ customer:['Customer area',['Entrance welcoming and clean','Lights and signage working','Prices or information visible']],
+ money:['Stock and money',['Stock checked','Cash or payments tallied']],
+ food:['Food safety',['!Hands washed before handling food','!Raw and cooked food kept apart','Food covered and labelled','Fridge temperature checked']],
+ vehicle:['Vehicle',['!Brakes working','!Tyres and spare checked','Lights and horn working','Fuel enough','Papers in vehicle']],
+ event:['Event',['!Emergency exits clear','Venue and seating ready','Sound and lights tested','Food and water arranged','Team briefed']],
+ travel:['Travel',['!ID and tickets','Phone, charger and power bank','Money and cards','Medicines','Booking details saved']],
+ home:['Home',['!Gas and heaters off when not in use','Doors and windows locked','Water and power checked']],
+ plan:['Plan',['Goal for this is clear','Steps written down','Time fixed','Done and noted']],
+ kids:['Children',['!Children supervised','Water and snacks','Emergency contact ready']],
+ site:['Site safety',['!Helmets and safety shoes worn','!No open electrical wires','Materials stacked safely']],
+ online:['Online',['Website or page working','Messages answered','Orders or bookings checked']],
+ health:['Health premises',['!Medicines within expiry','!Waste disposed safely','Hands washed between people']]
+};
+const RULES=[[/food|cafe|restaurant|kitchen|bakery|hotel kitchen|dhaba|canteen|catering|tiffin|sweet|juice|tea|chai/,['food','clean','safety','people','money']],
+ [/car|bike|scooter|truck|bus|van|vehicle|taxi|auto|tractor/,['vehicle','docs']],
+ [/wedding|party|event|function|program|concert|exhibition|fair|mela|seminar|conference/,['event','safety','people']],
+ [/trip|travel|tour|holiday|flight|train|journey|trek|camp/,['travel','plan']],
+ [/home|house|flat|room|family|kitchen garden/,['home','clean','plan']],
+ [/kid|child|baby|school trip|picnic/,['kids','plan']],
+ [/construction|site|factory|workshop|plant|warehouse|godown|mill/,['site','safety','equip','people']],
+ [/online|website|instagram|youtube|seller|ecommerce|social/,['online','plan']],
+ [/clinic|hospital|pharmacy|lab|dental|doctor|nursing|medical/,['health','clean','safety','docs']],
+ [/routine|habit|study|exam|diet|morning|night|personal|goal|interview|job/,['plan']]];
+function build(q){const s=q.toLowerCase();let mods=null;for(const[re,m]of RULES)if(re.test(s)){mods=m;break;}
+ if(!mods)mods=['safety','clean','people','equip','customer','docs','money'];
+ const items=[];mods.forEach(k=>MOD[k][1].forEach(t=>items.push({t:t.replace(/^!/,''),crit:t.startsWith('!'),sec:MOD[k][0]})));
+ const nm=q.trim().replace(/\s+/g,' ');return{n:nm.charAt(0).toUpperCase()+nm.slice(1)+(/checklist$/i.test(nm)?'':' checklist'),items,f:'daily'};}
+function search(q){const w=q.toLowerCase().split(/\s+/).filter(x=>x.length>1);if(!w.length)return[];
+ return LIB.map(x=>({x,s:w.reduce((a,t)=>a+(x.k.includes(t)?(x.n.toLowerCase().includes(t)?3:1):0),0)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(r=>r.x);}
+
+/* Scoring */
+function scoreOf(list,ans){let tot=0,got=0,crit=0;list.items.forEach((it,i)=>{const a=ans[i];if(!a||a==='na')return;tot++;got+=a==='y'?1:a==='p'?.5:0;if(it.crit&&a==='n')crit++;});return{pct:tot?Math.round(got/tot*100):0,tot,crit};}
+function runsOf(id){return D.runs.filter(r=>r.listId===id).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.t-b.t);}
+function lastRun(id){const r=runsOf(id);return r[r.length-1];}
+function streak(){const days=new Set(D.runs.map(r=>r.date));let n=0;const d=new Date();if(!days.has(today()))d.setDate(d.getDate()-1);
+ while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(days.has(k)){n++;d.setDate(d.getDate()-1);}else break;}return n;}
+function dueToday(l){const r=lastRun(l.id);if(!r)return true;if(l.f==='once')return false;const days=(new Date(today())-new Date(r.date))/864e5;return l.f==='daily'?days>=1:l.f==='weekly'?days>=7:days>=28;}
+const TIPS=['Small daily checks prevent big problems. Teams that check every day fix issues before customers notice them.','Put your most important checks at the top. People pay most attention to the first few items.','Mark only truly dangerous items as critical, so a red flag always means "act now".','Share today\'s score with your team. People improve what they can see.','Fix one gap today, not all of them. Small steps build the habit.','Same time, same place: checks done at a fixed time become automatic within a few weeks.','A photo of a fixed problem is the best proof. Keep one in your team group.','If an item is always "Not applicable", remove it. Short lists get used.'];
+
+function bar(h){const b=$('#bar');if(!h){b.hidden=true;return;}b.hidden=false;$('#barIn').innerHTML=h;}
+function go(v){clearTimeout(window._qt);V=v;window.scrollTo(0,0);render();}
+function render(){({home,pick,run,result,history,edit})[V.view]();}
+
+function foot(){return'<a class="cta" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20a%20custom%20checklist%20app%20for%20my%20team." target="_blank" rel="noopener"><b>Want this for your team or branches?</b><br><span style="color:var(--mut);font-size:14px">Your logo, your checklists, team reports. Talk to Samvid.</span></a><footer>Built by <a href="../">Samvid</a>. Your checklists stay on this phone.<br>A self-check tool. It does not replace official inspections.</footer>';}
+
+function home(){const a=$('#app');const st=streak();const td=D.runs.filter(r=>r.date===today()).length;
+ const avg=(()=>{const r=D.runs.slice(-10);return r.length?Math.round(r.reduce((s,x)=>s+x.pct,0)/r.length)+'%':'-';})();
+ let h='<div class="eyebrow">Free tool by Samvid</div><h1>'+(D.lists.length?'Today\'s checks':'A checklist for anything.')+'</h1>';
+ if(!D.lists.length)h+='<p class="lead">Type what you want to check. Shop opening, kitchen hygiene, car before a trip, morning routine. Anything.</p>';
+ h+='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9ADA6" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="q" placeholder="What do you want to check?" autocomplete="off"></div>';
+ if(D.lists.length){h+='<div class="stats"><div class="st"><b>'+st+'</b><span>Day streak</span></div><div class="st"><b>'+td+'</b><span>Done today</span></div><div class="st"><b>'+avg+'</b><span>Recent score</span></div></div>';
+  const ls=D.lists.slice().sort((x,y)=>dueToday(y)-dueToday(x));
+  ls.forEach(l=>{const r=lastRun(l.id),due=dueToday(l),doneT=r&&r.date===today();
+   h+='<button class="li" data-open="'+l.id+'"><span class="ic'+(doneT?' done':'')+'">'+(r?r.pct+'%':'NEW')+'</span><span class="tx"><b>'+esc(l.n)+'</b><span>'+(doneT?'Done today':due?'Due '+({daily:'today',weekly:'this week',monthly:'this month',once:'now'})[l.f]:'Next due later')+(r?' · last '+fmt(r.date):'')+'</span></span><span class="go">'+(doneT?'View':'Start')+'</span></button>';});}
+ else{h+='<div class="sec">Popular to start</div>';['Store opening','Kitchen hygiene','Morning routine','Car before a trip','Home before leaving','Office safety'].forEach(n=>{const x=LIB.find(l=>l.n===n);if(x)h+='<button class="li" data-lib="'+esc(n)+'"><span class="ic">'+x.items.length+'</span><span class="tx"><b>'+esc(n)+'</b><span>'+x.g+' · '+x.items.length+' checks</span></span><span class="go">Add</span></button>';});}
+ h+='<div class="acts"><button class="act" id="browse"><i>ALL</i><div><b>Browse all checklists</b><span>'+LIB.length+' ready-made lists for business and daily life</span></div></button>'+installCard()+'</div>'+foot();
+ a.innerHTML=h;
+ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())go({view:'pick',q:e.target.value.trim()});});
+ $('#q').addEventListener('input',e=>{clearTimeout(window._qt);window._qt=setTimeout(()=>{if(e.target.value.trim().length>2)go({view:'pick',q:e.target.value.trim()});},900);});
+ a.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const l=D.lists.find(x=>x.id===b.dataset.open);const r=lastRun(l.id);if(r&&r.date===today())go({view:'result',run:r.id});else startRun(l.id);});
+ a.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>addLib(LIB.find(x=>x.n===b.dataset.lib)));
+ $('#browse').onclick=()=>go({view:'pick',q:''});bindInstall();
+ bar(D.lists.length?'<button class="btn pri" id="nb">New checklist</button>':'');if($('#nb'))$('#nb').onclick=()=>go({view:'pick',q:''});}
+
+function addLib(x,custom){const l={id:uid(),n:x.n,f:x.f||'daily',items:x.items.map(i=>({t:i.t,crit:!!i.crit,sec:i.sec||''})),made:today()};D.lists.push(l);save();toast('Added. You can edit it anytime.');go({view:'edit',id:l.id,fresh:true});}
+
+function pick(){const a=$('#app');const q=V.q||'';const g=V.g||'';
+ let h='<h1 style="margin-top:18px">'+(q?'Checklists for "'+esc(q)+'"':'Choose a checklist')+'</h1><div class="search" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9ADA6" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="q" placeholder="Type anything: bakery, wedding, car..." value="'+esc(q)+'" autocomplete="off"></div>';
+ if(q){const b=build(q);h+='<button class="li" id="mk" style="border-color:rgba(163,230,53,.5)"><span class="ic">NEW</span><span class="tx"><b>Make "'+esc(b.n)+'"</b><span>A starting list of '+b.items.length+' checks. Edit it to fit you.</span></span><span class="go">Make</span></button>';
+  const res=search(q);if(res.length)h+='<div class="sec">Ready-made matches</div>'+res.map(libRow).join('');}
+ else{h+='<div class="chips" style="margin-top:12px">'+['All'].concat(GROUPS).map(x=>'<button class="chip" data-g="'+x+'" aria-pressed="'+((g||'All')===x)+'">'+x+'</button>').join('')+'</div>'+LIB.filter(x=>!g||g==='All'||x.g===g).map(libRow).join('');}
+ h+='<button class="li" id="blank"><span class="ic">+</span><span class="tx"><b>Start from blank</b><span>Write your own checks</span></span><span class="go">Open</span></button>';
+ h+='<button class="li" id="imp"><span class="ic">XLS</span><span class="tx"><b>Import from Excel or CSV</b><span>First column: the check. Optional: Section, Critical (yes)</span></span><span class="go">Upload</span></button><input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>';
+ a.innerHTML=h+foot();
+ const qi=$('#q');qi.addEventListener('keydown',e=>{if(e.key==='Enter')go({view:'pick',q:qi.value.trim()});});qi.addEventListener('input',()=>{clearTimeout(window._qt);window._qt=setTimeout(()=>go({view:'pick',q:qi.value.trim()}),700);});
+ if(q){qi.focus();qi.setSelectionRange(q.length,q.length);}
+ if($('#mk'))$('#mk').onclick=()=>addLib(build(q));
+ a.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>addLib(LIB.find(x=>x.n===b.dataset.lib)));
+ a.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go({view:'pick',q:'',g:b.dataset.g}));
+ $('#blank').onclick=()=>addLib({n:q?q.charAt(0).toUpperCase()+q.slice(1):'My checklist',items:[{t:''}],f:'daily'});
+ $('#imp').onclick=()=>$('#file').click();$('#file').onchange=e=>importFile(e.target.files[0]);
+ bar('<button class="btn sec2" id="bk">Back</button>');$('#bk').onclick=()=>go({view:'home'});}
+function libRow(x){return'<button class="li" data-lib="'+esc(x.n)+'"><span class="ic">'+x.items.length+'</span><span class="tx"><b>'+esc(x.n)+'</b><span>'+x.g+' · '+({daily:'Daily',weekly:'Weekly',monthly:'Monthly',once:'One time'})[x.f]+' · '+x.items.filter(i=>i.crit).length+' critical</span></span><span class="go">Add</span></button>';}
+function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+async function importFile(f){if(!f)return;try{if(!window.XLSX)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');}catch(e){toast('Could not load the Excel reader. Check your internet.');return;}
+ const buf=await f.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,blankrows:false});
+ let hi=-1;const hd=(rows[0]||[]).map(x=>String(x||'').toLowerCase());const cIdx=hd.findIndex(x=>/check|item|description|point|task/.test(x)),sIdx=hd.findIndex(x=>/section|area|group/.test(x)),kIdx=hd.findIndex(x=>/critical|important/.test(x));
+ if(cIdx>=0)hi=0;const col=cIdx>=0?cIdx:(rows.some(r=>r.length>1&&/^[A-Z]{1,3}-\d+/.test(String(r[0])))?1:0);
+ const items=rows.slice(hi+1).map(r=>({t:String(r[col]||'').trim(),sec:sIdx>=0?String(r[sIdx]||''):'',crit:kIdx>=0&&/^(y|yes|true|1|critical)$/i.test(String(r[kIdx]||'').trim())})).filter(x=>x.t&&x.t.length>1);
+ if(!items.length){toast('No checks found in that file.');return;}addLib({n:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '),items,f:'daily'});}
+
+function edit(){const l=D.lists.find(x=>x.id===V.id);if(!l)return go({view:'home'});const a=$('#app');
+ let h='<h1 style="margin-top:18px">'+(V.fresh?'Make it yours':'Edit checklist')+'</h1><p class="lead">Rename it, change checks, and mark the dangerous ones as critical (!). Critical gaps always show in red.</p>'+
+ '<div class="card"><input type="text" id="nm" value="'+esc(l.n)+'"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><select id="fq">'+['daily','weekly','monthly','once'].map(f=>'<option value="'+f+'"'+(l.f===f?' selected':'')+'>'+({daily:'Every day',weekly:'Every week',monthly:'Every month',once:'One time'})[f]+'</option>').join('')+'</select><input type="time" id="tm" value="'+(l.time||'09:00')+'"></div><p class="hint">How often, and what time you want to do it.</p></div>'+
+ '<div id="its">'+l.items.map((it,i)=>'<div class="ed"><input type="text" data-i="'+i+'" value="'+esc(it.t)+'" placeholder="Write a check"><button class="c" data-c="'+i+'" aria-pressed="'+!!it.crit+'" title="Critical">!</button><button data-d="'+i+'" title="Remove">&times;</button></div>').join('')+'</div>'+
+ '<button class="link" id="add">+ Add a check</button>'+
+ '<div class="acts"><button class="act" id="rem"><i>CAL</i><div><b>Add a reminder to my calendar</b><span>Repeats '+({daily:'every day',weekly:'every week',monthly:'every month',once:'once'})[l.f]+' at the time above</span></div></button>'+
+ (!V.fresh?'<button class="act" id="del"><i style="color:var(--red);background:rgba(248,113,113,.14)">DEL</i><div><b>Delete this checklist</b><span>Its history is deleted too</span></div></button>':'')+'</div>';
+ a.innerHTML=h;
+ const sync=()=>{l.n=$('#nm').value.trim()||'My checklist';l.f=$('#fq').value;l.time=$('#tm').value;a.querySelectorAll('[data-i]').forEach(x=>{l.items[+x.dataset.i].t=x.value;});save();};
+ a.querySelectorAll('input,select').forEach(x=>x.addEventListener('change',sync));
+ a.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{sync();const it=l.items[+b.dataset.c];it.crit=!it.crit;save();edit();});
+ a.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{sync();l.items.splice(+b.dataset.d,1);if(!l.items.length)l.items.push({t:''});save();edit();});
+ $('#add').onclick=()=>{sync();l.items.push({t:''});save();edit();const ins=a.querySelectorAll('[data-i]');ins[ins.length-1].focus();};
+ $('#rem').onclick=()=>{sync();reminder(l);};
+ if($('#del'))$('#del').onclick=()=>{if(confirm('Delete "'+l.n+'" and its history?')){D.lists=D.lists.filter(x=>x.id!==l.id);D.runs=D.runs.filter(r=>r.listId!==l.id);save();go({view:'home'});}};
+ bar('<button class="btn sec2" id="bk">Done</button><button class="btn pri" id="st">Start check</button>');
+ $('#bk').onclick=()=>{sync();l.items=l.items.filter(x=>x.t.trim());save();go({view:'home'});};
+ $('#st').onclick=()=>{sync();l.items=l.items.filter(x=>x.t.trim());if(!l.items.length){toast('Add at least one check.');return;}save();startRun(l.id);};}
+
+function reminder(l){const t=(l.time||'09:00').replace(':','');const d=today().replace(/-/g,'');const rr={daily:'FREQ=DAILY',weekly:'FREQ=WEEKLY',monthly:'FREQ=MONTHLY',once:''}[l.f];
+ const url='https://samvidstudio.com/checklist/';const title='Samvid check: '+l.n;
+ const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent('Open '+url+' and do your 2 minute check.')+'&dates='+d+'T'+t+'00/'+d+'T'+t.slice(0,2)+String(Math.min(59,+t.slice(2)+10)).padStart(2,'0')+'00'+(rr?'&recur='+encodeURIComponent('RRULE:'+rr):'');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Samvid//Checklist//EN','BEGIN:VEVENT','UID:'+l.id+'@samvidstudio.com','DTSTAMP:'+d+'T000000','DTSTART:'+d+'T'+t+'00','DURATION:PT10M',rr?'RRULE:'+rr:'','SUMMARY:'+title,'DESCRIPTION:Open '+url+' and do your 2 minute check.','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+ const a=$('#app');const box=document.createElement('div');box.className='card';box.innerHTML='<b>Choose your calendar</b><div class="acts"><a class="act" href="'+g+'" target="_blank" rel="noopener"><i>G</i><div><b>Google Calendar</b><span>Opens with the reminder filled in. Tap Save.</span></div></a><button class="act" id="icsb"><i>ICS</i><div><b>Phone or Outlook calendar</b><span>Downloads a file. Open it to add the reminder.</span></div></button></div>';
+ a.appendChild(box);box.scrollIntoView({behavior:'smooth'});
+ box.querySelector('#icsb').onclick=()=>{const b=new Blob([ics],{type:'text/calendar'});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download='samvid-reminder.ics';document.body.appendChild(x);x.click();x.remove();};}
+
+function startRun(id){go({view:'run',id,ans:{},t:Date.now()});}
+function run(){const l=D.lists.find(x=>x.id===V.id);const a=$('#app');const n=l.items.length,done=Object.keys(V.ans).length;
+ let h='<div class="eyebrow">'+fmt(today())+' · '+n+' checks</div><h1>'+esc(l.n)+'</h1><div class="prog"><i style="width:'+Math.round(done/n*100)+'%"></i></div><p class="hint" id="pc">'+done+' of '+n+' answered</p>';
+ let ls='';l.items.forEach((it,i)=>{if(it.sec&&it.sec!==ls){h+='<div class="sec">'+esc(it.sec)+'</div>';ls=it.sec;}
+  h+='<div class="q" id="q'+i+'"><div class="t">'+(it.crit?'<span class="crit">CRITICAL</span>':'')+'<span>'+esc(it.t)+'</span></div><div class="ans">'+[['y','Yes'],['p','Partly'],['n','No'],['na','N/A']].map(([v,t])=>'<button data-q="'+i+'" data-v="'+v+'" aria-pressed="'+(V.ans[i]===v)+'">'+t+'</button>').join('')+'</div></div>';});
+ a.innerHTML=h;
+ a.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q;V.ans[i]=b.dataset.v;
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const d=Object.keys(V.ans).length;a.querySelector('.prog i').style.width=Math.round(d/n*100)+'%';$('#pc').textContent=d+' of '+n+' answered';$('#fin').disabled=false;
+  const nx=document.getElementById('q'+(i+1));if(nx&&V.ans[i+1]===undefined)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),120);});
+ bar('<button class="btn sec2" id="bk">Later</button><button class="btn pri" id="fin"'+(done?'':' disabled')+'>See my score</button>');
+ $('#bk').onclick=()=>go({view:'home'});
+ $('#fin').onclick=()=>{const miss=n-Object.keys(V.ans).length;if(miss&&!confirm(miss+' checks are not answered. They will count as not checked. See the score anyway?'))return;
+  const s=scoreOf(l,V.ans);const prev=lastRun(l.id);const r={id:uid(),listId:l.id,date:today(),t:Date.now(),ans:V.ans,pct:s.pct,crit:s.crit,acts:{},prev:prev?prev.pct:null};
+  D.runs.push(r);save();go({view:'result',run:r.id,fresh:true});};}
+
+function result(){const r=D.runs.find(x=>x.id===V.run);const l=D.lists.find(x=>x.id===r.listId);const a=$('#app');
+ const cls=r.pct>=85?'':r.pct>=60?'mid':'low';const diff=r.prev==null?null:r.pct-r.prev;const st=streak();
+ const gaps=l.items.map((it,i)=>({it,i,v:r.ans[i]})).filter(g=>g.v==='n'||g.v==='p').sort((x,y)=>(y.it.crit&&y.v==='n')-(x.it.crit&&x.v==='n'));
+ let h='<div class="eyebrow">'+esc(l.n)+' · '+fmt(r.date)+'</div><div class="score '+cls+'"><b>'+r.pct+'%</b><small>'+(diff==null?'Your first score. This is your starting line.':diff>0?'Up '+diff+' points from last time':diff<0?'Down '+(-diff)+' points from last time':'Same as last time')+(st>1?' · '+st+' day streak':'')+'</small></div>';
+ if(r.crit)h+='<div class="flag"><b>'+r.crit+' critical '+(r.crit>1?'issues':'issue')+'.</b> Fix '+(r.crit>1?'these':'this')+' first, even if the score looks good.</div>';
+ if(V.fresh)h+='<div class="tip">'+TIPS[Math.floor(Math.random()*TIPS.length)]+'</div>';
+ h+='<h2 style="font-size:20px;margin-top:18px">'+(gaps.length?'Action plan':'No gaps today')+'</h2>'+(gaps.length?'<p class="hint">Add who will fix it and by when. It goes into your WhatsApp message and PDF.</p>':'<p class="hint">Everything checked was fine. Well done.</p>');
+ gaps.forEach(g=>{const ac=r.acts[g.i]||{};h+='<div class="gap"><b>'+(g.it.crit&&g.v==='n'?'<span class="crit">CRITICAL</span> ':'')+esc(g.it.t)+' <span style="color:var(--mut);font-weight:500">('+(g.v==='n'?'No':'Partly')+')</span></b><div class="row"><input type="text" data-w="'+g.i+'" placeholder="Who" value="'+esc(ac.who||'')+'"><input type="date" data-due="'+g.i+'" value="'+esc(ac.due||'')+'"></div></div>';});
+ h+='<div class="acts"><button class="act" id="wa"><i>WA</i><div><b>Share on WhatsApp</b><span>Score and action plan for your team</span></div></button><button class="act" id="pdf"><i>PDF</i><div><b>Download PDF report</b><span>Every check with its answer</span></div></button><button class="act" id="his"><i>CHART</i><div><b>See progress</b><span>Scores over time</span></div></button></div>'+foot();
+ a.innerHTML=h;
+ a.querySelectorAll('[data-w],[data-due]').forEach(x=>x.addEventListener('change',()=>{const i=x.dataset.w||x.dataset.due;r.acts[i]=r.acts[i]||{};if(x.dataset.w)r.acts[i].who=x.value;else r.acts[i].due=x.value;save();}));
+ $('#wa').onclick=()=>shareWa(l,r,gaps);$('#pdf').onclick=()=>makePdf(l,r);$('#his').onclick=()=>go({view:'history',id:l.id});
+ bar('<button class="btn sec2" id="ed">Edit list</button><button class="btn pri" id="hm">Done</button>');$('#ed').onclick=()=>go({view:'edit',id:l.id});$('#hm').onclick=()=>go({view:'home'});}
+
+function history(){const l=D.lists.find(x=>x.id===V.id);const rs=runsOf(l.id);const a=$('#app');const last=rs.slice(-12);
+ let h='<h1 style="margin-top:18px">'+esc(l.n)+'</h1><p class="lead">'+rs.length+' checks done'+(rs.length?' · average '+Math.round(rs.reduce((s,x)=>s+x.pct,0)/rs.length)+'%':'')+'</p>';
+ h+='<div class="card"><div class="chart">'+(last.length?last.map(r=>'<div><span>'+r.pct+'</span><i style="height:'+Math.max(3,r.pct)+'%;'+(r.crit?'background:var(--red)':'')+'"></i><span>'+fmt(r.date)+'</span></div>').join(''):'<p class="empty">No checks yet</p>')+'</div></div>';
+ h+=rs.slice().reverse().map(r=>'<button class="li" data-r="'+r.id+'"><span class="ic">'+r.pct+'%</span><span class="tx"><b>'+fmt(r.date)+'</b><span>'+(r.crit?r.crit+' critical · ':'')+Object.values(r.ans).filter(v=>v==='n'||v==='p').length+' gaps</span></span><span class="go">Open</span></button>').join('');
+ a.innerHTML=h+foot();a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go({view:'result',run:b.dataset.r}));
+ bar('<button class="btn sec2" id="bk">Back</button><button class="btn pri" id="st">Check now</button>');$('#bk').onclick=()=>go({view:'home'});$('#st').onclick=()=>startRun(l.id);}
+
+function shareWa(l,r,gaps){let t='*'+l.n+'* | '+fmt(r.date)+'\nScore: *'+r.pct+'%*'+(r.prev!=null?' (last time '+r.prev+'%)':'')+'\n';
+ if(r.crit)t+='Critical issues: '+r.crit+'\n';
+ if(gaps.length){t+='\n*Action plan*\n';gaps.forEach((g,k)=>{const ac=r.acts[g.i]||{};t+=(k+1)+'. '+g.it.t+(g.it.crit&&g.v==='n'?' (CRITICAL)':'')+(ac.who?' | '+ac.who:'')+(ac.due?' | by '+fmt(ac.due):'')+'\n';});}else t+='\nNo gaps today.\n';
+ t+='\nMade free with Samvid Checklist\nsamvidstudio.com/checklist';
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+async function makePdf(l,r){toast('Making your PDF...');try{if(!window.pdfMake){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js');}}catch(e){toast('Could not load. Check your internet.');return;}
+ const L={y:'Yes',p:'Partly',n:'No',na:'N/A'},C={y:'#4D7C0F',p:'#B45309',n:'#B91C1C',na:'#6B7280'};
+ const body=[{text:l.n,fontSize:20,bold:true},{text:'Checked on '+fmt(r.date)+' | Score '+r.pct+'%'+(r.prev!=null?' | Last time '+r.prev+'%':''),color:'#555',margin:[0,4,0,10]}];
+ if(r.crit)body.push({text:r.crit+' critical issue(s). Fix first.',color:'#B91C1C',bold:true,margin:[0,0,0,8]});
+ body.push({table:{headerRows:1,widths:['*',60,110],body:[[{text:'Check',bold:true,fillColor:'#F1F2EE'},{text:'Answer',bold:true,fillColor:'#F1F2EE'},{text:'Action',bold:true,fillColor:'#F1F2EE'}]].concat(l.items.map((it,i)=>{const v=r.ans[i];const ac=r.acts[i]||{};return[{text:(it.crit?'[Critical] ':'')+it.t},{text:v?L[v]:'Not checked',color:v?C[v]:'#6B7280',bold:true},{text:[ac.who,ac.due?'by '+fmt(ac.due):''].filter(Boolean).join(', ')}];}))},layout:'lightHorizontalLines'});
+ const doc={pageSize:'A4',pageMargins:[40,40,40,50],defaultStyle:{fontSize:10.5},content:body,footer:()=>({text:'Made free with Samvid Checklist  |  samvidstudio.com/checklist  |  A self-check, not an official inspection',alignment:'center',fontSize:8,color:'#888',margin:[0,20,0,0]})};
+ pdfMake.createPdf(JSON.parse(JSON.stringify(doc))).download(l.n.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_'+r.date+'.pdf');}
+
+/* Install as app */
+let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(V.view==='home')render();});
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function installCard(){if(standalone())return'';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ return'<button class="act" id="inst"><i>APP</i><div><b>Add Samvid to your home screen</b><span>'+(deferred?'One tap. Opens like an app, works offline.':ios?'Tap Share, then "Add to Home Screen".':'In the browser menu, tap "Add to Home screen" or "Install app".')+'</span></div></button>';}
+function bindInstall(){const b=$('#inst');if(b&&deferred)b.onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;render();};}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+render();
+</script>
+</body>
+</html>
