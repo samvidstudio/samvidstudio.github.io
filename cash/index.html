@@ -51,6 +51,9 @@ header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-fi
 .act{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;width:100%;color:var(--txt);text-decoration:none}
 .act b{display:block}.act span{font-size:13px;color:var(--mut)}
 .act i{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(163,230,53,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
+.book{display:flex;align-items:center;gap:10px;width:100%;margin:16px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;text-align:left;font:inherit}
+.book span{font-size:12px;color:var(--mut)}.book b{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book i{font-style:normal;font-size:12px;color:var(--lime);font-weight:700}
+.bkrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:#111311;color:var(--txt);cursor:pointer;font:inherit;text-align:left}.bkrow.on{border-color:var(--lime)}.bkrow span{font-size:12px;color:var(--mut)}
 .sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet .pn{width:100%;max-width:560px;background:#1B1E1B;border-top-left-radius:22px;border-top-right-radius:22px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);max-height:92vh;overflow:auto}
 .amt{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--lime);margin:10px 0 14px}.amt span{font:800 34px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--mut)}
@@ -65,9 +68,9 @@ input[type=text]{width:100%;background:#111311;border:1px solid rgba(255,255,255
 .cta{display:block;text-align:center;margin:26px 0 0;padding:16px;border-radius:16px;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.07);color:var(--txt);text-decoration:none}.cta b{color:var(--lime)}
 footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer a{color:var(--mut)}
 @media(min-width:900px){.wrap,.hd{max-width:1040px}.wrap{padding-left:28px;padding-right:28px}
-.wrap>.seg,.wrap>.day,.wrap>.bal,.wrap>.two,.wrap>.add{float:left;clear:left;width:420px}
-.wrap>:not(.seg):not(.day):not(.bal):not(.two):not(.add):not(footer){margin-left:456px;width:calc(100% - 456px)}
-.wrap>.seg{margin-top:20px}.wrap>footer{clear:both;padding-top:20px}}
+.wrap>.book,.wrap>.seg,.wrap>.day,.wrap>.bal,.wrap>.two,.wrap>.add{float:left;clear:left;width:420px}
+.wrap>:not(.book):not(.seg):not(.day):not(.bal):not(.two):not(.add):not(footer){margin-left:456px;width:calc(100% - 456px)}
+.wrap>.book{margin-top:20px}.wrap>.seg{margin-top:12px}.wrap>footer{clear:both;padding-top:20px}}
 </style>
 </head>
 <body data-tab="cash">
@@ -76,7 +79,10 @@ footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer 
 <script src="../app.js"></script>
 <script>
 window.svUndo=window.svUndo||(()=>{});window.svTap=window.svTap||(()=>{});window.svConfirm=window.svConfirm||((t,m)=>Promise.resolve(confirm(t)));
-const KEY='samvid_cash_v1';const $=s=>document.querySelector(s);
+const BK=(()=>{let b;try{b=JSON.parse(localStorage.getItem('samvid_cash_books')||'null');}catch(e){}return b&&b.list&&b.list.length?b:{cur:'main',list:[{id:'main',n:'My business'}]};})();
+const saveBk=()=>{try{localStorage.setItem('samvid_cash_books',JSON.stringify(BK));}catch(e){}};
+const curBook=()=>BK.list.find(x=>x.id===BK.cur)||BK.list[0];
+const KEY=curBook().id==='main'?'samvid_cash_v1':'samvid_cash_v1_'+curBook().id;const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const TODAY=ymd(new Date());
@@ -90,11 +96,11 @@ const cashInHand=()=>{const t=tot(D.e.filter(x=>x.d<=V.day));return t.ci-t.co+(D
 function fmtDay(d){const dt=new Date(d+'T00:00:00');return d===TODAY?'Today':dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});}
 function shift(n){const d=new Date(V.day+'T00:00:00');d.setDate(d.getDate()+n);const s=ymd(d);if(s>TODAY)return;V.day=s;render();}
 function render(){const a=$('#app');window.scrollTo(0,0);
- let h='<div class="seg"><button data-t="day" aria-pressed="'+(V.tab==='day')+'">Day</button><button data-t="month" aria-pressed="'+(V.tab==='month')+'">Month</button></div>';
+ let h='<button class="book" id="bkb" type="button"><span>Book</span><b>'+esc(curBook().n)+'</b><i>'+(BK.list.length>1?BK.list.length+' books':'Switch or add')+'</i></button><div class="seg"><button data-t="day" aria-pressed="'+(V.tab==='day')+'">Day</button><button data-t="month" aria-pressed="'+(V.tab==='month')+'">Month</button></div>';
  h+=V.tab==='day'?dayView():monthView();
  if(D.e&&D.e.length)h+='<a class="cta" href="../dashboard/?from=cash"><b>See your Cash Book as a dashboard</b><br><span style="color:var(--mut);font-size:14px">Charts by category and by day. Free.</span></a>';
  h+='<a class="cta" href="https://wa.me/918193968270?text='+encodeURIComponent('Namaste Amit ji, I would like a sales and expense report tool for my business.')+'" target="_blank" rel="noopener"><b>Want automatic sales reports for your team?</b><br><span style="color:var(--mut);font-size:14px">Many staff, one report, every month. Talk to Samvid.</span></a><footer>Built by <a href="../">Samvid</a>. Your entries stay on this phone. Back them up from the Month tab.</footer>';
- a.innerHTML=h;
+ a.innerHTML=h;$('#bkb').onclick=books;
  a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{V.tab=b.dataset.t;render();});
  if(V.tab==='day'){$('#pv').onclick=()=>shift(-1);$('#nx').onclick=()=>shift(1);$('#ai').onclick=()=>entry('in');$('#ao').onclick=()=>entry('out');
   a.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>entry(null,D.e.find(x=>x.id===b.dataset.e)));if($('#wa'))$('#wa').onclick=shareDay;}
@@ -142,6 +148,21 @@ function monthView(){const L=D.e.filter(x=>x.d.slice(0,7)===V.month);const t=tot
 function dl(name,data,type){const b=new Blob([data],{type});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();}
 function csv(){const L=D.e.filter(x=>x.d.slice(0,7)===V.month).sort((a,b)=>a.ts-b.ts);const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
  dl('samvid-cash-'+V.month+'.csv','﻿Date,Type,Amount,For,Paid by,Note\n'+L.map(x=>[x.d,x.t==='in'?'Money in':'Money out',x.a,x.c,x.m,x.n].map(q).join(',')).join('\n'),'text/csv');}
+
+/* Pro: more than one book (shop, home, second branch) */
+function books(){const pro=window.svPro&&svPro.has('cash');const w=document.createElement('div');w.className='sheet';let mode='';
+ const draw=()=>{w.innerHTML='<div class="pn"><h3>Your books</h3><p style="color:var(--mut);margin:6px 0 12px">Keep separate accounts for each shop, branch or home.</p>'+
+  BK.list.map(b=>'<button class="bkrow'+(b.id===BK.cur?' on':'')+'" data-b="'+b.id+'"><b>'+esc(b.n)+'</b><span>'+(b.id===BK.cur?'Open now':'Tap to open')+'</span></button>').join('')+
+  (mode?'<label style="display:block;font-size:13px;color:var(--mut);margin:14px 0 6px">'+(mode==='add'?'Name of the new book':'New name for this book')+'</label><input id="bkn" maxlength="40" value="'+(mode==='rn'?esc(curBook().n):'')+'" placeholder="e.g. Second shop" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:#111311;color:var(--txt);padding:0 14px;font:inherit"><button class="btn" id="ok">'+(mode==='add'?'Create book':'Save name')+'</button>'
+   :'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px"><button class="btn g" id="rn">Rename</button><button class="btn" id="ad">'+(pro?'Add a book':'Add a book (Pro)')+'</button></div>')+
+  '<button class="btn g" id="cl">Close</button></div>';
+  w.querySelector('#cl').onclick=()=>w.remove();
+  w.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{if(x.dataset.b===BK.cur){w.remove();return;}BK.cur=x.dataset.b;saveBk();location.reload();});
+  if(mode){const i=w.querySelector('#bkn');setTimeout(()=>i.focus(),50);w.querySelector('#ok').onclick=()=>{const n=i.value.trim().slice(0,40);if(!n)return;
+    if(mode==='rn'){curBook().n=n;saveBk();w.remove();render();}else{const id=Date.now().toString(36);BK.list.push({id,n});BK.cur=id;saveBk();location.reload();}};return;}
+  w.querySelector('#rn').onclick=()=>{mode='rn';draw();};
+  w.querySelector('#ad').onclick=async()=>{if(!pro){w.remove();if(await svConfirm('More books are part of Pro','Keep separate books for each shop, branch or home. Cash Book Pro starts at ₹79 for a month.','See Pro plans'))location.href='../pricing/'+(/index\.html$/.test(location.pathname)?'index.html':'')+'#pro';return;}mode='add';draw();};};
+ draw();document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w)w.remove();});}
 function backup(){dl('samvid-cash-backup-'+TODAY+'.json',JSON.stringify(D),'application/json');}
 async function restore(f){if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!Array.isArray(j.e))throw 0;if(!await svConfirm('Restore this backup?','It has '+j.e.length+' entries. Entries on this phone will be replaced.','Restore',true))return;D=j;save();render();}catch(e){alert('That file is not a Samvid cash book backup.');}}
 function opening(){const w=document.createElement('div');w.className='sheet';w.innerHTML='<div class="pn"><h3>Cash in hand at start</h3><p style="color:var(--mut);margin:6px 0 0">The cash you had before you started using Samvid. It is added to "Cash in hand".</p><div class="amt"><span>₹</span><input id="am" inputmode="decimal" value="'+(D.open||'')+'" placeholder="0"></div><button class="btn" id="sv">Save</button><button class="btn g" id="cl">Cancel</button></div>';
@@ -153,7 +174,7 @@ function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('
 async function monthPdf(){try{if(!window.pdfMake){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js');}}catch(e){alert('Could not load. Check your internet.');return;}
  const L=D.e.filter(x=>x.d.slice(0,7)===V.month).sort((a,b)=>a.ts-b.ts);const t=tot(L);const[y,mo]=V.month.split('-').map(Number);const label=new Date(y,mo-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
  const R=n=>'Rs '+Math.round(n).toLocaleString('en-IN');
- const doc={pageSize:'A4',pageMargins:[40,40,40,50],defaultStyle:{fontSize:10.5},content:[{text:'Cash book: '+label,fontSize:20,bold:true},
+ const doc={pageSize:'A4',pageMargins:[40,40,40,50],defaultStyle:{fontSize:10.5},content:[{text:''+(BK.list.length>1?curBook().n+': ':'Cash book: ')+label,fontSize:20,bold:true},
   {columns:[{text:[{text:'Money in\n',color:'#555'},{text:R(t.i),bold:true,fontSize:14,color:'#4D7C0F'}]},{text:[{text:'Money out\n',color:'#555'},{text:R(t.o),bold:true,fontSize:14,color:'#B91C1C'}]},{text:[{text:(t.n<0?'Loss\n':'Profit\n'),color:'#555'},{text:R(Math.abs(t.n)),bold:true,fontSize:14}]}],margin:[0,12,0,14]},
   {table:{headerRows:1,widths:[60,60,70,70,50,'*'],body:[['Date','Type','Amount','For','Paid by','Note'].map(x=>({text:x,bold:true,fillColor:'#F1F2EE'}))].concat(L.map(x=>[x.d.split('-').reverse().join('/'),x.t==='in'?'In':'Out',{text:R(x.a),color:x.t==='in'?'#4D7C0F':'#B91C1C'},x.c,x.m,x.n||'']))},layout:'lightHorizontalLines'}],
   footer:()=>({text:'Made free with Samvid Cash Book  |  samvidstudio.com/cash',alignment:'center',fontSize:8,color:'#888',margin:[0,20,0,0]})};

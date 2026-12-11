@@ -33,7 +33,7 @@
 
   /* branded PDFs: every tool's PDF passes through here */
   function decorate(d){
-    var t = current(); if (!t || !has(t) || !d) return d;
+    var t = current(); if (!t || !has(t) || !d || d.svRaw) return d;
     var b = brand();
     if (t === 'cv') { d.footer = undefined; return d; } // a CV carries no maker line at all
     var foot = b.name ? 'Prepared by ' + b.name : '';
