@@ -41,6 +41,13 @@ h2{font:800 clamp(26px,3vw,36px)/1.1 'Plus Jakarta Sans',sans-serif;letter-spaci
 /* Website hero card */
 .web{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid rgba(163,230,53,.45);border-radius:24px;overflow:hidden;background:var(--card)}
 .web .l{padding:32px}
+.pros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.pro .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pro h3{margin:0;font-size:20px}.pro .ph a{color:var(--lime);font-weight:700;font-size:14px;text-decoration:none}
+.pro .pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:560px){.pro .pc{grid-template-columns:1fr}}
+.pro .pp{background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.pro .pc>div:first-child{padding:14px 2px}.pro .lb{font-size:13px;font-weight:700;color:var(--mut,#A9ADA6);text-transform:uppercase;letter-spacing:.4px}.pro .pp .lb{color:var(--lime)}.pro .lb b{font:800 20px "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:var(--ink,#F4F4F0);text-transform:none;letter-spacing:0;margin-left:4px}.pro .lb small{text-transform:none;font-weight:500;letter-spacing:0}
+.pro ul.inc{margin:10px 0 0;font-size:14px}.pro ul.inc li{margin:6px 0}.pro .pp .btn{margin-top:auto;min-height:44px;font-size:14px}.pro .pp ul{margin-bottom:14px}
 .badge{display:inline-block;background:var(--lime);color:#111311;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
 .web h3{font:800 30px 'Plus Jakarta Sans',sans-serif;margin:14px 0 6px;letter-spacing:-.5px}
 .web .for{color:var(--dim)}
@@ -126,6 +133,7 @@ footer a{color:var(--dim)}
 <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Fixed price, agreed in writing</span>
 <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>50% to start, rest on delivery</span>
 </div>
+<div data-offer="code" hidden style="margin-top:22px;max-width:640px"></div>
 </section>
 
 <section class="sec">
@@ -133,10 +141,11 @@ footer a{color:var(--dim)}
 <p class="sub">One price for businesses and individuals.</p>
 <div class="web">
 <div class="l">
-<span class="badge">Opening offer: 20% off for our first 10 clients</span>
+<span class="badge">Most chosen</span>
 <h3>Your own website</h3>
 <p class="for">For shops, clinics, agencies, photographers, bloggers, coaches, doctors and anyone who wants to be found.</p>
-<div class="price"><b>₹6,399</b><s>₹7,999</s><small>one-time</small></div>
+<div class="price"><b>₹7,999</b><small>one-time</small></div>
+<p class="note" data-offer-price="7999" style="color:var(--lime);font-weight:600"></p>
 <p class="note">See your free sample design before you pay anything.</p>
 <div class="btns"><a class="btn pri" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20a%20free%20sample%20design%20for%20my%20website.%20I%20do%3A%20">Get my free sample</a><a class="btn sec" href="../designs/">See live designs</a></div>
 </div>
@@ -163,6 +172,18 @@ footer a{color:var(--dim)}
 <div class="card"><span class="tag">Smart tool</span><h3>Customer Reminders</h3><p>Renewals, check-ups, birthdays and follow-ups sent on time, so customers come back.</p><div class="pr">From ₹12,999</div><div class="sp"></div><a class="btn sec" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20am%20interested%20in%20Customer%20Reminders.">Ask about this</a></div>
 <div class="card"><span class="tag">Made for you</span><h3>Custom tool or app</h3><p>Bookings, orders, stock, fees, expenses, or any sheet your team fills every day.</p><div class="pr">Fixed quote</div><div class="sp"></div><a class="btn sec" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20a%20quote%20for%20a%20custom%20tool.">Book a free call</a></div>
 </div>
+</section>
+
+<section class="sec" id="pro">
+<h2>Free tools, Pro when you grow</h2>
+<p class="sub">The free versions stay free and complete. Free downloads carry a small "Made with Samvid" line. Pro removes it and puts your own name and logo on everything.</p>
+<div class="pros">
+<div class="pro"><div class="ph"><h3>Smart CV maker</h3><a href="../cv/">Open free</a></div>
+<div class="pc"><div><span class="lb">Free</span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>All ATS templates</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Upload your old CV and improve it</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Unlimited PDF downloads</li></ul></div><div class="pp"><span class="lb">Pro <b>₹199</b> <small>one-time</small></span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No Samvid line on your CV</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Designer templates with photo</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Your own colours and fonts</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cover letter that matches your CV</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>One tailored CV for each job</li></ul><a class="btn pri" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20Smart%20CV%20maker%20Pro.">Get Pro</a></div></div></div><div class="pro"><div class="ph"><h3>Cash Book</h3><a href="../cash/">Open free</a></div>
+<div class="pc"><div><span class="lb">Free</span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Unlimited entries, day and month view</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Profit or loss, Excel download</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Backup and restore</li></ul></div><div class="pp"><span class="lb">Pro <b>₹499</b> <small>a year</small></span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Your shop name and logo on reports</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No Samvid line</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>More than one business book</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Yearly profit report</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Entries by staff name</li></ul><a class="btn pri" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20Cash%20Book%20Pro.">Get Pro</a></div></div></div><div class="pro"><div class="ph"><h3>Checklist</h3><a href="../checklist/">Open free</a></div>
+<div class="pc"><div><span class="lb">Free</span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Unlimited checklists and scores</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Action plan and reminders</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>PDF and WhatsApp reports</li></ul></div><div class="pp"><span class="lb">Pro <b>₹999</b> <small>a year</small></span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Your logo on every report</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Team member names on checks</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Compare branches or teams</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Signed PDF reports</li></ul><a class="btn pri" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20Checklist%20Pro.">Get Pro</a></div></div></div><div class="pro"><div class="ph"><h3>Fixture Maker</h3><a href="../planner/">Open free</a></div>
+<div class="pc"><div><span class="lb">Free</span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Full fixtures for any sport</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Live scores and points table</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>PDF and WhatsApp sharing</li></ul></div><div class="pp"><span class="lb">Pro <b>₹299</b> <small>per tournament</small></span><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Your logo and event name</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Winner certificates</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Branded fixture poster</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No Samvid line</li></ul><a class="btn pri" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20Fixture%20Maker%20Pro.">Get Pro</a></div></div></div></div>
+<p class="note" style="margin-top:14px">Pay by UPI and get your Pro code on WhatsApp. Pro works on your phone straight away.</p>
 </section>
 
 <section class="sec">
@@ -219,6 +240,7 @@ footer a{color:var(--dim)}
 </main>
 
 <footer><div class="w"><span>&copy; Samvid, Dehradun &middot; samvidstudio.com</span><span><a href="../privacy.html">Privacy</a></span></div></footer>
+<script src="../offer.js"></script>
 <script src="../app.js"></script>
 </body>
 </html>

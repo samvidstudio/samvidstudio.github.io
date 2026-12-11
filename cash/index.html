@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free daily cash book for shops and small business | Samvid Cash Book</title>
+<meta name="description" content="Note money in and money out in seconds. See today's balance, cash in hand and a monthly report. Cash, UPI or card. Free, no signup, data stays on your phone.">
+<meta name="theme-color" content="#111311">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="canonical" href="https://samvidstudio.com/cash/">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Samvid Cash Book","url":"https://samvidstudio.com/cash/","description":"Free daily cash book: money in, money out, today's balance, cash in hand and monthly report.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"creator":{"@type":"Organization","name":"Samvid","url":"https://samvidstudio.com/"}}</script>
+<script src="/stats.js" defer></script>
+<style>
+:root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--lime2:#C8F27A;--txt:#F4F4F0;--mut:#A9ADA6;--red:#F87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.hd a{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font:800 15px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:2px}.hd img{width:28px;height:28px;border-radius:8px}
+.hd .t{margin-left:auto;font-size:13px;color:var(--mut)}
+.day{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.day button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px}
+.day button:disabled{opacity:.3}
+.day b{font:800 18px 'Plus Jakarta Sans',Inter,sans-serif}.day span{display:block;font-size:12px;color:var(--mut);text-align:center}
+.bal{background:linear-gradient(160deg,rgba(163,230,53,.2),rgba(163,230,53,.04));border:1px solid rgba(163,230,53,.4);border-radius:20px;padding:18px;text-align:center}
+.bal.neg{background:linear-gradient(160deg,rgba(248,113,113,.18),rgba(248,113,113,.03));border-color:rgba(248,113,113,.45)}
+.bal small{color:var(--mut);font-size:13px}.bal b{display:block;font:800 40px/1.1 'Plus Jakarta Sans',Inter,sans-serif;margin:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.k small{color:var(--mut);font-size:12px}.k b{display:block;font:800 20px 'Plus Jakarta Sans',Inter,sans-serif}
+.in{color:var(--lime)}.out{color:var(--red)}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.add button{min-height:60px;border-radius:16px;border:0;font:800 17px Inter,sans-serif;cursor:pointer}
+.add .ai{background:var(--lime);color:#111311}.add .ao{background:var(--red);color:#111311}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;width:100%;text-align:left;cursor:pointer}
+.row .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:800 18px Inter,sans-serif}
+.row .ic.i{background:rgba(163,230,53,.15);color:var(--lime)}.row .ic.o{background:rgba(248,113,113,.15);color:var(--red)}
+.row .tx{flex:1;min-width:0}.row .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .tx span{font-size:12.5px;color:var(--mut)}
+.row .am{font:800 16px 'Plus Jakarta Sans',Inter,sans-serif}
+.sec{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:18px 0 0;text-transform:uppercase}
+.empty{text-align:center;color:var(--mut);padding:18px;border:1px dashed var(--line);border-radius:14px;margin:10px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0 4px}
+.seg button{border:0;background:transparent;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}.seg button[aria-pressed=true]{background:var(--lime);color:#111311}
+.chart{display:flex;align-items:flex-end;gap:3px;height:110px;margin:8px 0}.chart i{flex:1;background:var(--lime);border-radius:4px 4px 0 0;min-height:2px}.chart i.n{background:var(--red)}
+.cats .c{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.acts{display:grid;gap:10px;margin:14px 0}
+.act{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;width:100%;color:var(--txt);text-decoration:none}
+.act b{display:block}.act span{font-size:13px;color:var(--mut)}
+.act i{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(163,230,53,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet .pn{width:100%;max-width:560px;background:#1B1E1B;border-top-left-radius:22px;border-top-right-radius:22px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);max-height:92vh;overflow:auto}
+.amt{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--lime);margin:10px 0 14px}.amt span{font:800 34px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--mut)}
+.amt input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:800 40px 'Plus Jakarta Sans',Inter,sans-serif;padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{padding:9px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:#111311;border-color:var(--lime)}
+input[type=text]{width:100%;background:#111311;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin-top:4px}
+.btn{width:100%;min-height:54px;border-radius:14px;border:0;font-weight:800;font-size:17px;cursor:pointer;background:var(--lime);color:#111311;margin-top:8px}
+.btn.o{background:var(--red)}.btn.g{background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--txt)}
+.cta{display:block;text-align:center;margin:26px 0 0;padding:16px;border-radius:16px;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.07);color:var(--txt);text-decoration:none}.cta b{color:var(--lime)}
+footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer a{color:var(--mut)}
+</style>
+</head>
+<body data-tab="cash">
+<header><div class="hd"><a href="../"><img src="../logo.png" alt="">SAMVID</a><span class="t">Cash Book</span></div></header>
+<main class="wrap" id="app"></main>
+<script src="../app.js"></script>
+<script>
+window.svUndo=window.svUndo||(()=>{});window.svTap=window.svTap||(()=>{});window.svConfirm=window.svConfirm||((t,m)=>Promise.resolve(confirm(t)));
+const KEY='samvid_cash_v1';const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=ymd(new Date());
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+let D;try{D=JSON.parse(localStorage.getItem(KEY));}catch(e){}if(!D||!D.e)D={e:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
+const CI=['Sales','Service','Advance','Other'],CO=['Stock','Rent','Salary','Bills','Transport','Food','Other'],MODES=['Cash','UPI','Card'];
+let V={tab:'day',day:TODAY,month:TODAY.slice(0,7)};
+function tot(list){let i=0,o=0,ci=0,co=0;list.forEach(x=>{if(x.t==='in'){i+=x.a;if(x.m==='Cash')ci+=x.a;}else{o+=x.a;if(x.m==='Cash')co+=x.a;}});return{i,o,n:i-o,ci,co};}
+const cashInHand=()=>{const t=tot(D.e.filter(x=>x.d<=V.day));return t.ci-t.co+(D.open||0);};
+function fmtDay(d){const dt=new Date(d+'T00:00:00');return d===TODAY?'Today':dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});}
+function shift(n){const d=new Date(V.day+'T00:00:00');d.setDate(d.getDate()+n);const s=ymd(d);if(s>TODAY)return;V.day=s;render();}
+function render(){const a=$('#app');window.scrollTo(0,0);
+ let h='<div class="seg"><button data-t="day" aria-pressed="'+(V.tab==='day')+'">Day</button><button data-t="month" aria-pressed="'+(V.tab==='month')+'">Month</button></div>';
+ h+=V.tab==='day'?dayView():monthView();
+ h+='<a class="cta" href="https://wa.me/918193968270?text='+encodeURIComponent('Namaste Amit ji, I would like a sales and expense report tool for my business.')+'" target="_blank" rel="noopener"><b>Want automatic sales reports for your team?</b><br><span style="color:var(--mut);font-size:14px">Many staff, one report, every month. Talk to Samvid.</span></a><footer>Built by <a href="../">Samvid</a>. Your entries stay on this phone. Back them up from the Month tab.</footer>';
+ a.innerHTML=h;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{V.tab=b.dataset.t;render();});
+ if(V.tab==='day'){$('#pv').onclick=()=>shift(-1);$('#nx').onclick=()=>shift(1);$('#ai').onclick=()=>entry('in');$('#ao').onclick=()=>entry('out');
+  a.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>entry(null,D.e.find(x=>x.id===b.dataset.e)));if($('#wa'))$('#wa').onclick=shareDay;}
+ else{$('#mp').onclick=()=>{const[y,m]=V.month.split('-').map(Number);const d=new Date(y,m-2,1);V.month=ymd(d).slice(0,7);render();};
+  $('#mn').onclick=()=>{const[y,m]=V.month.split('-').map(Number);const d=new Date(y,m,1);const s=ymd(d).slice(0,7);if(s<=TODAY.slice(0,7)){V.month=s;render();}};
+  $('#pdf').onclick=monthPdf;$('#csv').onclick=csv;$('#bk').onclick=backup;$('#rs').onclick=()=>$('#rf').click();$('#rf').onchange=e=>restore(e.target.files[0]);$('#op').onclick=opening;}}
+function dayView(){const L=D.e.filter(x=>x.d===V.day).sort((a,b)=>b.ts-a.ts);const t=tot(L);
+ let h='<div class="day"><button id="pv" aria-label="Previous day">&lsaquo;</button><div><b>'+fmtDay(V.day)+'</b><span>'+V.day.split('-').reverse().join('/')+'</span></div><button id="nx" aria-label="Next day"'+(V.day>=TODAY?' disabled':'')+'>&rsaquo;</button></div>';
+ h+='<div class="bal'+(t.n<0?' neg':'')+'"><small>'+(V.day===TODAY?'Today\'s balance':'Balance this day')+'</small><b>'+(t.n<0?'-':'')+rs(Math.abs(t.n))+'</b><small>Cash in hand: '+rs(cashInHand())+'</small></div>';
+ h+='<div class="two"><div class="k"><small>Money in</small><b class="in">'+rs(t.i)+'</b></div><div class="k"><small>Money out</small><b class="out">'+rs(t.o)+'</b></div></div>';
+ h+='<div class="add"><button class="ai" id="ai">+ Money in</button><button class="ao" id="ao">− Money out</button></div>';
+ h+='<div class="sec">'+L.length+' entries</div>'+(L.length?L.map(row).join(''):'<div class="empty">No entries yet. Tap "Money in" after a sale, or "Money out" after a payment.</div>');
+ if(L.length)h+='<div class="acts"><button class="act" id="wa"><i>WA</i><div><b>Share today\'s summary</b><span>Send to your partner or yourself on WhatsApp</span></div></button></div>';
+ return h;}
+function row(x){return'<button class="row" data-e="'+x.id+'"><span class="ic '+(x.t==='in'?'i':'o')+'">'+(x.t==='in'?'+':'−')+'</span><span class="tx"><b>'+esc(x.n||x.c)+'</b><span>'+(x.n?esc(x.c)+' · ':'')+x.m+' · '+new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'</span></span><span class="am '+(x.t==='in'?'in':'out')+'">'+(x.t==='in'?'+':'−')+rs(x.a)+'</span></button>';}
+function entry(type,ex){const t=ex?ex.t:type;const cats=t==='in'?CI:CO;let c=ex?ex.c:cats[0],m=ex?ex.m:(D.lastMode||'Cash');
+ const w=document.createElement('div');w.className='sheet';
+ w.innerHTML='<div class="pn"><h3>'+(ex?'Edit entry':t==='in'?'Money in':'Money out')+'</h3><div class="amt"><span>₹</span><input id="am" inputmode="decimal" placeholder="0" value="'+(ex?ex.a:'')+'" aria-label="Amount"></div>'+
+ '<div class="lbl">For</div><div class="chips" id="cc">'+cats.map(x=>'<button class="chip" data-c="'+x+'" aria-pressed="'+(x===c)+'">'+x+'</button>').join('')+'</div>'+
+ '<div class="lbl">Paid by</div><div class="chips" id="mm">'+MODES.map(x=>'<button class="chip" data-m="'+x+'" aria-pressed="'+(x===m)+'">'+x+'</button>').join('')+'</div>'+
+ '<input type="text" id="nt" placeholder="Note (optional), e.g. Ramesh, 2 bags rice" value="'+esc(ex?ex.n:'')+'">'+
+ '<button class="btn'+(t==='out'?' o':'')+'" id="sv">Save</button>'+(ex?'<button class="btn g" id="dl">Delete entry</button>':'')+'<button class="btn g" id="cl">Cancel</button></div>';
+ document.body.appendChild(w);const am=w.querySelector('#am');setTimeout(()=>am.focus(),80);
+ w.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=b.dataset.c;w.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ w.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;w.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ const close=()=>w.remove();w.querySelector('#cl').onclick=close;w.onclick=e=>{if(e.target===w)close();};
+ w.querySelector('#sv').onclick=()=>{const a=parseFloat(String(am.value).replace(/[^0-9.]/g,''));if(!a||a<=0){am.focus();am.style.color='var(--red)';return;}
+  if(ex){Object.assign(ex,{a,c,m,n:w.querySelector('#nt').value.trim()});}else D.e.push({id:Math.random().toString(36).slice(2,9),d:V.day,ts:Date.now(),t,a,c,m,n:w.querySelector('#nt').value.trim()});
+  D.lastMode=m;save();svTap();close();render();};
+ if(ex)w.querySelector('#dl').onclick=()=>{const i=D.e.indexOf(ex);D.e.splice(i,1);save();close();render();svUndo('Entry deleted',()=>{D.e.splice(i,0,ex);save();render();});};}
+function monthView(){const L=D.e.filter(x=>x.d.slice(0,7)===V.month);const t=tot(L);const[y,mo]=V.month.split('-').map(Number);const days=new Date(y,mo,0).getDate();
+ const per=[];for(let i=1;i<=days;i++){const d=V.month+'-'+String(i).padStart(2,'0');per.push(tot(L.filter(x=>x.d===d)).n);}const mx=Math.max(1,...per.map(Math.abs));
+ const byc=(type)=>{const o={};L.filter(x=>x.t===type).forEach(x=>o[x.c]=(o[x.c]||0)+x.a);return Object.entries(o).sort((a,b)=>b[1]-a[1]);};
+ const label=new Date(y,mo-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ let h='<div class="day"><button id="mp" aria-label="Previous month">&lsaquo;</button><div><b>'+label+'</b><span>'+L.length+' entries</span></div><button id="mn" aria-label="Next month"'+(V.month>=TODAY.slice(0,7)?' disabled':'')+'>&rsaquo;</button></div>';
+ h+='<div class="bal'+(t.n<0?' neg':'')+'"><small>'+(t.n<0?'Loss this month':'Profit this month')+'</small><b>'+(t.n<0?'-':'')+rs(Math.abs(t.n))+'</b><small>In '+rs(t.i)+' · Out '+rs(t.o)+'</small></div>';
+ h+='<div class="sec">Day by day</div><div class="chart">'+per.map(n=>'<i class="'+(n<0?'n':'')+'" style="height:'+Math.round(Math.abs(n)/mx*100)+'%"></i>').join('')+'</div>';
+ const ci=byc('in'),co=byc('out');
+ if(ci.length)h+='<div class="sec">Money in by type</div><div class="cats">'+ci.map(([k,v])=>'<div class="c"><span>'+k+'</span><b class="in">'+rs(v)+'</b></div>').join('')+'</div>';
+ if(co.length)h+='<div class="sec">Money out by type</div><div class="cats">'+co.map(([k,v])=>'<div class="c"><span>'+k+'</span><b class="out">'+rs(v)+'</b></div>').join('')+'</div>';
+ h+='<div class="acts"><button class="act" id="pdf"><i>PDF</i><div><b>Monthly report</b><span>Totals, types and every entry</span></div></button><button class="act" id="csv"><i>XLS</i><div><b>Download for Excel</b><span>All entries of this month</span></div></button>'+
+ '<button class="act" id="op"><i>₹</i><div><b>Cash in hand at start</b><span>'+(D.open?'Set to '+rs(D.open):'Add the cash you had before using Samvid')+'</span></div></button>'+
+ '<button class="act" id="bk"><i>SAVE</i><div><b>Back up my entries</b><span>Download a file. Keep it safe, for a new phone</span></div></button><button class="act" id="rs"><i>OPEN</i><div><b>Restore from backup</b><span>Bring entries back from a backup file</span></div></button><input type="file" id="rf" accept=".json" hidden></div>';
+ return h;}
+function dl(name,data,type){const b=new Blob([data],{type});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();}
+function csv(){const L=D.e.filter(x=>x.d.slice(0,7)===V.month).sort((a,b)=>a.ts-b.ts);const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ dl('samvid-cash-'+V.month+'.csv','﻿Date,Type,Amount,For,Paid by,Note\n'+L.map(x=>[x.d,x.t==='in'?'Money in':'Money out',x.a,x.c,x.m,x.n].map(q).join(',')).join('\n'),'text/csv');}
+function backup(){dl('samvid-cash-backup-'+TODAY+'.json',JSON.stringify(D),'application/json');}
+async function restore(f){if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!Array.isArray(j.e))throw 0;if(!await svConfirm('Restore this backup?','It has '+j.e.length+' entries. Entries on this phone will be replaced.','Restore',true))return;D=j;save();render();}catch(e){alert('That file is not a Samvid cash book backup.');}}
+function opening(){const w=document.createElement('div');w.className='sheet';w.innerHTML='<div class="pn"><h3>Cash in hand at start</h3><p style="color:var(--mut);margin:6px 0 0">The cash you had before you started using Samvid. It is added to "Cash in hand".</p><div class="amt"><span>₹</span><input id="am" inputmode="decimal" value="'+(D.open||'')+'" placeholder="0"></div><button class="btn" id="sv">Save</button><button class="btn g" id="cl">Cancel</button></div>';
+ document.body.appendChild(w);w.querySelector('#cl').onclick=()=>w.remove();w.querySelector('#sv').onclick=()=>{D.open=parseFloat(w.querySelector('#am').value)||0;save();w.remove();render();};}
+function shareDay(){const L=D.e.filter(x=>x.d===V.day).sort((a,b)=>a.ts-b.ts);const t=tot(L);
+ let s='*Cash book | '+fmtDay(V.day)+'*\nMoney in: '+rs(t.i)+'\nMoney out: '+rs(t.o)+'\n*Balance: '+(t.n<0?'-':'')+rs(Math.abs(t.n))+'*\nCash in hand: '+rs(cashInHand())+'\n\n'+L.map(x=>(x.t==='in'?'+ ':'- ')+rs(x.a)+' '+x.c+(x.n?' ('+x.n+')':'')).join('\n')+'\n\nMade free with Samvid Cash Book\nsamvidstudio.com/cash';
+ if(navigator.share)navigator.share({text:s}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(s),'_blank');}
+function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+async function monthPdf(){try{if(!window.pdfMake){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js');}}catch(e){alert('Could not load. Check your internet.');return;}
+ const L=D.e.filter(x=>x.d.slice(0,7)===V.month).sort((a,b)=>a.ts-b.ts);const t=tot(L);const[y,mo]=V.month.split('-').map(Number);const label=new Date(y,mo-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ const R=n=>'Rs '+Math.round(n).toLocaleString('en-IN');
+ const doc={pageSize:'A4',pageMargins:[40,40,40,50],defaultStyle:{fontSize:10.5},content:[{text:'Cash book: '+label,fontSize:20,bold:true},
+  {columns:[{text:[{text:'Money in\n',color:'#555'},{text:R(t.i),bold:true,fontSize:14,color:'#4D7C0F'}]},{text:[{text:'Money out\n',color:'#555'},{text:R(t.o),bold:true,fontSize:14,color:'#B91C1C'}]},{text:[{text:(t.n<0?'Loss\n':'Profit\n'),color:'#555'},{text:R(Math.abs(t.n)),bold:true,fontSize:14}]}],margin:[0,12,0,14]},
+  {table:{headerRows:1,widths:[60,60,70,70,50,'*'],body:[['Date','Type','Amount','For','Paid by','Note'].map(x=>({text:x,bold:true,fillColor:'#F1F2EE'}))].concat(L.map(x=>[x.d.split('-').reverse().join('/'),x.t==='in'?'In':'Out',{text:R(x.a),color:x.t==='in'?'#4D7C0F':'#B91C1C'},x.c,x.m,x.n||'']))},layout:'lightHorizontalLines'}],
+  footer:()=>({text:'Made free with Samvid Cash Book  |  samvidstudio.com/cash',alignment:'center',fontSize:8,color:'#888',margin:[0,20,0,0]})};
+ if(!L.length)doc.content.push({text:'No entries this month.',margin:[0,10,0,0]});
+ pdfMake.createPdf(JSON.parse(JSON.stringify(doc))).download('Samvid_cash_book_'+V.month+'.pdf');}
+render();
+(function(){const a=new URLSearchParams(location.search).get('add');if(a==='in'||a==='out')entry(a);})();
+</script>
+</body>
+</html>

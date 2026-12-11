@@ -304,6 +304,7 @@ function bindInstall(){const b=$('#inst');if(b&&svCanInstall())b.onclick=async()
 window.addEventListener('beforeinstallprompt',()=>{if(V.view==='home')setTimeout(render,0);});
 try{history.replaceState(JSON.parse(JSON.stringify(V)),'');}catch(e){}
 render();
+(function(){const o=new URLSearchParams(location.search).get('open');const l=o&&D.lists.find(x=>x.id===o);if(!l)return;const r=lastRun(l.id);if(r&&r.date===today())go({view:'result',run:r.id});else startRun(l.id);})();
 </script>
 </body>
 </html>
