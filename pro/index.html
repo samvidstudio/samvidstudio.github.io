@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samvid Pro | Your plans and brand</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111311">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" href="../logo.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--txt:#F4F4F0;--mut:#A9ADA6;--red:#F87171}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
+button,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:640px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.hd a{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font:800 15px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:2px}.hd img{width:28px;height:28px;border-radius:8px}
+.hd .t{margin-left:auto;font-size:13px;color:var(--mut)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 140px}
+.hero{margin:22px 0 6px}.hero h1{font-size:30px;line-height:1.1}.hero h1 span{color:var(--lime)}.hero p{color:var(--mut);margin:8px 0 0}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.cd h3{font-size:17px}.cd .s{font-size:13px;color:var(--mut);margin:2px 0 12px}
+.ok{background:linear-gradient(160deg,rgba(163,230,53,.2),rgba(163,230,53,.04));border-color:rgba(163,230,53,.45);text-align:center;padding:26px 18px}
+.ok .big{font:800 26px/1.2 'Plus Jakarta Sans',Inter,sans-serif;margin:8px 0 4px}
+.err{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.pl:first-of-type{border-top:0}
+.pl b{display:block}.pl span{font-size:13px;color:var(--mut)}.pl em{font-style:normal;font-size:12px;font-weight:800;background:var(--lime);color:#111311;padding:4px 9px;border-radius:99px;white-space:nowrap}
+label{display:block;font-size:13px;font-weight:600;color:#C9CCC5;margin:12px 0 6px}
+input[type=text]{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0F110F}
+input[type=text]:focus{outline:2px solid var(--lime);border-color:transparent}
+.lg{display:flex;align-items:center;gap:14px;margin-top:6px}.lg .pv{width:64px;height:64px;border-radius:14px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;background:#fff;flex:none}.lg .pv img{max-width:100%;max-height:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:700;cursor:pointer;text-decoration:none;color:var(--txt)}
+.btn.pri{background:var(--lime);color:#111311;border:0}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.paper{background:#fff;color:#222;border-radius:12px;padding:14px;margin-top:12px;font-size:12px}.paper .h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.paper .h img{width:32px;height:32px;object-fit:contain}.paper .h b{font-size:15px}.paper .ln{height:6px;border-radius:3px;background:#e5e7eb;margin:5px 0}.paper .ft{color:#888;font-size:10px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#F4F4F0;color:#111311;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}.toast.on{opacity:1}
+</style>
+</head>
+<body data-tab="more">
+<header><div class="hd"><a href="../"><img src="../logo.png" alt="">SAMVID</a><span class="t">Pro</span></div></header>
+<main class="wrap">
+<div class="hero"><h1>Samvid <span>Pro</span></h1><p>Your plans, and the name and logo that go on your reports.</p></div>
+<div id="msg"></div>
+<div class="cd"><h3>Your Pro plans</h3><div class="s">On this phone or computer</div><div id="plans"></div></div>
+<div class="cd" id="brandcd"><h3>Your brand</h3><div class="s">Appears on Pro reports in Cash Book, Dashboard, Checklist and Fixture Maker</div>
+<label for="bn">Business or your name</label><input id="bn" type="text" maxlength="60" placeholder="e.g. Sharma General Store">
+<label for="bl">Short line under the name (optional)</label><input id="bl" type="text" maxlength="80" placeholder="e.g. Rajpur Road, Dehradun  |  98765 43210">
+<label>Logo (optional)</label><div class="lg"><div class="pv" id="lpv"><span style="color:#999;font-size:11px">No logo</span></div><div><button class="btn" id="lup" type="button">Upload logo</button> <button class="btn" id="lrm" type="button" hidden>Remove</button><input type="file" id="lf" accept="image/*" hidden></div></div>
+<div class="paper" aria-label="Report preview"><div class="h"><img id="ppl" alt="" hidden><div><b id="ppn">Your business name</b><div id="ppline" style="color:#666;font-size:10px"></div></div></div><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:80%"></div><div class="ft" id="ppf">Prepared by Your business name</div></div>
+</div>
+<div class="cd"><h3>Have a Pro code?</h3><div class="s">Paste the link or code you got from Samvid on WhatsApp</div><input id="code" type="text" placeholder="Paste here"><div class="row"><button class="btn pri" id="act" type="button">Activate Pro</button><a class="btn" href="../pricing/#pro">See Pro plans</a></div></div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../pro.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
+const fd=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const TOOL={cv:'../cv/',cash:'../cash/',dash:'../dashboard/',check:'../checklist/',fix:'../planner/',all:'../today/'};
+function plans(){const p=svPro.plans();$('plans').innerHTML=p.length?p.map(x=>`<div class="pl"><div><b>${esc(svPro.names[x.t])}</b><span>Active till ${fd(x.exp)}${x.n?', for '+esc(x.n):''}</span></div><em>PRO</em></div>`).join(''):'<p style="margin:0;color:var(--mut)">No Pro plan yet. All tools stay free to use.</p>';}
+function brandUI(){const b=svPro.brand();$('bn').value=b.name||'';$('bl').value=b.line||'';
+ $('lpv').innerHTML=b.logo?'<img src="'+b.logo+'" alt="Your logo">':'<span style="color:#999;font-size:11px">No logo</span>';$('lrm').hidden=!b.logo;
+ $('ppn').textContent=b.name||'Your business name';$('ppline').textContent=b.line||'';$('ppf').textContent='Prepared by '+(b.name||'Your business name');const im=$('ppl');im.hidden=!b.logo;if(b.logo)im.src=b.logo;}
+function saveB(patch){svPro.setBrand(Object.assign(svPro.brand(),patch));brandUI();}
+$('bn').oninput=e=>saveB({name:e.target.value.trim()});$('bl').oninput=e=>saveB({line:e.target.value.trim()});
+$('lup').onclick=()=>$('lf').click();$('lrm').onclick=()=>saveB({logo:''});
+$('lf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image(),r=new FileReader();r.onload=()=>{img.onload=()=>{const M=320,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);saveB({logo:c.toDataURL('image/jpeg',.88)});toast('Logo saved');};img.src=r.result;};r.readAsDataURL(f);};
+function run(code){$('msg').innerHTML='';svPro.activate(code).then(p=>{$('msg').innerHTML=`<div class="cd ok"><div style="font-weight:700;color:var(--lime)">Pro is active</div><div class="big">${esc(svPro.names[p.t])}</div><div style="color:var(--mut)">Active till ${fd(p.exp)}. Thank you for choosing Samvid.</div><div class="row" style="justify-content:center"><a class="btn pri" href="${TOOL[p.t]}">Open ${p.t==='all'?'My Day':esc(svPro.names[p.t])}</a><a class="btn" href="#brandcd">Add your logo</a></div></div>`;plans();brandUI();$('code').value='';history.replaceState(null,'',location.pathname);})
+ .catch(e=>{$('msg').innerHTML=`<div class="cd err"><b>Could not activate</b><div style="color:var(--mut);margin-top:4px">${esc(e.message)}</div><div class="row"><a class="btn" href="https://wa.me/918193968270?text=${encodeURIComponent('Namaste Amit ji, my Samvid Pro code is not working.')}">Ask Samvid on WhatsApp</a></div></div>`;});}
+$('act').onclick=()=>{const v=$('code').value.trim();if(!v){toast('Paste your code first');return;}run(v);};
+plans();brandUI();const k=new URLSearchParams(location.search).get('k');if(k)run(k);
+</script>
+<script src="../app.js"></script>
+</body>
+</html>
