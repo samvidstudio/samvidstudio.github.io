@@ -1,7 +1,7 @@
 /* Samvid welcome offer: shown only to new visitors, hidden once claimed on this device. */
 (function(){
   var PCT = 15, DAYS = 30, KEY = 'sv_offer_v1', WA = '918193968270';
-  var LEAD_URL = ''; /* Google Apps Script web app URL, added when Amit deploys it */
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbzSTzR7RTGyysEIwKk8yU7v_uU9w2SzHhciU7qWqc1YM4zF9H4ohEzhv3pgn3Sb8gQ/exec'; /* Google Apps Script web app URL, added when Amit deploys it */
   var BASE = (document.currentScript && document.currentScript.src || '').replace(/offer\.js.*$/, '');
   function get(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } }
   function set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
