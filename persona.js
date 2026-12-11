@@ -97,9 +97,8 @@
         + '<a href="' + p.a2[1] + '" style="border:1px solid rgba(255,255,255,0.22);color:#F4F4F0;text-decoration:none;font-weight:600;font-size:16px;padding:16px 26px;border-radius:12px">' + p.a2[0] + '</a>';
       bar.innerHTML = '<span>Showing what fits: <b>' + p.label.replace(/^I (am |want to )?/, function(m){ return m === 'I ' ? '' : ''; }) + '</b></span><button type="button">Change</button>';
       bar.querySelector('b').textContent = p.label;
-      bar.querySelector('button').onclick = function(){ set(null); apply(null); };
+      bar.querySelector('button').onclick = function(){ set(null); apply(null); window.svPersona.current = null; document.dispatchEvent(new CustomEvent('svpersona', { detail: null })); };
     }
-    var mock = document.querySelector('.hmock'); if (mock) mock.style.visibility = (p && !p.offer) ? 'hidden' : '';
     var sec = document.getElementById('start'); if (sec) sec.style.display = p ? 'none' : '';
     // quick tiles (phones)
     var qt = document.querySelector('.qt');
@@ -119,12 +118,13 @@
       else if (freeNext) freeNext.parentNode.insertBefore(free, freeNext);
     }
   }
-  function choose(k){ set(k); apply(k); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ scrollTo(0, 0); } }
+  function choose(k){ set(k); apply(k); window.svPersona.current = k; document.dispatchEvent(new CustomEvent('svpersona', { detail: k })); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ scrollTo(0, 0); } }
 
   // the "Start here" cards on desktop choose instead of leaving the page
   var map = { 'designs/#business': 'biz', 'designs/#creator': 'creator', 'cv/': 'job', '#tools': 'work' };
   document.querySelectorAll('#start a.pick').forEach(function(a){ var k = map[a.getAttribute('href')]; if (k) a.addEventListener('click', function(e){ e.preventDefault(); choose(k); }); });
 
-  apply(detect());
-  window.svPersona = { set: choose, list: P };
+  var first = detect();
+  window.svPersona = { set: choose, list: P, current: first };
+  apply(first);
 })();
