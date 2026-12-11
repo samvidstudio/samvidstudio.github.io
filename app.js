@@ -63,6 +63,6 @@ window.svOfferInstall=function(){try{if(standalone()||localStorage.getItem('sv_i
   s.el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){s.close();if(b.getAttribute('data-a')==='1')window.svInstall();};});},900);};
 
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register(BASE+'sw.js').catch(function(){});});
-function boot(){tabs();topbar();['motion.js','logo.js','scroll3d.js'].forEach(function(f){var m=document.createElement('script');m.src=BASE+f;document.head.appendChild(m);});}
+function boot(){tabs();topbar();['pro.js','motion.js','logo.js','scroll3d.js'].forEach(function(f){var m=document.createElement('script');m.src=BASE+f;document.head.appendChild(m);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
