@@ -104,7 +104,7 @@ function dayView(){const L=D.e.filter(x=>x.d===V.day).sort((a,b)=>b.ts-a.ts);con
  h+='<div class="sec">'+L.length+' entries</div>'+(L.length?L.map(row).join(''):'<div class="empty">No entries yet. Tap "Money in" after a sale, or "Money out" after a payment.</div>');
  if(L.length)h+='<div class="acts"><button class="act" id="wa"><i>WA</i><div><b>Share today\'s summary</b><span>Send to your partner or yourself on WhatsApp</span></div></button></div>';
  return h;}
-function row(x){return'<button class="row" data-e="'+x.id+'"><span class="ic '+(x.t==='in'?'i':'o')+'">'+(x.t==='in'?'+':'−')+'</span><span class="tx"><b>'+esc(x.n||x.c)+'</b><span>'+esc(x.c)+' · '+x.m+' · '+new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'</span></span><span class="am '+(x.t==='in'?'in':'out')+'">'+(x.t==='in'?'+':'−')+rs(x.a)+'</span></button>';}
+function row(x){return'<button class="row" data-e="'+x.id+'"><span class="ic '+(x.t==='in'?'i':'o')+'">'+(x.t==='in'?'+':'−')+'</span><span class="tx"><b>'+esc(x.n||x.c)+'</b><span>'+(x.n?esc(x.c)+' · ':'')+x.m+' · '+new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'</span></span><span class="am '+(x.t==='in'?'in':'out')+'">'+(x.t==='in'?'+':'−')+rs(x.a)+'</span></button>';}
 function entry(type,ex){const t=ex?ex.t:type;const cats=t==='in'?CI:CO;let c=ex?ex.c:cats[0],m=ex?ex.m:(D.lastMode||'Cash');
  const w=document.createElement('div');w.className='sheet';
  w.innerHTML='<div class="pn"><h3>'+(ex?'Edit entry':t==='in'?'Money in':'Money out')+'</h3><div class="amt"><span>₹</span><input id="am" inputmode="decimal" placeholder="0" value="'+(ex?ex.a:'')+'" aria-label="Amount"></div>'+
