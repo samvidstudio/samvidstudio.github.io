@@ -12,8 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Samvid">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="canonical" href="https://samvidstudio.com/checklist/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Samvid Checklist","url":"https://samvidstudio.com/checklist/","description":"Free checklist app for any business or daily routine. Daily score, streak, action plan, PDF and WhatsApp sharing.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"creator":{"@type":"Organization","name":"Samvid","url":"https://samvidstudio.com/"}}</script>
 <script src="/stats.js" defer></script>
 <style>
@@ -95,11 +94,12 @@ footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer 
 [hidden]{display:none!important}
 </style>
 </head>
-<body>
-<header><div class="hd"><a class="b" href="../"><img src="../logo.png" alt="">SAMVID</a><nav><a href="./" class="on">Checklist</a><a href="../planner/">Fixtures</a><a href="../cv/">CV</a></nav></div></header>
+<body data-tab="check">
+<header><div class="hd"><a class="b" href="../"><img src="../logo.png" alt="">SAMVID</a></div></header>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
 <div class="toast" id="toast"></div>
+<script src="/app.js"></script>
 <script src="library.js"></script>
 <script>
 const KEY='samvid_checks_v1';
@@ -165,8 +165,9 @@ function dueToday(l){const r=lastRun(l.id);if(!r)return true;if(l.f==='once')ret
 const TIPS=['Small daily checks prevent big problems. Teams that check every day fix issues before customers notice them.','Put your most important checks at the top. People pay most attention to the first few items.','Mark only truly dangerous items as critical, so a red flag always means "act now".','Share today\'s score with your team. People improve what they can see.','Fix one gap today, not all of them. Small steps build the habit.','Same time, same place: checks done at a fixed time become automatic within a few weeks.','A photo of a fixed problem is the best proof. Keep one in your team group.','If an item is always "Not applicable", remove it. Short lists get used.'];
 
 function bar(h){const b=$('#bar');if(!h){b.hidden=true;return;}b.hidden=false;$('#barIn').innerHTML=h;}
-function go(v){clearTimeout(window._qt);V=v;window.scrollTo(0,0);render();}
-function render(){({home,pick,run,result,history,edit})[V.view]();}
+function go(v,noPush){clearTimeout(window._qt);V=v;if(!noPush){try{history.pushState(JSON.parse(JSON.stringify(v)),'');}catch(e){}}window.scrollTo(0,0);render();}
+window.addEventListener('popstate',e=>{const v=e.state&&e.state.view?e.state:{view:'home'};if(v.view==='run'&&(!D.lists.find(x=>x.id===v.id)||D.runs.some(r=>r.listId===v.id&&r.t>=v.t)))return go({view:'home'},true);if((v.view==='result')&&!D.runs.find(x=>x.id===v.run))return go({view:'home'},true);go(v,true);});
+function render(){({home,pick,run,result,history:hist,edit})[V.view]();}
 
 function foot(){return'<a class="cta" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20would%20like%20a%20custom%20checklist%20app%20for%20my%20team." target="_blank" rel="noopener"><b>Want this for your team or branches?</b><br><span style="color:var(--mut);font-size:14px">Your logo, your checklists, team reports. Talk to Samvid.</span></a><footer>Built by <a href="../">Samvid</a>. Your checklists stay on this phone.<br>A self-check tool. It does not replace official inspections.</footer>';}
 
@@ -230,7 +231,7 @@ function edit(){const l=D.lists.find(x=>x.id===V.id);if(!l)return go({view:'home
  a.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{sync();l.items.splice(+b.dataset.d,1);if(!l.items.length)l.items.push({t:''});save();edit();});
  $('#add').onclick=()=>{sync();l.items.push({t:''});save();edit();const ins=a.querySelectorAll('[data-i]');ins[ins.length-1].focus();};
  $('#rem').onclick=()=>{sync();reminder(l);};
- if($('#del'))$('#del').onclick=()=>{if(confirm('Delete "'+l.n+'" and its history?')){D.lists=D.lists.filter(x=>x.id!==l.id);D.runs=D.runs.filter(r=>r.listId!==l.id);save();go({view:'home'});}};
+ if($('#del'))$('#del').onclick=async()=>{if(!await svConfirm('Delete this checklist?','"'+esc(l.n)+'" and its history will be removed from this phone.','Delete',true))return;const bl=JSON.stringify(D);D.lists=D.lists.filter(x=>x.id!==l.id);D.runs=D.runs.filter(r=>r.listId!==l.id);save();go({view:'home'});svUndo('Checklist deleted',()=>{D=JSON.parse(bl);save();go({view:'home'});});};
  bar('<button class="btn sec2" id="bk">Done</button><button class="btn pri" id="st">Start check</button>');
  $('#bk').onclick=()=>{sync();l.items=l.items.filter(x=>x.t.trim());save();go({view:'home'});};
  $('#st').onclick=()=>{sync();l.items=l.items.filter(x=>x.t.trim());if(!l.items.length){toast('Add at least one check.');return;}save();startRun(l.id);};}
@@ -249,15 +250,15 @@ function run(){const l=D.lists.find(x=>x.id===V.id);const a=$('#app');const n=l.
  let ls='';l.items.forEach((it,i)=>{if(it.sec&&it.sec!==ls){h+='<div class="sec">'+esc(it.sec)+'</div>';ls=it.sec;}
   h+='<div class="q" id="q'+i+'"><div class="t">'+(it.crit?'<span class="crit">CRITICAL</span>':'')+'<span>'+esc(it.t)+'</span></div><div class="ans">'+[['y','Yes'],['p','Partly'],['n','No'],['na','N/A']].map(([v,t])=>'<button data-q="'+i+'" data-v="'+v+'" aria-pressed="'+(V.ans[i]===v)+'">'+t+'</button>').join('')+'</div></div>';});
  a.innerHTML=h;
- a.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q;V.ans[i]=b.dataset.v;
+ a.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q;V.ans[i]=b.dataset.v;svTap();
   b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const d=Object.keys(V.ans).length;a.querySelector('.prog i').style.width=Math.round(d/n*100)+'%';$('#pc').textContent=d+' of '+n+' answered';$('#fin').disabled=false;
   const nx=document.getElementById('q'+(i+1));if(nx&&V.ans[i+1]===undefined)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),120);});
  bar('<button class="btn sec2" id="bk">Later</button><button class="btn pri" id="fin"'+(done?'':' disabled')+'>See my score</button>');
  $('#bk').onclick=()=>go({view:'home'});
- $('#fin').onclick=()=>{const miss=n-Object.keys(V.ans).length;if(miss&&!confirm(miss+' checks are not answered. They will count as not checked. See the score anyway?'))return;
+ $('#fin').onclick=async()=>{const miss=n-Object.keys(V.ans).length;if(miss&&!await svConfirm(miss+' checks not answered','They will be left out of the score. You can still see your score now.','See score'))return;
   const s=scoreOf(l,V.ans);const prev=lastRun(l.id);const r={id:uid(),listId:l.id,date:today(),t:Date.now(),ans:V.ans,pct:s.pct,crit:s.crit,acts:{},prev:prev?prev.pct:null};
-  D.runs.push(r);save();go({view:'result',run:r.id,fresh:true});};}
+  D.runs.push(r);save();go({view:'result',run:r.id,fresh:true});if(D.runs.length===1)svOfferInstall();};}
 
 function result(){const r=D.runs.find(x=>x.id===V.run);const l=D.lists.find(x=>x.id===r.listId);const a=$('#app');
  const cls=r.pct>=85?'':r.pct>=60?'mid':'low';const diff=r.prev==null?null:r.pct-r.prev;const st=streak();
@@ -273,7 +274,7 @@ function result(){const r=D.runs.find(x=>x.id===V.run);const l=D.lists.find(x=>x
  $('#wa').onclick=()=>shareWa(l,r,gaps);$('#pdf').onclick=()=>makePdf(l,r);$('#his').onclick=()=>go({view:'history',id:l.id});
  bar('<button class="btn sec2" id="ed">Edit list</button><button class="btn pri" id="hm">Done</button>');$('#ed').onclick=()=>go({view:'edit',id:l.id});$('#hm').onclick=()=>go({view:'home'});}
 
-function history(){const l=D.lists.find(x=>x.id===V.id);const rs=runsOf(l.id);const a=$('#app');const last=rs.slice(-12);
+function hist(){const l=D.lists.find(x=>x.id===V.id);const rs=runsOf(l.id);const a=$('#app');const last=rs.slice(-12);
  let h='<h1 style="margin-top:18px">'+esc(l.n)+'</h1><p class="lead">'+rs.length+' checks done'+(rs.length?' · average '+Math.round(rs.reduce((s,x)=>s+x.pct,0)/rs.length)+'%':'')+'</p>';
  h+='<div class="card"><div class="chart">'+(last.length?last.map(r=>'<div><span>'+r.pct+'</span><i style="height:'+Math.max(3,r.pct)+'%;'+(r.crit?'background:var(--red)':'')+'"></i><span>'+fmt(r.date)+'</span></div>').join(''):'<p class="empty">No checks yet</p>')+'</div></div>';
  h+=rs.slice().reverse().map(r=>'<button class="li" data-r="'+r.id+'"><span class="ic">'+r.pct+'%</span><span class="tx"><b>'+fmt(r.date)+'</b><span>'+(r.crit?r.crit+' critical · ':'')+Object.values(r.ans).filter(v=>v==='n'||v==='p').length+' gaps</span></span><span class="go">Open</span></button>').join('');
@@ -294,12 +295,13 @@ async function makePdf(l,r){toast('Making your PDF...');try{if(!window.pdfMake){
  pdfMake.createPdf(JSON.parse(JSON.stringify(doc))).download(l.n.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_'+r.date+'.pdf');}
 
 /* Install as app */
-let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(V.view==='home')render();});
+
 const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function installCard(){if(standalone())return'';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- return'<button class="act" id="inst"><i>APP</i><div><b>Add Samvid to your home screen</b><span>'+(deferred?'One tap. Opens like an app, works offline.':ios?'Tap Share, then "Add to Home Screen".':'In the browser menu, tap "Add to Home screen" or "Install app".')+'</span></div></button>';}
-function bindInstall(){const b=$('#inst');if(b&&deferred)b.onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;render();};}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+ return'<button class="act" id="inst"><i>APP</i><div><b>Add Samvid to your home screen</b><span>'+(svCanInstall()?'One tap. Opens like an app, works offline.':ios?'Tap Share, then "Add to Home Screen".':'In the browser menu, tap "Add to Home screen" or "Install app".')+'</span></div></button>';}
+function bindInstall(){const b=$('#inst');if(b&&svCanInstall())b.onclick=async()=>{await svInstall();render();};}
+window.addEventListener('beforeinstallprompt',()=>{if(V.view==='home')setTimeout(render,0);});
+try{history.replaceState(JSON.parse(JSON.stringify(V)),'');}catch(e){}
 render();
 </script>
 </body>
