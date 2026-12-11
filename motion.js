@@ -80,7 +80,7 @@
         else picks.push([ch, 0]);
       });
     });
-    picks.forEach(function(p){ var e = p[0]; if (e.classList.contains('svr') || e.closest('.svshow,.svm,.svsheet')) return;
+    picks.forEach(function(p){ var e = p[0]; if (e.classList.contains('svr') || e.closest('.svshow,.svm,.svsheet,.sv3how,.svcube') || e.classList.contains('stk')) return;
       if (e.getBoundingClientRect().top < innerHeight * .92) return; // already on screen: never hide it
       e.style.setProperty('--sd', Math.min(p[1], 480) + 'ms'); e.classList.add('svr'); io.observe(e); });
     /* headline sheen on section titles */
@@ -107,7 +107,7 @@
       var cs = getComputedStyle(e); if (parseFloat(cs.borderTopLeftRadius) < 14) return; if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none') return;
       if (e.parentElement && list.indexOf(e.parentElement) > -1) return; list.push(e); });
     list.forEach(function(e){
-      if (e.dataset.svt || e.closest('.svshow,.svm,.svsheet,header,nav,.tb,.paper') || e.querySelector('iframe,input,textarea,select,.svshow')) return;
+      if (e.dataset.svt || e.closest('.svshow,.svm,.svsheet,header,nav,.tb,.paper,.sv3how,.svcube') || e.querySelector('iframe,input,textarea,select,.svshow')) return;
       if (TOOL && !e.matches('.ft,.pick,.pro,.kp,.cd,.st button')) return; // inside tools keep it calm
       e.dataset.svt = 1; e.classList.add('svt'); var ot = e.style.transform || '';
       if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
