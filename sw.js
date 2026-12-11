@@ -1,6 +1,6 @@
 /* Samvid offline helper. Pages: fresh from the network, saved copy if the network is slow or off.
    Fonts, scripts and images: saved copy first for speed, refreshed in the background. */
-const C='samvid-v4';
+const C='samvid-v5';
 const PRE=['/today/','/cash/','/checklist/','/checklist/library.js','/planner/','/cv/','/app.js','/fonts/fonts.css','/fonts/inter-latin-400-normal.woff2','/fonts/inter-latin-600-normal.woff2','/fonts/inter-latin-700-normal.woff2','/fonts/plus-jakarta-sans-latin-800-normal.woff2','/logo.png','/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).catch(()=>{}));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
