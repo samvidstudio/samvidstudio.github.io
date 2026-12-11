@@ -2,8 +2,8 @@
   "id": "/checklist/",
   "name": "Samvid",
   "short_name": "Samvid",
-  "description": "Free daily tools by Samvid: Checklist, Fixture Maker and Smart CV maker.",
-  "start_url": "/checklist/?app=1",
+  "description": "Your day on one screen: Checklist, Cash Book, Smart CV maker and Fixture Maker by Samvid.",
+  "start_url": "/today/?app=1",
   "scope": "/",
   "display": "standalone",
   "background_color": "#111311",
@@ -13,7 +13,9 @@
     {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ],
   "shortcuts": [
+    {"name": "Today", "url": "/today/"},
     {"name": "Checklist", "url": "/checklist/"},
+    {"name": "Cash Book", "url": "/cash/"},
     {"name": "Fixture Maker", "url": "/planner/"},
     {"name": "Smart CV maker", "url": "/cv/"}
   ]

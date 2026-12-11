@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today | Samvid</title>
+<meta name="description" content="Your day on one screen: checks due today, money in and out, your tournament and your CV. Free Samvid tools, data stays on your phone.">
+<meta name="theme-color" content="#111311">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
+<script src="/stats.js" defer></script>
+<style>
+:root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--lime2:#C8F27A;--txt:#F4F4F0;--mut:#A9ADA6;--red:#F87171;--warn:#FBBF77}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 100px}
+header{border-bottom:1px solid var(--line)}
+.hd{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.hd a{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font:800 15px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:2px}.hd img{width:28px;height:28px;border-radius:8px}
+.hd .t{margin-left:auto;font-size:13px;color:var(--mut)}
+.eb{color:var(--lime2);font-weight:600;font-size:14px;margin:18px 0 2px}
+h1{font-size:28px;line-height:1.15;margin:0 0 14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;color:var(--txt);text-decoration:none}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ch b{font:800 17px 'Plus Jakarta Sans',Inter,sans-serif}.ch a,.ch span{font-size:13px;color:var(--lime);text-decoration:none;font-weight:700}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s{background:#111311;border-radius:12px;padding:10px;text-align:center}.s b{display:block;font:800 20px 'Plus Jakarta Sans',Inter,sans-serif}.s small{font-size:11.5px;color:var(--mut)}
+.in{color:var(--lime)}.out{color:var(--red)}
+.it{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);color:var(--txt);text-decoration:none}
+.it:first-of-type{border-top:0}
+.it .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 12px Inter,sans-serif;background:rgba(163,230,53,.14);color:var(--lime)}
+.it .ic.done{background:var(--lime);color:#111311}
+.it .tx{flex:1;min-width:0}.it .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.it .tx span{font-size:12.5px;color:var(--mut)}
+.it .go{font-weight:700;color:var(--lime);font-size:14px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qa a{display:block;text-align:center;padding:13px;border-radius:14px;font-weight:800;text-decoration:none}
+.qa .i{background:var(--lime);color:#111311}.qa .o{background:var(--red);color:#111311}
+.tip{background:rgba(163,230,53,.08);border:1px dashed rgba(163,230,53,.45);border-radius:16px;padding:14px;margin:12px 0;font-size:14.5px}
+.tip b{display:block;color:var(--lime2);font-size:12px;letter-spacing:.6px;margin-bottom:4px}
+.start a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;color:var(--txt);text-decoration:none}
+.start a i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(163,230,53,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
+.start b{display:block}.start span{font-size:13px;color:var(--mut)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--lime)}
+footer{text-align:center;font-size:13px;color:var(--mut);margin:22px 0 0}footer a{color:var(--mut)}
+</style>
+</head>
+<body data-tab="today">
+<header><div class="hd"><a href="../"><img src="../logo.png" alt="">SAMVID</a><span class="t" id="dt"></span></div></header>
+<main class="wrap" id="app"></main>
+<script src="../app.js"></script>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date(),TODAY=ymd(now);const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const CK=get('samvid_checks_v1')||{lists:[],runs:[]},CA=get('samvid_cash_v1')||{e:[]},FX=get('samvid_fixtures_v1'),CV=get('samvid_cv_v3');
+const TIPS=['Do your most important check first thing. Small daily checks prevent big problems.','Note every payment the moment it happens. At month end, the numbers add up by themselves.','Share today\'s score with your team. People improve what they can see.','A short daily habit beats a long monthly one. Two minutes a day is enough.','Back up your cash book once a week from the Month tab. It keeps your data safe on a new phone.','Update your CV after every new skill or project, not only when you need a job.','Same time, same place: a check done at a fixed time becomes automatic within a few weeks.','Fix one gap today, not all of them. Small steps build the habit.'];
+function streak(){const days=new Set(CK.runs.map(r=>r.date).concat(CA.e.map(x=>x.d)));let n=0;const d=new Date();if(!days.has(TODAY))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function due(l){const r=CK.runs.filter(x=>x.listId===l.id).sort((a,b)=>a.t-b.t).pop();if(!r)return{due:true};if(r.date===TODAY)return{done:true,r};if(l.f==='once')return{later:true,r};const days=(new Date(TODAY)-new Date(r.date))/864e5;return{due:l.f==='daily'?days>=1:l.f==='weekly'?days>=7:days>=28,r};}
+const h0=now.getHours();const greet=h0<12?'Good morning':h0<17?'Good afternoon':'Good evening';
+$('#dt').textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const used=CK.lists.length||CA.e.length||(FX&&FX.teams&&FX.teams.length)||(CV&&CV.name);
+let h='<div class="eb">'+greet+(CV&&CV.name?', '+esc(String(CV.name).split(' ')[0]):'')+'</div><h1>'+(used?'Your day on one screen':'Start your day with Samvid')+'</h1>';
+if(!used){h+='<p style="color:var(--mut);margin:-4px 0 6px">Free tools that remember things for you. Pick one to begin. Your data stays on this phone.</p><div class="start">'+
+ '<a href="../checklist/"><i>CHK</i><div><b>Add a daily check</b><span>Shop opening, kitchen, morning routine, anything</span></div></a>'+
+ '<a href="../cash/"><i>₹</i><div><b>Start your cash book</b><span>Money in, money out, today\'s balance</span></div></a>'+
+ '<a href="../cv/"><i>CV</i><div><b>Make your CV</b><span>Free and ATS friendly, in 10 minutes</span></div></a>'+
+ '<a href="../planner/"><i>FIX</i><div><b>Plan a tournament</b><span>Fair fixtures and live results</span></div></a></div>';}
+else{const st=streak();const doneToday=CK.runs.filter(r=>r.date===TODAY).length;const ct=CA.e.filter(x=>x.d===TODAY);let ti=0,to=0;ct.forEach(x=>x.t==='in'?ti+=x.a:to+=x.a);
+ h+='<div class="card"><div class="st"><div class="s"><b class="in">'+st+'</b><small>Day streak</small></div><div class="s"><b>'+doneToday+'</b><small>Checks today</small></div><div class="s"><b class="'+(ti-to<0?'out':'in')+'">'+rs(ti-to)+'</b><small>Today\'s balance</small></div></div></div>';
+ if(CK.lists.length){const ls=CK.lists.map(l=>({l,s:due(l)})).sort((a,b)=>(b.s.due?2:0)+(b.s.done?1:0)-((a.s.due?2:0)+(a.s.done?1:0)));
+  h+='<div class="card"><div class="ch"><b>Checks</b><a href="../checklist/">All</a></div>'+ls.slice(0,5).map(({l,s})=>'<a class="it" href="../checklist/?open='+l.id+'"><span class="ic'+(s.done?' done':'')+'">'+(s.r?s.r.pct+'%':'NEW')+'</span><span class="tx"><b>'+esc(l.n)+'</b><span>'+(s.done?'Done today':s.due?'Due now':'Not due yet')+'</span></span><span class="go">'+(s.done?'View':'Start')+'</span></a>').join('')+'</div>';}
+ else h+='<a class="card" href="../checklist/"><div class="ch"><b>Checks</b><span>Add</span></div><span style="color:var(--mut);font-size:14px">Add a daily check for your shop, home or routine.</span></a>';
+ h+='<div class="card"><div class="ch"><b>Money today</b><a href="../cash/">Cash book</a></div><div class="st"><div class="s"><b class="in">'+rs(ti)+'</b><small>In</small></div><div class="s"><b class="out">'+rs(to)+'</b><small>Out</small></div><div class="s"><b>'+ct.length+'</b><small>Entries</small></div></div><div class="qa"><a class="i" href="../cash/?add=in">+ Money in</a><a class="o" href="../cash/?add=out">− Money out</a></div></div>';
+ if(FX&&FX.teams&&FX.teams.length&&FX.step===3){const n=Object.values(FX.res||{}).filter(r=>r&&r.w).length;h+='<a class="card" href="../planner/"><div class="ch"><b>'+esc(FX.name||'Your tournament')+'</b><span>Open</span></div><span style="color:var(--mut);font-size:14px">'+FX.teams.length+' entries · '+n+' results entered</span></a>';}
+ if(CV&&CV.name){const f=['name','role','email','phone','summary'].filter(k=>CV[k]).length+((CV.jobs||[]).length?2:0)+((CV.edus||[]).length?1:0)+((CV.skills||[]).length>=5?2:0);const pct=Math.min(100,Math.round(f/10*100));
+  h+='<a class="card" href="../cv/"><div class="ch"><b>Your CV</b><span>Update</span></div><span style="font-size:14px">'+esc(CV.name)+(CV.role?' · '+esc(CV.role):'')+'</span><div class="bar"><i style="width:'+pct+'%"></i></div><span style="color:var(--mut);font-size:12.5px">'+(pct<100?'Add more to make it stronger':'Looking strong')+'</span></a>';}
+ else h+='<a class="card" href="../cv/"><div class="ch"><b>Your CV</b><span>Make</span></div><span style="color:var(--mut);font-size:14px">Free, ATS friendly CV in 10 minutes.</span></a>';}
+const di=Math.floor(new Date(TODAY)/864e5)%TIPS.length;
+h+='<div class="tip"><b>TIP OF THE DAY</b>'+TIPS[di]+'</div><footer>Samvid tools are free. Your data stays on this phone.<br><a href="../">Visit samvidstudio.com</a></footer>';
+$('#app').innerHTML=h;
+</script>
+</body>
+</html>
