@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111311">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="canonical" href="https://samvidstudio.com/planner/">
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--lime2:#C8F27A;--txt:#F4F4F0;--mut:#A9ADA6;--warn:#FBBF77}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -93,8 +93,9 @@ footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer 
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar"><div class="in" id="barIn"></div></div>
 <div class="toast" id="toast"></div>
-<script src="/app.js"></script>
+<script src="../app.js"></script>
 <script>
+window.svConfirm=window.svConfirm||((t,m)=>Promise.resolve(confirm(t+(m?'\n'+m:''))));window.svUndo=window.svUndo||(()=>{});window.svTap=window.svTap||(()=>{});window.svOfferInstall=window.svOfferInstall||(()=>{});window.svCanInstall=window.svCanInstall||(()=>false);window.svInstall=window.svInstall||(()=>Promise.resolve(false));
 const KEY='samvid_fixtures_v1';
 const SPORTS={
  cricket:{n:'Cricket',draw:false,pts:[2,1,0],rules:'Overs per side: 6\nPlayers per team: 11\nTie: super over',score:'e.g. 84/3'},
