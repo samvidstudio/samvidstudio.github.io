@@ -88,6 +88,7 @@ function shift(n){const d=new Date(V.day+'T00:00:00');d.setDate(d.getDate()+n);c
 function render(){const a=$('#app');window.scrollTo(0,0);
  let h='<div class="seg"><button data-t="day" aria-pressed="'+(V.tab==='day')+'">Day</button><button data-t="month" aria-pressed="'+(V.tab==='month')+'">Month</button></div>';
  h+=V.tab==='day'?dayView():monthView();
+ if(D.e&&D.e.length)h+='<a class="cta" href="../dashboard/?from=cash"><b>See your Cash Book as a dashboard</b><br><span style="color:var(--mut);font-size:14px">Charts by category and by day. Free.</span></a>';
  h+='<a class="cta" href="https://wa.me/918193968270?text='+encodeURIComponent('Namaste Amit ji, I would like a sales and expense report tool for my business.')+'" target="_blank" rel="noopener"><b>Want automatic sales reports for your team?</b><br><span style="color:var(--mut);font-size:14px">Many staff, one report, every month. Talk to Samvid.</span></a><footer>Built by <a href="../">Samvid</a>. Your entries stay on this phone. Back them up from the Month tab.</footer>';
  a.innerHTML=h;
  a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{V.tab=b.dataset.t;render();});
