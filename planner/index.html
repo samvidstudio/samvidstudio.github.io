@@ -212,7 +212,8 @@ function renderFixtures(){
  '<div class="tabs" role="tablist">'+rs.map((r,i)=>'<button class="tab" role="tab" data-r="'+i+'" aria-selected="'+(i===S.round)+'">'+(ko?roundName(i,rs.length):'Round '+(i+1))+'</button>').join('')+'</div>'+
  rs[S.round].filter(m=>!(ko&&m.a===null&&m.b===null)).map((m,i)=>matchCard(m,ko,i+1)).join('')+(!ko&&S.teams.length%2?(()=>{const inR=new Set(rs[S.round].flatMap(m=>[m.a,m.b]));const rest=S.teams.find(t=>!inR.has(t));return rest?'<p class="hint">'+esc(rest)+' rests this round.</p>':'';})():'')+
  '<div class="acts"><button class="act" id="pdf"><i>PDF</i><div><b>Download PDF</b><span>Fixtures and results, ready to print or send</span></div></button>'+
- '<button class="act" id="wa"><i>WA</i><div><b>Share on WhatsApp</b><span>Fixtures and results as a message</span></div></button></div>'+
+ '<button class="act" id="wa"><i>WA</i><div><b>Share on WhatsApp</b><span>Fixtures and results as a message</span></div></button>'+
+ '<button class="act" id="cert"><i>PRO</i><div><b>Winner certificates</b><span>'+(champ?'Champion, runner-up and every team, with your logo':'Ready when the winner is decided')+'</span></div></button></div>'+
  '<p class="hint">Tap a team to mark the winner. Tap again to undo. Scores are optional.</p>'+foot();
  a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.round=+b.dataset.r;save();renderFixtures();});
  a.querySelectorAll('.tm[data-id]').forEach(el=>el.onclick=e=>{if(e.target.tagName==='INPUT'||el.hasAttribute('disabled'))return;svTap();const id=el.dataset.id,t=el.dataset.t,r=S.res[id]||(S.res[id]={});r.w=r.w===t?null:t;save();
@@ -220,11 +221,37 @@ function renderFixtures(){
   renderFixtures();});
  a.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>{const r=S.res[b.dataset.draw]||(S.res[b.dataset.draw]={});r.w=r.w==='draw'?null:'draw';save();renderFixtures();});
  a.querySelectorAll('.sc').forEach(i=>{i.onclick=e=>e.stopPropagation();i.oninput=()=>{const r=S.res[i.dataset.sid]||(S.res[i.dataset.sid]={});r['s'+i.dataset.side]=i.value;save();};});
- $('#pdf').onclick=makePdf;$('#wa').onclick=shareWa;
+ $('#pdf').onclick=makePdf;$('#wa').onclick=shareWa;$('#cert').onclick=()=>certs(champ);
  bar('<button class="btn sec" id="ed">Edit</button><button class="btn pri" id="nw">New tournament</button>');
  $('#ed').onclick=()=>{S.step=2;save();render();};
  $('#nw').onclick=async()=>{if(!await svConfirm('Start a new tournament?','This one will be cleared from this phone.','Start new',true))return;const old=JSON.stringify(S);S=fresh();save();render();svUndo('Tournament cleared',()=>{S=JSON.parse(old);save();render();});};
 }
+
+/* Pro: winner certificates */
+function runnerUp(){const ko=S.format==='ko';if(ko){const r=koRounds(),f=r[r.length-1][0];if(!f.w)return'';return f.w===f.a?f.b:f.a;}const t=table();return t[1]?t[1].t:'';}
+async function certs(champ){
+ if(!(window.svPro&&svPro.has('fix'))){const s=await svConfirm('Winner certificates are part of Pro','Champion, runner-up and participation certificates for every team, with your logo and name. Fixture Maker Pro starts at ₹99 for a month.','See Pro plans');if(s)location.href='../pricing/'+(/index\.html$/.test(location.pathname)?'index.html':'')+'#pro';return;}
+ if(!champ){toast('Mark the final result first. Certificates are ready once the winner is decided.');return;}
+ try{if(!window.pdfMake){toast('Preparing certificates...');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js');}}catch(e){toast('Could not load. Check your internet.');return;}
+ const b=svPro.brand(),ru=runnerUp(),ko=S.format==='ko',G='#3F6212',L='#65A30D',W=842,H=595;
+ const sub=[sp().n,S.date?fmtDate(S.date):'',S.venue||''].filter(Boolean).join('   |   ');
+ const kinds=[['Champion',champ,'for winning the '+title()]];if(ru)kinds.push(['Runner-up',ru,'for finishing second in the '+title()]);
+ S.teams.filter(t=>t!==champ&&t!==ru).forEach(t=>kinds.push(['Participation',t,'for taking part in the '+title()]));
+ const content=[];kinds.forEach((k,i)=>{const pg=[];
+  if(b.logo)pg.push({image:b.logo,fit:[70,70],alignment:'center',margin:[0,0,0,6]});
+  pg.push({text:(b.name||'').toUpperCase(),alignment:'center',fontSize:11,bold:true,color:'#444',characterSpacing:2,margin:[0,0,0,18]});
+  pg.push({text:'CERTIFICATE',alignment:'center',fontSize:12,characterSpacing:6,color:'#777',margin:[0,0,0,10]});
+  pg.push({text:k[0],alignment:'center',fontSize:k[0]==='Participation'?38:56,bold:true,color:G});
+  pg.push({text:'Presented to',alignment:'center',fontSize:12,color:'#666',margin:[0,18,0,4]});
+  pg.push({text:k[1],alignment:'center',fontSize:40,bold:true,color:'#111'});
+  pg.push({text:k[2],alignment:'center',fontSize:15,color:'#444',margin:[0,12,0,6]});
+  if(sub)pg.push({text:sub,alignment:'center',fontSize:10,color:'#777'});
+  pg.push({columns:[{width:'*',text:''},{width:200,stack:[{canvas:[{type:'line',x1:0,y1:0,x2:200,y2:0,lineWidth:.8,lineColor:'#999'}]},{text:'Organiser',alignment:'center',fontSize:10,color:'#666',margin:[0,4,0,0]}]},{width:120,text:''},{width:200,stack:[{text:S.date?fmtDate(S.date):new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),alignment:'center',fontSize:11,margin:[0,-16,0,4]},{canvas:[{type:'line',x1:0,y1:0,x2:200,y2:0,lineWidth:.8,lineColor:'#999'}]},{text:'Date',alignment:'center',fontSize:10,color:'#666',margin:[0,4,0,0]}]},{width:'*',text:''}],margin:[0,64,0,0]});
+  content.push({stack:pg,pageBreak:i?'before':undefined});});
+ const doc={svRaw:true,pageSize:'A4',pageOrientation:'landscape',pageMargins:[70,b.logo?64:96,70,40],content,
+  background:()=>({canvas:[{type:'rect',x:0,y:0,w:W,h:H,color:'#FBFBF6'},{type:'rect',x:18,y:18,w:W-36,h:H-36,lineWidth:6,lineColor:L},{type:'rect',x:30,y:30,w:W-60,h:H-60,lineWidth:.8,lineColor:'#C9D3B5'}]}),
+  info:{title:title()+' certificates',creator:b.name||'Organiser'}};
+ pdfMake.createPdf(doc).download(title().replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_certificates.pdf');svTap();}
 function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}catch(e){return d;}}
 function lines(){const ko=S.format==='ko',rs=ko?koRounds():lgRounds(),out=[];
  rs.forEach((r,i)=>{const ms=r.filter(m=>!(m.a===null&&m.b===null));if(!ms.length)return;out.push({h:ko?roundName(i,rs.length):'Round '+(i+1),ms:ms.map(m=>{

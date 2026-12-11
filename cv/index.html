@@ -239,6 +239,14 @@ input[type=month]{color-scheme:dark}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}.tpls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tpl{padding:7px}.tpl span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:899px){body.svapp .mob-prev{bottom:calc(70px + env(safe-area-inset-bottom))!important}body.svapp{padding-bottom:70px}}
+.pchip{font:800 10.5px Inter,sans-serif;letter-spacing:.5px;background:#A3E635;color:#111311;padding:3px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.clm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}@media(min-width:800px){.clm{align-items:center}}
+.clm .pn{width:100%;max-width:620px;max-height:94vh;overflow:auto;background:#1B1E1B;border:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));color:#F4F4F0}@media(min-width:800px){.clm .pn{border-radius:22px}}
+.clm h3{margin:0 0 4px;font:800 21px 'Plus Jakarta Sans',Inter,sans-serif}.clm .mt{color:#A9ADA6;font-size:14px;margin:0 0 10px}
+.clm .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.clm label{display:block;font-size:13px;font-weight:600;color:#C9CCC5;margin:10px 0 5px}
+.clm input,.clm textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0F110F;color:#F4F4F0;font:15px/1.55 Inter,sans-serif;padding:12px 14px}.clm input{min-height:48px}
+.clm textarea{min-height:300px;resize:vertical}.clm .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.clm .bt button{min-height:50px;border-radius:12px;font:700 15px Inter,sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:transparent;color:#F4F4F0}.clm .bt .p{background:#A3E635;color:#111311;border:0}
+@media(max-width:560px){.clm .g2{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Samvid Smart CV maker", "url": "https://samvidstudio.com/cv/", "description": "Free ATS friendly CV maker. Type your job title or upload your old CV and download a clean PDF in 10 minutes. No signup.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Works in any modern phone or computer browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "creator": {"@type": "Organization", "name": "Samvid", "url": "https://samvidstudio.com/"}}</script>
 <script src="/stats.js" defer></script>
@@ -359,7 +367,8 @@ input[type=month]{color-scheme:dark}
 <h2 style="margin-top:10px">Final check</h2>
 <div class="checks" id="checks"></div>
 <button class="btn pri big-dl" id="dl">Download my CV (PDF)</button>
-<p class="note">A real text PDF that job portals can read. A small "Made with Samvid" line appears at the bottom.</p>
+<button class="btn sec" id="clBtn" type="button" style="width:100%;margin-top:10px">Write a cover letter for a job <span class="pchip">PRO</span></button>
+<p class="note" id="dlNote">A real text PDF that job portals can read. A small "Made with Samvid" line appears at the bottom.</p>
 <div class="nav"><button class="btn sec" data-prev>Back</button><span></span></div>
 </section>
 <p class="clr"><button type="button" id="clearAll">Clear my details from this device</button><span>Using a shared or cyber cafe computer? Tap this when you finish.</span></p>
@@ -837,8 +846,39 @@ $('pdfNote').textContent='Exact preview of your PDF: '+doc.numPages+(doc.numPage
 catch(e){$('pdfNote').textContent='Could not show the exact pages right now. Your download will still work.';}
 pdfBusy=false;if(pdfAgain){pdfAgain=false;drawPdf();}}
 
+
+/* Pro: cover letter that matches the CV */
+function clText(co,job,mgr){const m=model(),jb=m.sec.jobs[0],sk=m.sec.skills.slice(0,3),clean=t=>String(t||'').replace(/[\[\]]/g,'').trim(),low=t=>t?t.charAt(0).toLowerCase()+t.slice(1):'';
+ const yrs=S.yrs==='0'?'':(YRS.find(y=>y[0]===S.yrs)||[])[1];const ed=m.sec.edus[0];
+ const vb=t=>{t=clean(t).replace(/\.$/,'');const w=t.split(' ')[0]||'',r=t.slice(w.length);let v=w.toLowerCase();if(/(ches|shes|sses|xes|zes)$/.test(v))v=v.slice(0,-2);else if(/[^aeiou]ies$/.test(v))v=v.slice(0,-3)+'y';else if(/[^su]s$/.test(v))v=v.slice(0,-1);return v+r;};
+ const sj=sk.some(x=>/ and /i.test(x))?sk.join(', '):(sk.length>1?sk.slice(0,-1).join(', ')+' and '+sk[sk.length-1]:sk[0]);const J=job||m.role||'open';
+ const p1='I am writing to apply for the '+J+' role'+(co?' at '+co:'')+'. '+(yrs?'With '+yrs.toLowerCase()+' of experience'+(m.role&&m.role.toLowerCase()!==J.toLowerCase()?' as a '+m.role:'')+', ':(ed&&ed.d?'As a '+ed.d+' graduate, ':''))+(sk.length?'I bring strong skills in '+sj+'.':'I bring a strong work ethic and a willingness to learn.');
+ let p2='';if(jb){const pts=jb.pts.map(clean).filter(Boolean);p2='In my '+(jb.d&&/Present/.test(jb.d)?'current':'recent')+' role'+(jb.t?' as '+jb.t:'')+(jb.c?' at '+jb.c:'')+', I '+(pts[0]?vb(pts[0]):'took ownership of my work')+'.'+(pts[1]?' I also '+vb(pts[1])+'.':'');}
+ else if(m.sec.summary)p2=clean(m.sec.summary);
+ const p3='I would welcome the chance to bring the same care and results'+(co?' to '+co:'')+'. I am happy to share more details and can join '+(S.notice?'after a notice period of '+S.notice:'at short notice')+'.';
+ const d=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+ return d+'\n\nDear '+(mgr||'Hiring Team')+',\n\n'+[p1,p2,p3].filter(Boolean).join('\n\n')+'\n\nThank you for your time and consideration.\n\nYours sincerely,\n'+(S.name||'Your Name')+(m.contact.length?'\n'+m.contact.slice(0,2).join('  |  '):'');}
+function coverLetter(){const pro=window.svPro&&svPro.has('cv');const w=document.createElement('div');w.className='clm';
+ w.innerHTML='<div class="pn" role="dialog" aria-modal="true"><h3>Cover letter</h3><p class="mt">Written from your CV. Add the company and job, then edit anything you like.</p>'+
+ '<div class="g2"><div><label for="clCo">Company</label><input id="clCo" placeholder="e.g. Taj Hotels"></div><div><label for="clJob">Job title</label><input id="clJob" value="'+esc(S.role||'')+'"></div></div>'+
+ '<label for="clMgr">Hiring manager name (optional)</label><input id="clMgr" placeholder="e.g. Ms. Mehta">'+
+ '<label for="clTx">Your letter</label><textarea id="clTx"></textarea>'+
+ '<div class="bt"><button id="clCopy">Copy text</button><button class="p" id="clPdf">Download PDF'+(pro?'':' (Pro)')+'</button></div><div class="bt" style="grid-template-columns:1fr"><button id="clX">Close</button></div></div>';
+ document.body.appendChild(w);const q=i=>w.querySelector('#'+i),tx=q('clTx');let edited=false;
+ const upd=()=>{if(!edited)tx.value=clText(q('clCo').value.trim(),q('clJob').value.trim(),q('clMgr').value.trim());};upd();
+ ['clCo','clJob','clMgr'].forEach(i=>q(i).oninput=upd);tx.oninput=()=>{edited=true;};
+ q('clX').onclick=()=>w.remove();w.addEventListener('click',e=>{if(e.target===w)w.remove();});
+ q('clCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(tx.value).then(()=>{q('clCopy').textContent='Copied';setTimeout(()=>q('clCopy').textContent='Copy text',1500);});};
+ q('clPdf').onclick=async()=>{if(!pro){w.remove();if(await svConfirm('PDF cover letters are part of Pro','A cover letter in the same design as your CV, with no Samvid line. CV Pro starts at ₹99 for a month. You can still copy the text for free.','See Pro plans'))location.href='../pricing/'+(/index\.html$/.test(location.pathname)?'index.html':'')+'#pro';return;}
+  try{if(!window.pdfMake){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js');}}catch(e){alert('Could not load. Check your internet.');return;}
+  const m=model(),ac=S.tpl==='classic'?'#1d1d1f':S.acc;
+  const doc={pageSize:'A4',pageMargins:[56,50,56,50],content:[{text:m.name,fontSize:22,bold:true,color:ac},m.role?{text:m.role,fontSize:11.5,color:'#444',margin:[0,2,0,0]}:{text:''},{text:m.contact.join('  |  '),fontSize:9,color:'#555',margin:[0,5,0,8]},{canvas:[{type:'line',x1:0,y1:0,x2:483,y2:0,lineWidth:1,lineColor:ac}],margin:[0,0,0,18]}]
+   .concat(tx.value.split(/\n{2,}/).map(p=>({text:p.trim(),fontSize:11,lineHeight:1.35,margin:[0,0,0,10]}))),info:{title:(m.name||'Cover letter')+' cover letter'}};
+  pdfMake.createPdf(doc).download((S.name||'cover').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_Cover_Letter.pdf');};}
 /* PDF */
 let logoData='';
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#clBtn'))coverLetter();});
+setTimeout(()=>{if(window.svPro&&svPro.has('cv')){const n=document.getElementById('dlNote');if(n)n.textContent='A real text PDF that job portals can read. Pro: no Samvid line.';}},1200);
 fetch('../logo.png').then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b);})).then(d=>logoData=d).catch(()=>{});
 function wmark(left){const t={text:'Made with Samvid  ·  samvidstudio.com',fontSize:7,color:'#9a9a9a',width:'auto',margin:[0,1.2,0,0]};
 const mid=logoData?{width:'auto',columns:[{width:12,stack:[{image:logoData,width:9,height:9}]},t],columnGap:0}:{width:'auto',columns:[t]};
