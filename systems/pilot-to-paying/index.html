@@ -8,8 +8,7 @@
 <meta property="og:image" content="https://samvidstudio.com/og-image.png">
 <meta name="theme-color" content="#111311">
 <link rel="icon" type="image/png" href="../../logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="../../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
 :root{--bg:#111311;--card:#1B1E1B;--card2:#232723;--lime:#A3E635;--lime2:#C8F27A;--fg:#F4F4F0;--muted:#A9ADA6;--line:rgba(255,255,255,.12);--disp:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -82,7 +81,7 @@ footer a{color:var(--muted)}
 @media (max-width:900px){.hero,.two{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a:not(.btn){display:none}}
 @media (max-width:520px){.sec{padding:52px 0}.lead{font-size:17px}.panel{padding:16px}.fr{grid-template-columns:96px 1fr 38px}}
 </style><script src="/stats.js" defer></script>
-</head><body>
+</head><body data-tab="more">
 <header><div class="w"><a class="brand" href="../../"><img src="../../logo.png" alt="Samvid logo">SAMVID</a>
 <nav class="nav" aria-label="Main"><a href="#demo">Live preview</a><a href="#how">How it works</a><a href="../../#showcase">Website designs</a><a class="btn p" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Pilot%20to%20Paying%20system%20on%20samvidstudio.com.%20Can%20we%20talk%20about%20setting%20it%20up%20for%20my%20company%3F">Talk to us</a></nav></div></header>
 <main class="w">
@@ -163,4 +162,5 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
 document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
 document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t;});});});
 </script>
+<script src="../../app.js"></script>
 </body></html>

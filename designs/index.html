@@ -74,7 +74,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 <script src="/stats.js" defer></script>
 </head>
-<body>
+<body data-tab="more">
 <header><div class="w">
 <a class="brand" href="../"><img src="../logo.png" alt="Samvid logo"><span>SAMVID</span></a>
 <nav><a href="../">Home</a><a href="../#tools">Smart Tools</a><a href="../#free">Free Tools</a><a class="wa" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20am%20browsing%20the%20Samvid%20Design%20Library.">Chat on WhatsApp</a></nav>
@@ -133,5 +133,6 @@ addEventListener('hashchange',()=>pick(location.hash.slice(1)||'all'));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>io.observe(el));}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
 }
 </script>
+<script src="../app.js"></script>
 </body>
 </html>

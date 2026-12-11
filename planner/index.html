@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free fixture maker for knockout and league tournaments | Samvid</title>
 <meta name="description" content="Make tournament fixtures on your phone in 2 minutes. Knockout or league, fair byes, live results, points table, and a PDF or WhatsApp message to share. Free, by Samvid.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="theme-color" content="#111311">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="canonical" href="https://samvidstudio.com/planner/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--lime2:#C8F27A;--txt:#F4F4F0;--mut:#A9ADA6;--warn:#FBBF77}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -88,12 +88,14 @@ footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Samvid Fixture Maker", "url": "https://samvidstudio.com/planner/", "description": "Free tournament fixture maker for phones. Knockout or league, fair byes, live results, points table, PDF and WhatsApp sharing.", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "browserRequirements": "Works in any modern phone or computer browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "creator": {"@type": "Organization", "name": "Samvid", "url": "https://samvidstudio.com/"}}</script>
 <script src="/stats.js" defer></script>
 </head>
-<body>
+<body data-tab="fix">
 <header><div class="hd"><a href="../"><img src="../logo.png" alt="">SAMVID</a><span class="t">Fixture Maker</span></div></header>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar"><div class="in" id="barIn"></div></div>
 <div class="toast" id="toast"></div>
+<script src="../app.js"></script>
 <script>
+window.svConfirm=window.svConfirm||((t,m)=>Promise.resolve(confirm(t+(m?'\n'+m:''))));window.svUndo=window.svUndo||(()=>{});window.svTap=window.svTap||(()=>{});window.svOfferInstall=window.svOfferInstall||(()=>{});window.svCanInstall=window.svCanInstall||(()=>false);window.svInstall=window.svInstall||(()=>Promise.resolve(false));
 const KEY='samvid_fixtures_v1';
 const SPORTS={
  cricket:{n:'Cricket',draw:false,pts:[2,1,0],rules:'Overs per side: 6\nPlayers per team: 11\nTie: super over',score:'e.g. 84/3'},
@@ -176,8 +178,8 @@ function render(){
   $('#rnd').onclick=()=>{S.random=!S.random;save();render();};
   bar('<button class="btn sec" id="bk">Back</button><button class="btn pri" id="nx">Make fixtures</button>');
   $('#bk').onclick=()=>{S.step=1;save();render();};
-  $('#nx').onclick=()=>{const l=parseTeams(S.teamsText);if(l.length<2){$('#er').textContent='Add at least 2 names.';return;}if(l.length>64){$('#er').textContent='Up to 64 names, please.';return;}
-   if(Object.keys(S.res).length&&!confirm('Make new fixtures? Results entered so far will be cleared.'))return;
+  $('#nx').onclick=async()=>{const l=parseTeams(S.teamsText);if(l.length<2){$('#er').textContent='Add at least 2 names.';return;}if(l.length>64){$('#er').textContent='Up to 64 names, please.';return;}
+   if(Object.keys(S.res).length&&!await svConfirm('Make new fixtures?','Results entered so far will be cleared.','Make new',true))return;
    if(S.random)for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}
    S.teams=l;S.res={};S.round=0;S.step=3;save();render();};
  }
@@ -212,7 +214,7 @@ function renderFixtures(){
  '<button class="act" id="wa"><i>WA</i><div><b>Share on WhatsApp</b><span>Fixtures and results as a message</span></div></button></div>'+
  '<p class="hint">Tap a team to mark the winner. Tap again to undo. Scores are optional.</p>'+foot();
  a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.round=+b.dataset.r;save();renderFixtures();});
- a.querySelectorAll('.tm[data-id]').forEach(el=>el.onclick=e=>{if(e.target.tagName==='INPUT'||el.hasAttribute('disabled'))return;const id=el.dataset.id,t=el.dataset.t,r=S.res[id]||(S.res[id]={});r.w=r.w===t?null:t;save();
+ a.querySelectorAll('.tm[data-id]').forEach(el=>el.onclick=e=>{if(e.target.tagName==='INPUT'||el.hasAttribute('disabled'))return;svTap();const id=el.dataset.id,t=el.dataset.t,r=S.res[id]||(S.res[id]={});r.w=r.w===t?null:t;save();
   if(ko&&r.w){const cur=koRounds()[S.round];if(cur.every(m=>m.w)&&S.round<koRounds().length-1){S.round++;toast('Round complete. Next round ready.');}}
   renderFixtures();});
  a.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>{const r=S.res[b.dataset.draw]||(S.res[b.dataset.draw]={});r.w=r.w==='draw'?null:'draw';save();renderFixtures();});
@@ -220,7 +222,7 @@ function renderFixtures(){
  $('#pdf').onclick=makePdf;$('#wa').onclick=shareWa;
  bar('<button class="btn sec" id="ed">Edit</button><button class="btn pri" id="nw">New tournament</button>');
  $('#ed').onclick=()=>{S.step=2;save();render();};
- $('#nw').onclick=()=>{if(confirm('Start a new tournament? This one will be cleared from this phone.')){S=fresh();save();render();}};
+ $('#nw').onclick=async()=>{if(!await svConfirm('Start a new tournament?','This one will be cleared from this phone.','Start new',true))return;const old=JSON.stringify(S);S=fresh();save();render();svUndo('Tournament cleared',()=>{S=JSON.parse(old);save();render();});};
 }
 function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}catch(e){return d;}}
 function lines(){const ko=S.format==='ko',rs=ko?koRounds():lgRounds(),out=[];
@@ -251,6 +253,9 @@ async function makePdf(){toast('Making your PDF...');
  const doc={pageSize:'A4',pageMargins:[40,40,40,50],defaultStyle:{fontSize:11},content:body,
   footer:()=>({text:'Made free with Samvid Fixture Maker  |  samvidstudio.com/planner',alignment:'center',fontSize:8,color:'#888',margin:[0,20,0,0]}),info:{title:title(),creator:'Samvid Fixture Maker'}};
  pdfMake.createPdf(JSON.parse(JSON.stringify(doc))).download(title().replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_fixtures.pdf');}
+const _render=render;let _pop=false;
+render=function(){_render();const cur=history.state&&history.state.step;if(_pop){_pop=false;return;}if(cur!==S.step){try{(cur==null?history.replaceState:history.pushState).call(history,{step:S.step},'');}catch(e){}}};
+window.addEventListener('popstate',e=>{const st=e.state&&e.state.step;if(!st)return;if(st===3&&!S.teams.length)return;S.step=st;save();_pop=true;render();});
 render();
 </script>
 </body>
