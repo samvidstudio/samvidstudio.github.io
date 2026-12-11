@@ -34,7 +34,7 @@
   + '.svwm>*{grid-area:1/1}'
   + '.svwm .en{display:inline-flex;white-space:nowrap}.svwm .en i{font-style:normal;display:inline-block;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;transition-delay:var(--i)}'
   + '.svwm .hi{height:1.45em;width:auto;overflow:visible;margin-top:-.12em;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2);transform-origin:0 50%}'
-  + '.svwm .hi text{font-family:"Mukta Samvid",Mukta,"Noto Sans Devanagari","Nirmala UI",sans-serif;font-weight:800;fill:currentColor;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}'
+  + '.svwm .hi text{letter-spacing:0;font-family:"Mukta Samvid",Mukta,"Noto Sans Devanagari","Nirmala UI",sans-serif;font-weight:800;fill:currentColor;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}'
   /* states */
   + '.svwm.en-on .hi{opacity:0;transform:translateY(-6px) scale(.92);pointer-events:none}'
   + '.svwm.hi-on .en i{transform:perspective(300px) rotateX(-90deg) translateY(4px);opacity:0}'
