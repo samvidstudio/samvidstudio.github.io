@@ -72,7 +72,7 @@
   ['.ftg', '#pricing > div[style*="grid"]', '#tools > div[style*="grid"]', '#showcase > div[style*="grid"]', '.pros', '.web', '.grid'].forEach(function(q){ document.querySelectorAll(q).forEach(function(e){ if (flats.indexOf(e) < 0) flats.push(e); }); });
   flats.forEach(function(e){ e.style.transformOrigin = '50% 100%'; e.style.willChange = 'transform'; });
   jobs.push(function(){
-    flats.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+    flats.forEach(function(e){ var r = e.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; if (e.offsetHeight > innerHeight * .9) { e.style.transform = ''; return; }
       var t = clamp((innerHeight - r.top) / (innerHeight * .55), 0, 1), k = 1 - t;
       e.style.transform = k > .001 ? 'perspective(1300px) translateY(' + (k * 50) + 'px) rotateX(' + (k * 24) + 'deg) scale(' + (.93 + .07 * t) + ')' : ''; });
   });
