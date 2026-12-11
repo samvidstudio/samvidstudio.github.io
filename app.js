@@ -15,19 +15,25 @@ var css='html{-webkit-text-size-adjust:100%}*{touch-action:manipulation}'+
 '.svsheet .ok{background:#A3E635;border-color:#A3E635;color:#111311}.svsheet .dg{background:#F87171;border-color:#F87171;color:#111311}'+
 '.svundo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(130px + env(safe-area-inset-bottom));z-index:40;background:#F4F4F0;color:#111311;border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:14px;align-items:center;font:600 14px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:92vw}'+
 '.svundo button{border:0;background:#111311;color:#A3E635;font:800 14px Inter,sans-serif;border-radius:10px;padding:9px 14px;cursor:pointer}';
+css+='.svtop{display:none!important}@media(min-width:900px){.svtop{display:flex!important;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.svtop a{color:#A9ADA6!important;text-decoration:none;font:600 14px Inter,system-ui,sans-serif!important;letter-spacing:0!important;padding:8px 12px;border-radius:10px;white-space:nowrap}.svtop a:hover{color:#F4F4F0;background:rgba(255,255,255,.06)}.svtop a.on{color:#111311!important;background:#A3E635}body.svhastop header .hd>.t{display:none}body.svhastop header .hd{max-width:1180px!important}}.svmore+h3,.svmore~h3{margin-top:6px}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
-var I={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',check:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>',fix:'<path d="M4 5h5v4H4zM4 15h5v4H4zM9 7h3v10H9M12 12h3M15 10h5v4h-5z"/>',cv:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+var I={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',check:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>',fix:'<path d="M4 5h5v4H4zM4 15h5v4H4zM9 7h3v10H9M12 12h3M15 10h5v4h-5z"/>',cv:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',more:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'};
 function tabs(){var cur=document.body.getAttribute('data-tab');if(!cur)return;document.body.classList.add('svapp');
- var T=[['today','today/','Today'],['check','checklist/','Checklist'],['cash','cash/','Cash'],['cv','cv/','CV'],['more','#more','More']];
+ var T=[['today','today/','Today'],['check','checklist/','Checklist'],['cash','cash/','Cash'],['cv','cv/','CV'],['more','#more','All tools']];
  var n=document.createElement('nav');n.className='svtabs';n.setAttribute('aria-label','Samvid tools');
  var ic=function(k){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';};
  n.innerHTML='<div class="in">'+T.map(function(t){if(t[0]==='more')return'<button type="button" id="svMoreBtn"'+(cur==='more'?' class="on"':'')+'>'+ic('more')+t[2]+'</button>';return'<a href="'+L(t[1])+'"'+(t[0]===cur?' class="on" aria-current="page"':'')+'>'+ic(t[0])+t[2]+'</a>';}).join('')+'</div>';
  document.body.appendChild(n);document.getElementById('svMoreBtn').onclick=more;}
-function more(){var M=[['dashboard/','Dashboard Maker','Free, charts from any data'],['planner/','Fixture Maker','Free, for tournaments'],['','Samvid website','Home page'],['designs/','Website designs','Live samples to try'],['#tools','Smart tools','How each tool works'],['pricing/','Prices','Fixed, one-time'],['#story','About Samvid','Our story'],['planner/odd-number-of-teams/','Fixture help','Odd number of teams'],['cv/ats-friendly-cv/','CV help','ATS friendly checklist']];
- var s=sheet('<h3>More from Samvid</h3><div class="svmore">'+M.map(function(m){return'<a href="'+L(m[0])+'">'+m[1]+'<span>'+m[2]+'</span></a>';}).join('')+'<a class="wa" href="https://wa.me/918193968270?text='+encodeURIComponent('Namaste Amit ji, I would like to know more about Samvid.')+'" target="_blank" rel="noopener">Chat on WhatsApp<span>Free sample design, any question</span></a></div><div class="bt"><button data-x>Close</button></div>');
- s.el.querySelector('[data-x]').onclick=s.close;s.el.querySelectorAll('.svmore a').forEach(function(a){a.addEventListener('click',function(){setTimeout(s.close,50);});});}
-
+var TOOLS=[['today/','My Day','Everything on one screen'],['dashboard/','Dashboard Maker','Charts from any data'],['cash/','Cash Book','Money in and out'],['checklist/','Checklist','Daily checks, score'],['cv/','Smart CV maker','Free, ATS friendly'],['planner/','Fixture Maker','Tournaments in minutes']];
+function more(){var M=[['','Samvid website','Home page'],['designs/','Website designs','Live samples to try'],['pricing/','Prices','Fixed, one-time'],['#story','About Samvid','Our story']];
+ var a=function(m){return'<a href="'+L(m[0])+'">'+m[1]+'<span>'+m[2]+'</span></a>';};
+ var s=sheet('<h3>All free tools</h3><div class="svmore">'+TOOLS.map(a).join('')+'</div><h3>Samvid</h3><div class="svmore">'+M.map(a).join('')+'<a class="wa" href="https://wa.me/918193968270?text='+encodeURIComponent('Namaste Amit ji, I would like to know more about Samvid.')+'" target="_blank" rel="noopener">Chat on WhatsApp<span>Free sample design, any question</span></a></div><div class="bt"><button data-x>Close</button></div>');
+ s.el.querySelector('[data-x]').onclick=s.close;s.el.querySelectorAll('.svmore a').forEach(function(x){x.addEventListener('click',function(){setTimeout(s.close,50);});});}
+function topbar(){if(!document.body.getAttribute('data-tab'))return;var hd=document.querySelector('header .hd')||document.querySelector('header.top');if(!hd)return;var here=location.pathname.replace(/index\.html$/,'');
+ var n=document.createElement('nav');n.className='svtop';n.setAttribute('aria-label','Free tools');
+ n.innerHTML=TOOLS.map(function(t){var on=here.slice(-t[0].length)===t[0];return'<a href="'+L(t[0])+'"'+(on?' class="on" aria-current="page"':'')+'>'+t[1].replace('Smart CV maker','CV maker')+'</a>';}).join('');
+ hd.appendChild(n);document.body.classList.add('svhastop');}
 function sheet(html){var w=document.createElement('div');w.className='svsheet';w.innerHTML='<div class="pn" role="dialog" aria-modal="true">'+html+'</div>';document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on');});
  function close(){w.classList.remove('on');setTimeout(function(){w.remove();},200);}
  w.addEventListener('click',function(e){if(e.target===w)close();});return{el:w,close:close};}
@@ -57,5 +63,6 @@ window.svOfferInstall=function(){try{if(standalone()||localStorage.getItem('sv_i
   s.el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){s.close();if(b.getAttribute('data-a')==='1')window.svInstall();};});},900);};
 
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register(BASE+'sw.js').catch(function(){});});
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tabs);else tabs();
+function boot(){tabs();topbar();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
