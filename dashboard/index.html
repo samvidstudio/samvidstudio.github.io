@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-fi
 .li.hi{border-color:rgba(163,230,53,.45);background:linear-gradient(160deg,rgba(163,230,53,.14),rgba(163,230,53,.03))}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;cursor:pointer;min-height:78px}
-.st b{display:block;font-weight:700}.st span{font-size:12.5px;color:var(--mut)}
+.st b{display:block;font-weight:700}.st button[hidden]{display:none}.uses{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;font-size:13px;color:var(--mut)}.uses a{color:var(--mut)}.btn.mx{width:100%;margin-top:10px;background:transparent;border:1px dashed var(--line);color:var(--mut)}.st span{font-size:12.5px;color:var(--mut)}
 .pz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:8px}
 .pz textarea{width:100%;min-height:150px;background:#0F110F;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
 .pz p{font-size:13px;color:var(--mut);margin:0 0 8px}
@@ -110,7 +110,8 @@ const IC={
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
  paste:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>',
  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
- last:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'};
+ last:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>'};
 
 /* ---------- parsing ---------- */
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
@@ -199,6 +200,17 @@ function fromCash(){let D;try{D=JSON.parse(localStorage.getItem('samvid_cash_v1'
  const rows=D.e.map(x=>[x.d,x.t==='in'?'Money in':'Money out',x.c,x.m,x.t==='in'?x.a:-x.a]);
  if(build(['Date','Type','Category','Mode','Net amount'],rows,'My Cash Book','cash')){S.g=1;S.m=4;S.agg='sum';save();go('dash');}}
 
+function checksData(){try{const D=JSON.parse(localStorage.getItem('samvid_checks_v1')||'null');return D&&D.lists&&D.runs&&D.runs.length?D:null}catch(e){return null}}
+function fromChecks(id){const D=checksData();if(!D){toast('No checklist results yet. Do a check first.');return;}
+ let l=D.lists.find(x=>x.id===id);if(!l){const lr=D.runs.slice().sort((a,b)=>a.t-b.t).pop();l=D.lists.find(x=>x.id===lr.listId);}
+ if(!l){toast('That checklist was not found on this phone.');return;}
+ const byDay={};D.runs.filter(r=>r.listId===l.id).sort((a,b)=>a.t-b.t).forEach(r=>byDay[r.date]=r);
+ const V={y:'Yes',p:'Partly',n:'No',na:'N/A'},rows=[];
+ Object.values(byDay).forEach(r=>l.items.forEach((it,i)=>{const v=r.ans[i];if(!v||!it.t)return;const ac=(r.acts||{})[i]||{};rows.push([r.date,it.sec||'All checks',it.t,it.crit?'Critical':'Normal',V[v],ac.who||'',ac.due||'']);}));
+ if(!rows.length){toast('This checklist has no answers yet.');return;}
+ window.WB=null;
+ if(build(['Audit date','Area','Check','Priority','Status','Owner','Due date'],rows,l.n,'checks')){if(new Set(rows.map(r=>r[1])).size<2)S.g=3;save();go('dash');}}
+
 /* ---------- starters ---------- */
 function rnd(seed){let s=seed;return()=>(s=(s*16807)%2147483647)/2147483647;}
 function days(n){const o=[],t=new Date();for(let i=n-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);o.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));}return o;}
@@ -207,17 +219,21 @@ const STARTERS=[
   const days=[45,10],now=new Date();days.forEach((ago,k)=>{const ad=new Date(now.getFullYear(),now.getMonth(),now.getDate()-ago);const ads=ad.getFullYear()+'-'+String(ad.getMonth()+1).padStart(2,'0')+'-'+String(ad.getDate()).padStart(2,'0');
    Object.entries(A).forEach(([area,cs],ai)=>cs.forEach((c,ci)=>{const x=r();const st=k===0?(x<.55?'Yes':x<.8?'Partly':'No'):(x<.75?'Yes':x<.9?'Partly':'No');const dd=new Date(ad.getFullYear(),ad.getMonth(),ad.getDate()+7+((ai+ci)%3)*7);
     o.push([ads,area,c,st,st==='Yes'?'':P[(ai+ci)%4],st==='Yes'?'':dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0')]);}));});
-  return[['Audit date','Area','Check','Status','Owner','Due date'],o];}],
+  return[['Audit date','Area','Check','Status','Owner','Due date'],o];},'audit','biz work'],
  ['Survey','Answers by question and team',()=>{const r=rnd(33),Q=['I know what is expected of me','I have the tools I need','My work is recognised','I would recommend this place','Communication is clear'],T=['Front office','Kitchen','Sales','Accounts'],L=['Strongly agree','Agree','Neutral','Disagree','Strongly disagree'],o=[];
   for(let i=0;i<14;i++){const t=T[i%4];Q.forEach((q,qi)=>{const x=r()+(qi===2?.25:0)+(t==='Kitchen'?.15:0);o.push([t,q,L[x<.3?0:x<.65?1:x<.85?2:x<.97?3:4]]);});}
-  return[['Team','Question','Answer'],o];}],
+  return[['Team','Question','Answer'],o];},'survey','work edu'],
 
- ['Sales','Daily sales by item',()=>{const r=rnd(7),I=[['Tea',15],['Coffee',40],['Snacks',30],['Sandwich',60],['Juice',50]],o=[];days(30).forEach((d,k)=>I.forEach(([n,p])=>{const q=Math.round(8+r()*30+k*.4);o.push([d,n,q,q*p]);}));return[['Date','Item','Qty','Amount'],o];}],
- ['Expenses','Where the money goes',()=>{const r=rnd(11),C=[['Rent',0],['Stock',1],['Salary',0],['Bills',1],['Transport',1],['Food',1]],o=[];days(30).forEach((d,k)=>{if(k===0){o.push([d,'Rent',15000,'UPI']);}if(k===14)o.push([d,'Salary',24000,'UPI']);C.forEach(([c,daily])=>{if(daily&&r()<.5)o.push([d,c,Math.round((c==='Stock'?1500:c==='Bills'?600:250)*(0.5+r())),r()<.6?'UPI':'Cash']);});});return[['Date','Category','Amount','Mode'],o];}],
- ['Attendance','Team present and absent days',()=>{const r=rnd(3),N=['Asha','Ravi','Pooja','Sunil','Neha','Karan','Meena','Deepak','Ritu','Arjun'],Dp=['Front office','Kitchen','Housekeeping','Sales'];return[['Name','Department','Present days','Absent days'],N.map((n,i)=>{const p=Math.round(20+r()*6);return[n,Dp[i%4],p,26-p];})];}],
- ['Student marks','Marks by class and subject',()=>{const r=rnd(5),N=['Aarav','Diya','Kabir','Ishita','Vivaan','Anaya','Reyansh','Myra','Advik','Sara','Ayaan','Kiara'];return[['Student','Class','Maths','Science','English','Total marks'],N.map((n,i)=>{const a=Math.round(55+r()*45),b=Math.round(50+r()*48),c=Math.round(60+r()*38);return[n,i%2?'8 A':'8 B',a,b,c,a+b+c];})];}],
- ['Stock','Items, value and reorder',()=>{const r=rnd(9),I=[['Rice 5kg','Grocery',320],['Atta 10kg','Grocery',420],['Oil 1L','Grocery',165],['Soap','Personal care',40],['Shampoo','Personal care',180],['Biscuits','Snacks',30],['Chips','Snacks',20],['Milk 1L','Dairy',64],['Paneer 200g','Dairy',90],['Detergent','Home care',210]];return[['Item','Category','In stock','Price','Value'],I.map(([n,c,p])=>{const q=Math.round(4+r()*60);return[n,c,q,p,q*p];})];}],
- ['Leads','Enquiries by source and status',()=>{const r=rnd(13),Sr=['WhatsApp','Instagram','Walk-in','Google','Referral'],St=['New','Called','Won','Lost'],o=[];days(45).forEach(d=>{const n=Math.floor(r()*3);for(let i=0;i<n;i++){const s=Sr[Math.floor(r()*r()*5)],st=St[Math.floor(r()*4)];o.push([d,s,st,st==='Won'?Math.round(3000+r()*9000):0]);}});return[['Date','Source','Status','Value'],o];}]];
+ ['Sales','Daily sales by item',()=>{const r=rnd(7),I=[['Tea',15],['Coffee',40],['Snacks',30],['Sandwich',60],['Juice',50]],o=[];days(30).forEach((d,k)=>I.forEach(([n,p])=>{const q=Math.round(8+r()*30+k*.4);o.push([d,n,q,q*p]);}));return[['Date','Item','Qty','Amount'],o];},'sales','biz'],
+ ['Expenses','Where the money goes',()=>{const r=rnd(11),C=[['Rent',0],['Stock',1],['Salary',0],['Bills',1],['Transport',1],['Food',1]],o=[];days(30).forEach((d,k)=>{if(k===0){o.push([d,'Rent',15000,'UPI']);}if(k===14)o.push([d,'Salary',24000,'UPI']);C.forEach(([c,daily])=>{if(daily&&r()<.5)o.push([d,c,Math.round((c==='Stock'?1500:c==='Bills'?600:250)*(0.5+r())),r()<.6?'UPI':'Cash']);});});return[['Date','Category','Amount','Mode'],o];},'expenses','biz'],
+ ['Attendance','Team present and absent days',()=>{const r=rnd(3),N=['Asha','Ravi','Pooja','Sunil','Neha','Karan','Meena','Deepak','Ritu','Arjun'],Dp=['Front office','Kitchen','Housekeeping','Sales'];return[['Name','Department','Present days','Absent days'],N.map((n,i)=>{const p=Math.round(20+r()*6);return[n,Dp[i%4],p,26-p];})];},'attendance','work edu sports'],
+ ['Student marks','Marks by class and subject',()=>{const r=rnd(5),N=['Aarav','Diya','Kabir','Ishita','Vivaan','Anaya','Reyansh','Myra','Advik','Sara','Ayaan','Kiara'];return[['Student','Class','Maths','Science','English','Total marks'],N.map((n,i)=>{const a=Math.round(55+r()*45),b=Math.round(50+r()*48),c=Math.round(60+r()*38);return[n,i%2?'8 A':'8 B',a,b,c,a+b+c];})];},'marks','edu'],
+ ['Stock','Items, value and reorder',()=>{const r=rnd(9),I=[['Rice 5kg','Grocery',320],['Atta 10kg','Grocery',420],['Oil 1L','Grocery',165],['Soap','Personal care',40],['Shampoo','Personal care',180],['Biscuits','Snacks',30],['Chips','Snacks',20],['Milk 1L','Dairy',64],['Paneer 200g','Dairy',90],['Detergent','Home care',210]];return[['Item','Category','In stock','Price','Value'],I.map(([n,c,p])=>{const q=Math.round(4+r()*60);return[n,c,q,p,q*p];})];},'stock','biz'],
+ ['Leads','Enquiries by source and status',()=>{const r=rnd(13),Sr=['WhatsApp','Instagram','Walk-in','Google','Referral'],St=['New','Called','Won','Lost'],o=[];days(45).forEach(d=>{const n=Math.floor(r()*3);for(let i=0;i<n;i++){const s=Sr[Math.floor(r()*r()*5)],st=St[Math.floor(r()*4)];o.push([d,s,st,st==='Won'?Math.round(3000+r()*9000):0]);}});return[['Date','Source','Status','Value'],o];},'leads','biz creator'],
+ ['Creator','Views and likes by platform',()=>{const r=rnd(17),P=[['YouTube',['Short','Long video']],['Instagram',['Reel','Post']]],o=[];days(42).forEach((d,k)=>{P.forEach(([pl,ty])=>{if(r()<.45){const t=ty[Math.floor(r()*2)],v=Math.round((t==='Long video'?900:t==='Post'?300:1400)*(0.4+r()*1.6)*(1+k/40));o.push([d,pl,t,v,Math.round(v*(0.03+r()*.05))]);}});});return[['Date','Platform','Post type','Views','Likes'],o];},'creator','creator'],
+ ['Job applications','Applied, replies and interviews',()=>{const r=rnd(19),C=['Northwind Retail','Blue Hill Hotels','Kavya Foods','Orbit Tech','Green Leaf Schools','Sunrise Logistics','Metro Health','Peak Finance','Lotus Travels','Ridge Media','Cedar Labs','Nova Motors','Maple Bank','River Stores'],Sr=['LinkedIn','Naukri','Company site','Referral'],St=['Applied','Replied','Interview','Offer','No reply'],Ro=['HR Executive','Sales Executive','Operations Associate'],o=[];const ds=days(40);C.forEach((c,i)=>{const x=r();o.push([ds[Math.floor(i*2.7)],c,Ro[i%3],Sr[Math.floor(r()*4)],St[x<.4?0:x<.6?4:x<.8?1:x<.95?2:3]]);});return[['Applied on','Company','Role','Source','Status'],o];},'jobs','job',{g:'Status'}],
+ ['Home budget','Monthly home spending',()=>{const r=rnd(23),C=[['Groceries',9000],['Rent',14000],['Electricity',1800],['School fees',6000],['Fuel',3500],['Mobile and internet',1100],['Outings',2500],['Medicines',900]],o=[],t=new Date();for(let m=5;m>=0;m--){const d=new Date(t.getFullYear(),t.getMonth()-m,1);const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01';C.forEach(([c,a])=>o.push([ds,c,Math.round(a*(c==='Rent'||c==='School fees'?1:0.75+r()*.5)/10)*10]));}return[['Month','Category','Amount'],o];},'budget','biz work edu creator job sports'],
+ ['Player stats','Matches, goals and assists',()=>{const r=rnd(29),N=['Aman','Rohit','Kunal','Sahil','Varun','Nikhil','Arjun','Dev','Yash','Ishan','Manav','Tarun'];return[['Player','Team','Matches','Goals','Assists'],N.map((n,i)=>{const m=Math.round(6+r()*6);return[n,i%2?'Tigers':'Eagles',m,Math.round(r()*m*.9),Math.round(r()*m*.6)];})];},'players','sports',{m:'Goals',g:'Player'}]];
 
 /* ---------- maths ---------- */
 const nf=n=>{const a=Math.abs(n);return a>=1e7?(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr':a>=1e5?(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' L':(a>=100||Math.round(n*100)/100===Math.round(n))?Math.round(n).toLocaleString('en-IN'):n.toLocaleString('en-IN',{maximumFractionDigits:1});};
@@ -288,16 +304,20 @@ function donut(G){let top=G.slice(0,5);if(G.length>5)top.push({k:'Others',v:G.sl
 /* ---------- views ---------- */
 function go(v,noPush){if(!noPush)history.pushState({v},'',v==='dash'?'#dash':location.pathname+location.search);v==='dash'&&S?dash():home();scrollTo(0,0);}
 addEventListener('popstate',e=>{const v=e.state&&e.state.v;if(v==='dash'&&S)dash();else home();});
-function home(){const last=load();let cashN=0;try{cashN=(JSON.parse(localStorage.getItem('samvid_cash_v1')||'{}').e||[]).length}catch(e){}
+function persona(){try{return localStorage.getItem('sv_for')||''}catch(e){return''}}
+function starterOrder(){const p=persona(),idx=STARTERS.map((s,i)=>i);if(!p)return idx;const own=i=>STARTERS[i][4]===p?0:1;return idx.filter(i=>STARTERS[i][4].split(' ').includes(p)&&STARTERS[i][3]!=='budget').sort((a,b)=>own(a)-own(b)||a-b).concat(idx.filter(i=>!(STARTERS[i][4].split(' ').includes(p)&&STARTERS[i][3]!=='budget')));}
+function openStarter(i){const s=STARTERS[i],[hd,rows]=s[2]();window.WB=null;if(build(hd,rows,s[0]+' dashboard','sample')){const o=s[5]||{};if(o.g)S.g=S.head.indexOf(o.g);if(o.m)S.m=S.head.indexOf(o.m);save();go('dash');}}
+function home(){const last=load();let cashN=0;try{cashN=(JSON.parse(localStorage.getItem('samvid_cash_v1')||'{}').e||[]).length}catch(e){}const CK=checksData();
  let h=`<div class="intro"><h1>Your data as a <span>dashboard</span> in one tap.</h1><p>Any report: sales, audits, surveys, marks, stock and more. Totals, scores, charts and clear insights from Excel, CSV or any list. Free, no sign up.</p></div>`;
  if(last)h+=`<button class="li hi" id="last"><span class="ic">${IC.last}</span><span class="tx"><b>Open last dashboard</b><span>${esc(last.title)}, ${last.rows.length} rows</span></span><span class="ar">&rsaquo;</span></button>`;
  h+=`<div class="hm"><div><div class="lbl">Add your data</div>
  <button class="li" id="up"><span class="ic">${IC.up}</span><span class="tx"><b>Upload Excel or CSV</b><span>Any sheet. We find the headings for you</span></span><span class="ar">&rsaquo;</span></button>
  <button class="li" id="pb"><span class="ic">${IC.paste}</span><span class="tx"><b>Paste or type a list</b><span>From Google Sheets, Excel or WhatsApp</span></span><span class="ar">&rsaquo;</span></button>
  <div class="pz" id="pz" hidden><p>Copy cells from a sheet and paste here, or type with commas. Keep headings in the first line.</p><textarea id="pt" placeholder="Date, Item, Amount&#10;2026-12-01, Tea, 450&#10;2026-12-01, Snacks, 300&#10;2026-12-02, Tea, 520"></textarea><div class="bar2"><button class="btn" id="pc">Cancel</button><button class="btn pri" id="pm">Make dashboard</button></div></div>`;
+ if(CK)h+=`<button class="li" id="ckb"><span class="ic">${IC.check}</span><span class="tx"><b>Use my checklist results</b><span>${CK.runs.length} ${CK.runs.length>1?'checks':'check'} done on this phone</span></span><span class="ar">&rsaquo;</span></button>`;
  if(cashN)h+=`<button class="li" id="cb"><span class="ic">${IC.cash}</span><span class="tx"><b>Use my Cash Book</b><span>${cashN} entries on this phone</span></span><span class="ar">&rsaquo;</span></button>`;
- h+=`</div><div><div class="lbl">Or start from an example</div><div class="st">${STARTERS.map((s,i)=>`<button data-s="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div>
- <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this device. Nothing is uploaded to Samvid.</p></div></div>`;
+ h+=`</div><div><div class="lbl">Or start from an example</div><div class="st">${starterOrder().map((i,k)=>`<button data-s="${i}"${k>5?' class="more" hidden':''}><b>${STARTERS[i][0]}</b><span>${STARTERS[i][1]}</span></button>`).join('')}</div><button class="btn mx" id="mx">More examples (${STARTERS.length-6})</button>
+ <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this device. Nothing is uploaded to Samvid.</p></div></div><div class="uses"><span>Guides:</span><a href="audit-report/">Audit</a><a href="survey-results/">Survey</a><a href="student-marks-analysis/">Marks</a><a href="sales-report/">Sales</a><a href="expense-report/">Expenses</a><a href="attendance-report/">Attendance</a><a href="youtube-instagram-analytics/">Creators</a><a href="job-application-tracker/">Job search</a><a href="home-budget/">Home budget</a><a href="player-stats/">Sports</a></div>`;
  app.innerHTML=h;
  const $=id=>document.getElementById(id);
  if(last)$('last').onclick=()=>{S=last;go('dash')};
@@ -306,7 +326,9 @@ function home(){const last=load();let cashN=0;try{cashN=(JSON.parse(localStorage
  $('pc').onclick=()=>{$('pz').hidden=true;$('pb').hidden=false;};
  $('pm').onclick=()=>{const t=$('pt').value;if(!t.trim()){toast('Paste or type your data first.');return;}const r=parseText(t);if(r.length<2){toast('Add a heading line and at least one row.');return;}window.WB=null;const P=prep(r);if(build(P.head,P.rows,'My dashboard','paste'))go('dash');};
  if(cashN)$('cb').onclick=fromCash;
- app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=STARTERS[+b.dataset.s],[hd,rows]=s[2]();if(build(hd,rows,s[0]+' dashboard','sample'))go('dash');});}
+ if(CK)$('ckb').onclick=()=>fromChecks();
+ $('mx').onclick=()=>{app.querySelectorAll('.st .more').forEach(b=>b.hidden=false);$('mx').remove();};
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>openStarter(+b.dataset.s));}
 function dash(){const G=groups(),st=stats(),se=series(),ins=insights(G,st,se);const{head,types}=S;
  const nums=types.map((t,i)=>t==='num'||t==='ans'?i:-1).filter(i=>i>=0),grp=types.map((t,i)=>t==='cat'||t==='text'?i:-1).filter(i=>i>=0);
  const mN=S.m>=0?head[S.m]:'Entries',gN=S.g>=0?head[S.g]:'';
@@ -389,7 +411,10 @@ async function pdf(G,st,se){try{if(!window.pdfMake){toast('Preparing PDF...');aw
 
 /* ---------- start ---------- */
 const qs=new URLSearchParams(location.search);
+const qsS=STARTERS.findIndex(x=>x[3]===qs.get('s'));
 if(qs.get('from')==='cash')fromCash();
+else if(qs.get('from')==='checks'){history.replaceState({v:'home'},'');home();fromChecks(qs.get('id'));}
+else if(qsS>=0){history.replaceState({v:'home'},'');home();openStarter(qsS);}
 else if(location.hash==='#dash'&&load()){S=load();history.replaceState({v:'dash'},'');dash();}
 else{history.replaceState({v:'home'},'');home();}
 </script>
