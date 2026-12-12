@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free dashboard maker from Excel or CSV on your phone | Samvid Dashboard Maker</title>
-<meta name="description" content="Turn any Excel, CSV or pasted list into a clear dashboard with totals, charts and insights in one tap. Sales, expenses, attendance, marks, stock and leads. Free, no signup, data stays on your phone.">
+<meta name="description" content="Turn any report into a clear dashboard in one tap: sales, audits, surveys, attendance, marks, stock and more. Excel, CSV or a pasted list. Scores, charts and insights. Free, no signup, data stays on your phone.">
 <meta name="theme-color" content="#111311">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" href="../logo.png">
@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-fi
 .li.hi{border-color:rgba(163,230,53,.45);background:linear-gradient(160deg,rgba(163,230,53,.14),rgba(163,230,53,.03))}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;cursor:pointer;min-height:78px}
-.st b{display:block;font-weight:700}.st span{font-size:12.5px;color:var(--mut)}
+.st b{display:block;font-weight:700}.st button[hidden]{display:none}.uses{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;font-size:13px;color:var(--mut)}.uses a{color:var(--mut)}.btn.mx{width:100%;margin-top:10px;background:transparent;border:1px dashed var(--line);color:var(--mut)}.st span{font-size:12.5px;color:var(--mut)}
 .pz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:8px}
 .pz textarea{width:100%;min-height:150px;background:#0F110F;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
 .pz p{font-size:13px;color:var(--mut);margin:0 0 8px}
@@ -77,7 +77,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-fi
 .wrap,.hd{max-width:1180px;padding-left:28px;padding-right:28px}
 .wrap{padding-bottom:60px}
 .hm{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}
-.intro{margin:44px 0 10px}.intro h1{font-size:46px;max-width:780px}.intro p{font-size:18px}
+.intro{margin:44px 0 10px}.intro h1{font-size:46px;max-width:960px}.intro p{font-size:18px}
 .st{grid-template-columns:1fr 1fr 1fr}.st button{min-height:96px}
 .top2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
 .ctls{display:flex;gap:24px;flex-wrap:wrap}.ctls .ctl{margin-top:12px}
@@ -110,7 +110,8 @@ const IC={
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
  paste:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>',
  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
- last:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'};
+ last:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>'};
 
 /* ---------- parsing ---------- */
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
@@ -121,36 +122,75 @@ function pDate(v){if(v==null)return null;const s=String(v).trim();let m;
  if(m=s.match(/^(\d{1,2})[\s\-]([A-Za-z]{3})[A-Za-z]*[\s\-,]*(\d{2,4})?$/)){const mo=MON[m[2].toLowerCase()];if(mo==null)return null;let y=m[3]?+m[3]:new Date().getFullYear();if(y<100)y+=2000;return Date.UTC(y,mo,+m[1]);}
  if(m=s.match(/^([A-Za-z]{3})[A-Za-z]*[\s\-]+(\d{4})$/)){const mo=MON[m[1].toLowerCase()];if(mo==null)return null;return Date.UTC(+m[2],mo,1);}
  return null;}
+
+/* ---------- any report: answers, periods, messy headings ---------- */
+const ANS={'yes':1,'y':1,'pass':1,'passed':1,'done':1,'ok':1,'okay':1,'compliant':1,'complete':1,'completed':1,'closed':1,'true':1,'achieved':1,'met':1,'present':1,'good':1,'✓':1,'✔':1,
+ 'partly':.5,'partial':.5,'partially':.5,'in progress':.5,'average':.5,'fair':.5,'some':.5,
+ 'no':0,'n':0,'fail':0,'failed':0,'not ok':0,'not done':0,'non-compliant':0,'non compliant':0,'noncompliant':0,'incomplete':0,'open':0,'false':0,'missing':0,'not met':0,'pending':0,'poor':0,'absent':0,'✗':0,'✘':0,'x':0,
+ 'strongly agree':1,'agree':.75,'neutral':.5,'disagree':.25,'strongly disagree':0,'excellent':1,'very good':.85,'satisfied':.75,'dissatisfied':.25};
+const NA=/^(na|n\/a|n\.a\.|not applicable|-|—)$/i;
+function ansScore(v){const k=String(v==null?'':v).trim().toLowerCase();if(!k||NA.test(k))return null;return k in ANS?ANS[k]:undefined;}
+const MONS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function perDate(h){h=String(h||'').trim();let m;
+ if(m=h.match(/^([A-Za-z]{3})[a-z]*[\s'\-\/]*(\d{2,4})?$/)){const i=MONS.indexOf(m[1].toLowerCase());if(i<0)return null;let y=m[2]?+m[2]:new Date().getFullYear();if(y<100)y+=2000;return Date.UTC(y,i,1);}
+ if(m=h.match(/^q([1-4])[\s\-']*(\d{2,4})?$/i)){let y=m[2]?+m[2]:new Date().getFullYear();if(y<100)y+=2000;return Date.UTC(y,(m[1]-1)*3,1);}
+ if(m=h.match(/^(?:fy\s?)?((?:19|20)\d{2})$/i))return Date.UTC(+m[1],0,1);
+ if(m=h.match(/^fy\s?(\d{2})$/i))return Date.UTC(2000+ +m[1],0,1);
+ const d=pDate(h);return d;}
+function isNumCell(c){return pNum(c)!=null;}
+function prep(rows){
+ rows=rows.map(r=>r.map(c=>c==null?'':String(c).trim()));
+ const W=Math.max(0,...rows.map(r=>r.length));rows=rows.map(r=>{const x=r.slice();while(x.length<W)x.push('');return x;});
+ const keep=[...Array(W).keys()].filter(i=>rows.some(r=>r[i]!==''));rows=rows.map(r=>keep.map(i=>r[i]));
+ const cnt=r=>r.filter(c=>c!=='').length,wide=Math.max(0,...rows.slice(0,40).map(cnt));
+ let h=rows.findIndex((r,i)=>i<12&&cnt(r)>=Math.max(2,Math.ceil(wide*.6))&&r.filter(c=>c!==''&&!isNumCell(c)).length>=cnt(r)*.6);if(h<0)h=0;
+ let head=rows[h].slice(),body=rows.slice(h+1),merged=false;
+ const nx=body[0];
+ if(nx&&head.some(c=>c==='')&&cnt(nx)>=2&&nx.every(c=>c===''||!isNumCell(c))&&body.slice(1,6).some(r=>r.some(isNumCell))){
+  let last='';const top=head.map(c=>c?(last=c):last);head=top.map((t,i)=>nx[i]&&t&&t!==nx[i]?t+' '+nx[i]:(nx[i]||t));body=body.slice(1);merged=true;}
+ body=body.filter(r=>cnt(r)>0&&!/^(grand\s+)?total$|^sum$|^overall( total)?$/i.test(r[0]||'')&&!/^(grand\s+)?total$/i.test(r[1]||''));
+ return{head,rows:body,merged,skipped:h};}
+function unpivot(head,rows,types){const per=head.map((h,i)=>(types[i]==='num'||types[i]==='empty')?perDate(h):null);const pc=per.map((d,i)=>d!=null?i:-1).filter(i=>i>=0);
+ if(pc.length<3)return null;const ids=head.map((_,i)=>i).filter(i=>!pc.includes(i));
+ const iso=t=>{const d=new Date(t);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');};
+ const out=[];rows.forEach(r=>pc.forEach(i=>{if(String(r[i]).trim()==='')return;out.push(ids.map(j=>r[j]).concat([iso(per[i]),r[i]]));}));
+ return{head:ids.map(j=>head[j]).concat(['Period','Value']),rows:out,from:head[pc[0]]+' to '+head[pc[pc.length-1]]};}
+function typesOf(head,rows){return head.map((h,i)=>{const vals=rows.map(r=>r[i]).filter(v=>String(v).trim()!=='');if(!vals.length)return'empty';
+  const nA=vals.filter(v=>ansScore(v)!==undefined).length,nD=vals.filter(v=>pDate(v)!=null).length,nN=vals.filter(v=>pNum(v)!=null).length,u=new Set(vals.map(v=>String(v).trim().toLowerCase())).size;
+  if(nA/vals.length>=.8&&vals.some(v=>ansScore(v)!=null))return'ans';
+  if(nD/vals.length>=.8)return'date';
+  if(nN/vals.length>=.8)return /phone|mobile|contact|\bid\b|roll|code|pin|zip|s\.?\s?no|sr\.?\s?no|^no\.?$|^#$|year/i.test(h)?'id':'num';
+  if(u<=Math.max(12,vals.length*.6)&&u<vals.length)return'cat';if(vals.length<=15)return'cat';return'text';});}
 function build(head,rows,title,src){
  head=head.map((h,i)=>String(h||'').trim()||('Column '+(i+1)));
  rows=rows.filter(r=>r.some(c=>String(c==null?'':c).trim()!=='')).map(r=>head.map((_,i)=>r[i]==null?'':r[i]));
  if(!rows.length){toast('No rows found. Keep headings in the first row.');return false;}
- const types=head.map((h,i)=>{const vals=rows.map(r=>r[i]).filter(v=>String(v).trim()!=='');if(!vals.length)return'empty';
-  const nD=vals.filter(v=>pDate(v)!=null).length,nN=vals.filter(v=>pNum(v)!=null).length,u=new Set(vals.map(v=>String(v).trim().toLowerCase())).size;
-  if(nD/vals.length>=.8)return'date';
-  if(nN/vals.length>=.8)return /phone|mobile|contact|\bid\b|roll|code|pin|zip|s\.?\s?no|sr\.?\s?no|^no\.?$|year/i.test(h)?'id':'num';
-  if(u<=Math.max(12,vals.length*.6)&&u<vals.length)return'cat';if(vals.length<=15)return'cat';return'text';});
- S={title:title||'My dashboard',head,rows,types,src:src||'data',t:Date.now()};autoPick();save();return true;}
-function autoPick(){const{head,types,rows}=S;const nums=types.map((t,i)=>t==='num'?i:-1).filter(i=>i>=0);
- let pref=null;for(const re of [/amount|value|sales|revenue|income|net/i,/total/i,/spend|expense|cost|fee|salary|present|marks|score/i,/qty|quantity|count|units/i,/price/i]){const f=nums.find(i=>re.test(head[i]));if(f!=null){pref=f;break;}}
+ let types=typesOf(head,rows),wide=null;const up=unpivot(head,rows,types);if(up){wide=up.from;head=up.head;rows=up.rows;types=typesOf(head,rows);}
+ S={title:title||'My dashboard',head,rows,types,src:src||'data',t:Date.now(),wide,sheet:(window.WB&&WB.cur)||null};autoPick();save();return true;}
+function autoPick(){const{head,types,rows}=S;const nums=types.map((t,i)=>t==='num'?i:-1).filter(i=>i>=0),ansC=types.map((t,i)=>t==='ans'?i:-1).filter(i=>i>=0);
+ let pref=null;const money=nums.find(i=>/amount|value|sales|revenue|income|net/i.test(head[i])&&!/^value$/i.test(head[i])||(/^value$/i.test(head[i])&&!ansC.length));if(money!=null)pref=money;else if(ansC.length)pref=ansC.find(i=>/status|result|compl|answer|response|done|pass|ok|check/i.test(head[i]))??ansC[0];
+ if(pref==null)for(const re of [/amount|value|sales|revenue|income|net/i,/total/i,/spend|expense|cost|fee|salary|present|marks|score/i,/qty|quantity|count|units/i,/price/i]){const f=nums.find(i=>re.test(head[i]));if(f!=null){pref=f;break;}}
  const sum=i=>rows.reduce((a,r)=>a+(pNum(r[i])||0),0);
  S.m=pref!=null?pref:(nums.length?nums.reduce((a,b)=>Math.abs(sum(b))>Math.abs(sum(a))?b:a):-1);
  const u=i=>new Set(rows.map(r=>String(r[i]).trim())).size;
  const cats=types.map((t,i)=>t==='cat'&&u(i)>=2?i:-1).filter(i=>i>=0);
  const txt=types.map((t,i)=>t==='text'?i:-1).filter(i=>i>=0);
  const rep=cats.filter(i=>u(i)<rows.length);S.g=rep.find(i=>u(i)<=15)??cats.find(i=>u(i)<=15)??cats[0]??txt[0]??-1;
- S.d=types.indexOf('date');
- S.agg=S.m>=0&&/marks|score|rating|percent|%|rate|age|price|avg|average/i.test(head[S.m])?'avg':'sum';}
+ S.d=types.findIndex((t,i)=>t==='date'&&!/due|target|deadline|close/i.test(head[i]));
+ S.agg=S.m>=0&&(types[S.m]==='ans'||/marks|score|rating|percent|%|rate|age|price|avg|average/i.test(head[S.m]))?'avg':'sum';}
 
 /* ---------- data in ---------- */
 function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+window.WB=null;
+function useSheet(name,title){const sh=WB.sheets[name];if(!sh)return false;WB.cur=name;const P=prep(sh);if(!P.head.length){toast('This sheet looks empty.');return false;}return build(P.head,P.rows,title||WB.title,'file');}
 document.getElementById('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{let rows;if(/\.(csv|txt)$/i.test(f.name)){rows=parseText(await f.text());}
-  else{if(!window.XLSX)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
-   const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false});const ws=wb.Sheets[wb.SheetNames[0]];
-   rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,dateNF:'yyyy-mm-dd',blankrows:false,defval:''});}
-  while(rows.length&&rows[0].filter(c=>String(c).trim()).length<2&&rows.length>1)rows.shift();
-  if(build(rows[0]||[],rows.slice(1),f.name.replace(/\.[^.]+$/,''),'file'))go('dash');
+ try{const title=f.name.replace(/\.[^.]+$/,'');
+  if(/\.(csv|txt)$/i.test(f.name)){window.WB=null;const P=prep(parseText(await f.text()));if(build(P.head,P.rows,title,'file'))go('dash');return;}
+  if(!window.XLSX)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false});const sheets={},names=[];let best=null,bc=-1;
+  wb.SheetNames.forEach(n=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,dateNF:'yyyy-mm-dd',blankrows:false,defval:''});const c=rows.reduce((a,r)=>a+r.filter(x=>String(x).trim()).length,0);if(c<4)return;sheets[n]=rows;names.push(n);if(c>bc){bc=c;best=n;}});
+  if(!names.length){toast('This file looks empty.');return;}
+  window.WB={sheets,names,cur:best,title};if(useSheet(best,title)){go('dash');if(names.length>1)toast(names.length+' sheets found. Switch with the Sheet chips.');}
  }catch(err){toast('Could not read this file. Try CSV or paste the data.');}};
 function parseText(t){t=t.replace(/\r/g,'').trim();const lines=t.split('\n').filter(l=>l.trim());
  const d=lines[0].includes('\t')?'\t':(lines[0].split(';').length>lines[0].split(',').length?';':',');
@@ -160,32 +200,78 @@ function fromCash(){let D;try{D=JSON.parse(localStorage.getItem('samvid_cash_v1'
  const rows=D.e.map(x=>[x.d,x.t==='in'?'Money in':'Money out',x.c,x.m,x.t==='in'?x.a:-x.a]);
  if(build(['Date','Type','Category','Mode','Net amount'],rows,'My Cash Book','cash')){S.g=1;S.m=4;S.agg='sum';save();go('dash');}}
 
+function checksData(){try{const D=JSON.parse(localStorage.getItem('samvid_checks_v1')||'null');return D&&D.lists&&D.runs&&D.runs.length?D:null}catch(e){return null}}
+function fromChecks(id){const D=checksData();if(!D){toast('No checklist results yet. Do a check first.');return;}
+ let l=D.lists.find(x=>x.id===id);if(!l){const lr=D.runs.slice().sort((a,b)=>a.t-b.t).pop();l=D.lists.find(x=>x.id===lr.listId);}
+ if(!l){toast('That checklist was not found on this phone.');return;}
+ const byDay={};D.runs.filter(r=>r.listId===l.id).sort((a,b)=>a.t-b.t).forEach(r=>byDay[r.date]=r);
+ const V={y:'Yes',p:'Partly',n:'No',na:'N/A'},rows=[];
+ Object.values(byDay).forEach(r=>l.items.forEach((it,i)=>{const v=r.ans[i];if(!v||!it.t)return;const ac=(r.acts||{})[i]||{};rows.push([r.date,it.sec||'All checks',it.t,it.crit?'Critical':'Normal',V[v],ac.who||'',ac.due||'']);}));
+ if(!rows.length){toast('This checklist has no answers yet.');return;}
+ window.WB=null;
+ if(build(['Audit date','Area','Check','Priority','Status','Owner','Due date'],rows,l.n,'checks')){if(new Set(rows.map(r=>r[1])).size<2)S.g=3;save();go('dash');}}
+
 /* ---------- starters ---------- */
 function rnd(seed){let s=seed;return()=>(s=(s*16807)%2147483647)/2147483647;}
 function days(n){const o=[],t=new Date();for(let i=n-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);o.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));}return o;}
 const STARTERS=[
- ['Sales','Daily sales by item',()=>{const r=rnd(7),I=[['Tea',15],['Coffee',40],['Snacks',30],['Sandwich',60],['Juice',50]],o=[];days(30).forEach((d,k)=>I.forEach(([n,p])=>{const q=Math.round(8+r()*30+k*.4);o.push([d,n,q,q*p]);}));return[['Date','Item','Qty','Amount'],o];}],
- ['Expenses','Where the money goes',()=>{const r=rnd(11),C=[['Rent',0],['Stock',1],['Salary',0],['Bills',1],['Transport',1],['Food',1]],o=[];days(30).forEach((d,k)=>{if(k===0){o.push([d,'Rent',15000,'UPI']);}if(k===14)o.push([d,'Salary',24000,'UPI']);C.forEach(([c,daily])=>{if(daily&&r()<.5)o.push([d,c,Math.round((c==='Stock'?1500:c==='Bills'?600:250)*(0.5+r())),r()<.6?'UPI':'Cash']);});});return[['Date','Category','Amount','Mode'],o];}],
- ['Attendance','Team present and absent days',()=>{const r=rnd(3),N=['Asha','Ravi','Pooja','Sunil','Neha','Karan','Meena','Deepak','Ritu','Arjun'],Dp=['Front office','Kitchen','Housekeeping','Sales'];return[['Name','Department','Present days','Absent days'],N.map((n,i)=>{const p=Math.round(20+r()*6);return[n,Dp[i%4],p,26-p];})];}],
- ['Student marks','Marks by class and subject',()=>{const r=rnd(5),N=['Aarav','Diya','Kabir','Ishita','Vivaan','Anaya','Reyansh','Myra','Advik','Sara','Ayaan','Kiara'];return[['Student','Class','Maths','Science','English','Total marks'],N.map((n,i)=>{const a=Math.round(55+r()*45),b=Math.round(50+r()*48),c=Math.round(60+r()*38);return[n,i%2?'8 A':'8 B',a,b,c,a+b+c];})];}],
- ['Stock','Items, value and reorder',()=>{const r=rnd(9),I=[['Rice 5kg','Grocery',320],['Atta 10kg','Grocery',420],['Oil 1L','Grocery',165],['Soap','Personal care',40],['Shampoo','Personal care',180],['Biscuits','Snacks',30],['Chips','Snacks',20],['Milk 1L','Dairy',64],['Paneer 200g','Dairy',90],['Detergent','Home care',210]];return[['Item','Category','In stock','Price','Value'],I.map(([n,c,p])=>{const q=Math.round(4+r()*60);return[n,c,q,p,q*p];})];}],
- ['Leads','Enquiries by source and status',()=>{const r=rnd(13),Sr=['WhatsApp','Instagram','Walk-in','Google','Referral'],St=['New','Called','Won','Lost'],o=[];days(45).forEach(d=>{const n=Math.floor(r()*3);for(let i=0;i<n;i++){const s=Sr[Math.floor(r()*r()*5)],st=St[Math.floor(r()*4)];o.push([d,s,st,st==='Won'?Math.round(3000+r()*9000):0]);}});return[['Date','Source','Status','Value'],o];}]];
+ ['Audit report','Score, weak areas and actions',()=>{const r=rnd(21),A={'Entrance':['Signboard clean and lit','Floor dry and clean','Hand sanitiser available'],'Billing counter':['Billing machine working','UPI QR visible','Cash drawer locked'],'Shelves':['Price tags on every item','No expired stock','Shelves full and tidy'],'Storage':['Stock stored off the floor','Pest control record updated','Old stock used first'],'Washroom':['Clean and dry','Soap and tissue available'],'Fire safety':['Extinguisher in date','Exit path clear','First aid kit complete']},P=['Neha','Ravi','Pooja','Sunil'],o=[];
+  const days=[45,10],now=new Date();days.forEach((ago,k)=>{const ad=new Date(now.getFullYear(),now.getMonth(),now.getDate()-ago);const ads=ad.getFullYear()+'-'+String(ad.getMonth()+1).padStart(2,'0')+'-'+String(ad.getDate()).padStart(2,'0');
+   Object.entries(A).forEach(([area,cs],ai)=>cs.forEach((c,ci)=>{const x=r();const st=k===0?(x<.55?'Yes':x<.8?'Partly':'No'):(x<.75?'Yes':x<.9?'Partly':'No');const dd=new Date(ad.getFullYear(),ad.getMonth(),ad.getDate()+7+((ai+ci)%3)*7);
+    o.push([ads,area,c,st,st==='Yes'?'':P[(ai+ci)%4],st==='Yes'?'':dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0')]);}));});
+  return[['Audit date','Area','Check','Status','Owner','Due date'],o];},'audit','biz work'],
+ ['Survey','Answers by question and team',()=>{const r=rnd(33),Q=['I know what is expected of me','I have the tools I need','My work is recognised','I would recommend this place','Communication is clear'],T=['Front office','Kitchen','Sales','Accounts'],L=['Strongly agree','Agree','Neutral','Disagree','Strongly disagree'],o=[];
+  for(let i=0;i<14;i++){const t=T[i%4];Q.forEach((q,qi)=>{const x=r()+(qi===2?.25:0)+(t==='Kitchen'?.15:0);o.push([t,q,L[x<.3?0:x<.65?1:x<.85?2:x<.97?3:4]]);});}
+  return[['Team','Question','Answer'],o];},'survey','work edu'],
+
+ ['Sales','Daily sales by item',()=>{const r=rnd(7),I=[['Tea',15],['Coffee',40],['Snacks',30],['Sandwich',60],['Juice',50]],o=[];days(30).forEach((d,k)=>I.forEach(([n,p])=>{const q=Math.round(8+r()*30+k*.4);o.push([d,n,q,q*p]);}));return[['Date','Item','Qty','Amount'],o];},'sales','biz'],
+ ['Expenses','Where the money goes',()=>{const r=rnd(11),C=[['Rent',0],['Stock',1],['Salary',0],['Bills',1],['Transport',1],['Food',1]],o=[];days(30).forEach((d,k)=>{if(k===0){o.push([d,'Rent',15000,'UPI']);}if(k===14)o.push([d,'Salary',24000,'UPI']);C.forEach(([c,daily])=>{if(daily&&r()<.5)o.push([d,c,Math.round((c==='Stock'?1500:c==='Bills'?600:250)*(0.5+r())),r()<.6?'UPI':'Cash']);});});return[['Date','Category','Amount','Mode'],o];},'expenses','biz'],
+ ['Attendance','Team present and absent days',()=>{const r=rnd(3),N=['Asha','Ravi','Pooja','Sunil','Neha','Karan','Meena','Deepak','Ritu','Arjun'],Dp=['Front office','Kitchen','Housekeeping','Sales'];return[['Name','Department','Present days','Absent days'],N.map((n,i)=>{const p=Math.round(20+r()*6);return[n,Dp[i%4],p,26-p];})];},'attendance','work edu sports'],
+ ['Student marks','Marks by class and subject',()=>{const r=rnd(5),N=['Aarav','Diya','Kabir','Ishita','Vivaan','Anaya','Reyansh','Myra','Advik','Sara','Ayaan','Kiara'];return[['Student','Class','Maths','Science','English','Total marks'],N.map((n,i)=>{const a=Math.round(55+r()*45),b=Math.round(50+r()*48),c=Math.round(60+r()*38);return[n,i%2?'8 A':'8 B',a,b,c,a+b+c];})];},'marks','edu'],
+ ['Stock','Items, value and reorder',()=>{const r=rnd(9),I=[['Rice 5kg','Grocery',320],['Atta 10kg','Grocery',420],['Oil 1L','Grocery',165],['Soap','Personal care',40],['Shampoo','Personal care',180],['Biscuits','Snacks',30],['Chips','Snacks',20],['Milk 1L','Dairy',64],['Paneer 200g','Dairy',90],['Detergent','Home care',210]];return[['Item','Category','In stock','Price','Value'],I.map(([n,c,p])=>{const q=Math.round(4+r()*60);return[n,c,q,p,q*p];})];},'stock','biz'],
+ ['Leads','Enquiries by source and status',()=>{const r=rnd(13),Sr=['WhatsApp','Instagram','Walk-in','Google','Referral'],St=['New','Called','Won','Lost'],o=[];days(45).forEach(d=>{const n=Math.floor(r()*3);for(let i=0;i<n;i++){const s=Sr[Math.floor(r()*r()*5)],st=St[Math.floor(r()*4)];o.push([d,s,st,st==='Won'?Math.round(3000+r()*9000):0]);}});return[['Date','Source','Status','Value'],o];},'leads','biz creator'],
+ ['Creator','Views and likes by platform',()=>{const r=rnd(17),P=[['YouTube',['Short','Long video']],['Instagram',['Reel','Post']]],o=[];days(42).forEach((d,k)=>{P.forEach(([pl,ty])=>{if(r()<.45){const t=ty[Math.floor(r()*2)],v=Math.round((t==='Long video'?900:t==='Post'?300:1400)*(0.4+r()*1.6)*(1+k/40));o.push([d,pl,t,v,Math.round(v*(0.03+r()*.05))]);}});});return[['Date','Platform','Post type','Views','Likes'],o];},'creator','creator'],
+ ['Job applications','Applied, replies and interviews',()=>{const r=rnd(19),C=['Northwind Retail','Blue Hill Hotels','Kavya Foods','Orbit Tech','Green Leaf Schools','Sunrise Logistics','Metro Health','Peak Finance','Lotus Travels','Ridge Media','Cedar Labs','Nova Motors','Maple Bank','River Stores'],Sr=['LinkedIn','Naukri','Company site','Referral'],St=['Applied','Replied','Interview','Offer','No reply'],Ro=['HR Executive','Sales Executive','Operations Associate'],o=[];const ds=days(40);C.forEach((c,i)=>{const x=r();o.push([ds[Math.floor(i*2.7)],c,Ro[i%3],Sr[Math.floor(r()*4)],St[x<.4?0:x<.6?4:x<.8?1:x<.95?2:3]]);});return[['Applied on','Company','Role','Source','Status'],o];},'jobs','job',{g:'Status'}],
+ ['Home budget','Monthly home spending',()=>{const r=rnd(23),C=[['Groceries',9000],['Rent',14000],['Electricity',1800],['School fees',6000],['Fuel',3500],['Mobile and internet',1100],['Outings',2500],['Medicines',900]],o=[],t=new Date();for(let m=5;m>=0;m--){const d=new Date(t.getFullYear(),t.getMonth()-m,1);const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01';C.forEach(([c,a])=>o.push([ds,c,Math.round(a*(c==='Rent'||c==='School fees'?1:0.75+r()*.5)/10)*10]));}return[['Month','Category','Amount'],o];},'budget','biz work edu creator job sports'],
+ ['Player stats','Matches, goals and assists',()=>{const r=rnd(29),N=['Aman','Rohit','Kunal','Sahil','Varun','Nikhil','Arjun','Dev','Yash','Ishan','Manav','Tarun'];return[['Player','Team','Matches','Goals','Assists'],N.map((n,i)=>{const m=Math.round(6+r()*6);return[n,i%2?'Tigers':'Eagles',m,Math.round(r()*m*.9),Math.round(r()*m*.6)];})];},'players','sports',{m:'Goals',g:'Player'}]];
 
 /* ---------- maths ---------- */
 const nf=n=>{const a=Math.abs(n);return a>=1e7?(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr':a>=1e5?(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' L':(a>=100||Math.round(n*100)/100===Math.round(n))?Math.round(n).toLocaleString('en-IN'):n.toLocaleString('en-IN',{maximumFractionDigits:1});};
 const isMoney=()=>S.m>=0&&/amount|value|sales|revenue|income|price|cost|spend|expense|salary|fee|rent|₹|rs\b|paid|bill/i.test(S.head[S.m])&&!/marks|score/i.test(S.head[S.m]);
-const fm=(n,pdf)=>(isMoney()?(pdf?'Rs ':'₹'):'')+nf(n);
-function groups(){const{rows,m,g,agg}=S;const M=new Map();rows.forEach(r=>{const k=g>=0?String(r[g]).trim()||'(blank)':'All';const v=m>=0?pNum(r[m]):1;if(m>=0&&v==null)return;const o=M.get(k)||{s:0,c:0};o.s+=v;o.c++;M.set(k,o);});
+const isPct=()=>S.m>=0&&S.types[S.m]==='ans';
+const LIK=/^(strongly agree|agree|neutral|disagree|strongly disagree|excellent|very good|good|average|fair|poor|satisfied|dissatisfied)$/i;
+const isSurvey=()=>{if(!isPct())return false;const v=S.rows.map(r=>String(r[S.m]).trim()).filter(Boolean);return v.length&&v.filter(x=>LIK.test(x)).length/v.length>=.6;};
+const fm=(n,pdf)=>isPct()?Math.round(n)+'%':(isMoney()?(pdf?'Rs ':'₹'):'')+nf(n);
+function R(){if(!isPct()||isSurvey()||S.d<0)return S.rows;const ts=S.rows.map(r=>pDate(r[S.d])).filter(t=>t!=null);if(new Set(ts).size<2)return S.rows;const mx=Math.max(...ts);return S.rows.filter(r=>pDate(r[S.d])===mx);}
+function latestNote(){if(!isPct()||isSurvey()||S.d<0)return'';const ts=[...new Set(S.rows.map(r=>pDate(r[S.d])).filter(t=>t!=null))];return ts.length>1?'Latest '+S.head[S.d].toLowerCase()+': '+fd(Math.max(...ts))+'. The trend covers all '+ts.length+'.':'';}
+function val(r){const m=S.m;if(m<0)return 1;if(S.types[m]==='ans'){const a=ansScore(r[m]);return a==null||a===undefined?null:a*100;}return pNum(r[m]);}
+function groups(){const{m,g,agg}=S,rows=R();const M=new Map();rows.forEach(r=>{const k=g>=0?String(r[g]).trim()||'(blank)':'All';const v=val(r);if(m>=0&&v==null)return;const o=M.get(k)||{s:0,c:0};o.s+=v;o.c++;M.set(k,o);});
  return[...M].map(([k,o])=>({k,v:agg==='avg'?o.s/o.c:(m>=0?o.s:o.c),c:o.c})).sort((a,b)=>b.v-a.v);}
-function series(){const{rows,m,d}=S;if(d<0)return null;const pts=[];rows.forEach(r=>{const t=pDate(r[d]);const v=m>=0?pNum(r[m]):1;if(t!=null&&v!=null)pts.push([t,v]);});if(pts.length<3)return null;
+function series(){const{rows,m,d}=S;if(d<0)return null;const pts=[];rows.forEach(r=>{const t=pDate(r[d]);const v=val(r);if(t!=null&&v!=null)pts.push([t,v]);});if(pts.length<3)return null;
  const mn=Math.min(...pts.map(p=>p[0])),mx=Math.max(...pts.map(p=>p[0]));const monthly=(mx-mn)/864e5>62;const M=new Map();
  pts.forEach(([t,v])=>{const dt=new Date(t);const k=monthly?Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth(),1):t;const o=M.get(k)||{s:0,c:0};o.s+=v;o.c++;M.set(k,o);});
  const out=[...M].sort((a,b)=>a[0]-b[0]).map(([k,o])=>[k,S.agg==='avg'?o.s/o.c:o.s]);return out.length>=2?{pts:out,monthly}:null;}
-function stats(){const{rows,m}=S;const vals=m>=0?rows.map(r=>pNum(r[m])).filter(v=>v!=null):[];const tot=vals.reduce((a,b)=>a+b,0);
- let hi=null,lo=null;if(m>=0)rows.forEach(r=>{const v=pNum(r[m]);if(v==null)return;if(!hi||v>hi.v)hi={v,r};if(!lo||v<lo.v)lo={v,r};});
+function stats(){const{m}=S,rows=R();const vals=m>=0?rows.map(val).filter(v=>v!=null):[];const tot=vals.reduce((a,b)=>a+b,0);
+ let hi=null,lo=null;if(m>=0)rows.forEach(r=>{const v=val(r);if(v==null)return;if(!hi||v>hi.v)hi={v,r};if(!lo||v<lo.v)lo={v,r};});
  return{n:rows.length,cnt:vals.length,tot,avg:vals.length?tot/vals.length:0,hi,lo};}
+
+function auditCols(){const{head,types}=S;const f=re=>head.findIndex(h=>re.test(h));
+ return{owner:f(/owner|responsible|assigned|action by|person|in charge|incharge/i),due:head.findIndex((h,i)=>types[i]==='date'&&/due|target|deadline|close/i.test(h)),item:types.findIndex((t,i)=>(t==='text'||t==='cat')&&i!==S.g&&/check|item|question|point|finding|observation|criteria|task|parameter|description/i.test(head[i]))};}
+function findings(){if(!isPct()||isSurvey())return[];const c=auditCols(),it=c.item>=0?c.item:S.types.findIndex((t,i)=>(t==='text'||t==='cat')&&i!==S.g);const now=Date.now();
+ return R().map(r=>{const a=ansScore(r[S.m]);if(a==null||a===undefined||a>=1)return null;const due=c.due>=0?pDate(r[c.due]):null;
+  return{item:it>=0?r[it]:'Row',grp:S.g>=0?r[S.g]:'',ans:r[S.m],owner:c.owner>=0?r[c.owner]:'',due,over:due!=null&&due<now,score:a};}).filter(Boolean).sort((x,y)=>(y.over-x.over)||(x.score-y.score));}
+function answerCounts(){const M=new Map();R().forEach(r=>{const v=String(r[S.m]).trim();if(!v)return;const k=v.charAt(0).toUpperCase()+v.slice(1).toLowerCase();M.set(k,(M.get(k)||0)+1);});return[...M].map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v);}
 function label(r){const i=S.types.findIndex(t=>t==='text'||t==='cat');const parts=[];if(i>=0)parts.push(r[i]);if(S.g>=0&&S.g!==i)parts.push(r[S.g]);if(S.d>=0){const t=pDate(r[S.d]);parts.push(t!=null?fd(t):r[S.d]);}return parts.filter(x=>String(x).trim()).join(', ');}
 function insights(G,st,se,pdf){const o=[],mN=S.m>=0?S.head[S.m]:'Entries',gN=S.g>=0?S.head[S.g]:'';
+ if(isSurvey()){const pos=S.rows.filter(r=>{const a=ansScore(r[S.m]);return a!=null&&a>=.75;}).length,neg=S.rows.filter(r=>{const a=ansScore(r[S.m]);return a!=null&&a<=.25;}).length;
+  o.push(`Overall agreement is ${Math.round(st.avg)}% across ${st.cnt} answers.`);o.push(`${Math.round(pos/st.cnt*100)}% of answers are positive and ${Math.round(neg/st.cnt*100)}% are negative.`);
+  if(G.length>1){o.push(`${G[0].k} is the most positive ${gN.toLowerCase()} at ${Math.round(G[0].v)}%.`);o.push(`${G[G.length-1].k} is the least positive at ${Math.round(G[G.length-1].v)}%.`);}
+  return o.slice(0,5);}
+ if(isPct()){const F=findings(),ov=F.filter(x=>x.over).length;o.push(`Overall score is ${Math.round(st.avg)}% across ${st.cnt} checked items.`);
+  if(G.length>1){o.push(`${G[G.length-1].k} needs the most attention at ${Math.round(G[G.length-1].v)}%.`);o.push(`${G[0].k} is strongest at ${Math.round(G[0].v)}%.`);}
+  o.push(F.length?`${F.length} ${F.length===1?'item needs':'items need'} action${ov?`, and ${ov} ${ov===1?'is':'are'} past the due date`:''}.`:'Every checked item is fully done.');
+  if(se&&se.pts.length>=2){const a=se.pts[0][1],b=se.pts[se.pts.length-1][1];o.push(b>a+2?`The score improved from ${Math.round(a)}% to ${Math.round(b)}%.`:b<a-2?`The score dropped from ${Math.round(a)}% to ${Math.round(b)}%.`:'The score is steady over time.');}
+  return o.slice(0,5);}
  const tot=G.reduce((a,b)=>a+b.v,0);
  if(G.length>1&&S.agg!=='avg'&&tot>0&&G.every(x=>x.v>=0)){o.push(`${G[0].k} leads with ${fm(G[0].v,pdf)}, which is ${Math.round(G[0].v/tot*100)}% of all ${mN.toLowerCase()}.`);
   if(G.length>2)o.push(`${G[G.length-1].k} is the lowest ${gN.toLowerCase()} at ${fm(G[G.length-1].v,pdf)}.`);
@@ -206,7 +292,7 @@ function line(se){const W=340,H=170,P=[30,10,22,8];const ys=se.pts.map(p=>p[1]),
  const X=t=>P[0]+(x1===x0?0:(t-x0)/(x1-x0))*(W-P[0]-P[1]),Y=v=>P[3]+(1-(v-mn)/((mx-mn)||1))*(H-P[2]-P[3]);
  const pts=se.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
  const area=`M${X(x0)},${Y(mn)} L${pts.replace(/ /g,' L')} L${X(x1)},${Y(mn)} Z`;
- const gl=[0,.5,1].map(f=>{const v=mn+(mx-mn)*f,y=Y(v);return`<line x1="${P[0]}" x2="${W-P[1]}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.08)"/><text x="${P[0]-4}" y="${y+3}" fill="#8A8E87" font-size="9" text-anchor="end">${nf(v)}</text>`;}).join('');
+ const gl=[0,.5,1].map(f=>{const v=mn+(mx-mn)*f,y=Y(v);return`<line x1="${P[0]}" x2="${W-P[1]}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.08)"/><text x="${P[0]-4}" y="${y+3}" fill="#8A8E87" font-size="9" text-anchor="end">${isPct()?Math.round(v)+'%':nf(v)}</text>`;}).join('');
  const lb=[se.pts[0],se.pts[se.pts.length-1]].map((p,i)=>`<text x="${X(p[0])}" y="${H-6}" fill="#8A8E87" font-size="9" text-anchor="${i?'end':'start'}">${fd(p[0],se.monthly)}</text>`).join('');
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Trend over time"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3E635" stop-opacity=".35"/><stop offset="1" stop-color="#A3E635" stop-opacity="0"/></linearGradient></defs>${gl}<path d="${area}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="#A3E635" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${lb}</svg>`;}
 function donut(G){let top=G.slice(0,5);if(G.length>5)top.push({k:'Others',v:G.slice(5).reduce((a,b)=>a+b.v,0)});top=top.filter(x=>x.v>0);const tot=top.reduce((a,b)=>a+b.v,0)||1;let a=-Math.PI/2;const R=52,r=32,c=65;
@@ -218,36 +304,54 @@ function donut(G){let top=G.slice(0,5);if(G.length>5)top.push({k:'Others',v:G.sl
 /* ---------- views ---------- */
 function go(v,noPush){if(!noPush)history.pushState({v},'',v==='dash'?'#dash':location.pathname+location.search);v==='dash'&&S?dash():home();scrollTo(0,0);}
 addEventListener('popstate',e=>{const v=e.state&&e.state.v;if(v==='dash'&&S)dash();else home();});
-function home(){const last=load();let cashN=0;try{cashN=(JSON.parse(localStorage.getItem('samvid_cash_v1')||'{}').e||[]).length}catch(e){}
- let h=`<div class="intro"><h1>Your data as a <span>dashboard</span> in one tap.</h1><p>Totals, charts and clear insights from Excel, CSV or any list. Free, no sign up.</p></div>`;
+function persona(){try{return localStorage.getItem('sv_for')||''}catch(e){return''}}
+function starterOrder(){const p=persona(),idx=STARTERS.map((s,i)=>i);if(!p)return idx;const own=i=>STARTERS[i][4]===p?0:1;return idx.filter(i=>STARTERS[i][4].split(' ').includes(p)&&STARTERS[i][3]!=='budget').sort((a,b)=>own(a)-own(b)||a-b).concat(idx.filter(i=>!(STARTERS[i][4].split(' ').includes(p)&&STARTERS[i][3]!=='budget')));}
+function openStarter(i){const s=STARTERS[i],[hd,rows]=s[2]();window.WB=null;if(build(hd,rows,s[0]+' dashboard','sample')){const o=s[5]||{};if(o.g)S.g=S.head.indexOf(o.g);if(o.m)S.m=S.head.indexOf(o.m);save();go('dash');}}
+function home(){const last=load();let cashN=0;try{cashN=(JSON.parse(localStorage.getItem('samvid_cash_v1')||'{}').e||[]).length}catch(e){}const CK=checksData();
+ let h=`<div class="intro"><h1>Your data as a <span>dashboard</span> in one tap.</h1><p>Any report: sales, audits, surveys, marks, stock and more. Totals, scores, charts and clear insights from Excel, CSV or any list. Free, no sign up.</p></div>`;
  if(last)h+=`<button class="li hi" id="last"><span class="ic">${IC.last}</span><span class="tx"><b>Open last dashboard</b><span>${esc(last.title)}, ${last.rows.length} rows</span></span><span class="ar">&rsaquo;</span></button>`;
  h+=`<div class="hm"><div><div class="lbl">Add your data</div>
- <button class="li" id="up"><span class="ic">${IC.up}</span><span class="tx"><b>Upload Excel or CSV</b><span>First row should have the headings</span></span><span class="ar">&rsaquo;</span></button>
+ <button class="li" id="up"><span class="ic">${IC.up}</span><span class="tx"><b>Upload Excel or CSV</b><span>Any sheet. We find the headings for you</span></span><span class="ar">&rsaquo;</span></button>
  <button class="li" id="pb"><span class="ic">${IC.paste}</span><span class="tx"><b>Paste or type a list</b><span>From Google Sheets, Excel or WhatsApp</span></span><span class="ar">&rsaquo;</span></button>
  <div class="pz" id="pz" hidden><p>Copy cells from a sheet and paste here, or type with commas. Keep headings in the first line.</p><textarea id="pt" placeholder="Date, Item, Amount&#10;2026-12-01, Tea, 450&#10;2026-12-01, Snacks, 300&#10;2026-12-02, Tea, 520"></textarea><div class="bar2"><button class="btn" id="pc">Cancel</button><button class="btn pri" id="pm">Make dashboard</button></div></div>`;
+ if(CK)h+=`<button class="li" id="ckb"><span class="ic">${IC.check}</span><span class="tx"><b>Use my checklist results</b><span>${CK.runs.length} ${CK.runs.length>1?'checks':'check'} done on this phone</span></span><span class="ar">&rsaquo;</span></button>`;
  if(cashN)h+=`<button class="li" id="cb"><span class="ic">${IC.cash}</span><span class="tx"><b>Use my Cash Book</b><span>${cashN} entries on this phone</span></span><span class="ar">&rsaquo;</span></button>`;
- h+=`</div><div><div class="lbl">Or start from an example</div><div class="st">${STARTERS.map((s,i)=>`<button data-s="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div>
- <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this device. Nothing is uploaded to Samvid.</p></div></div>`;
+ h+=`</div><div><div class="lbl">Or start from an example</div><div class="st">${starterOrder().map((i,k)=>`<button data-s="${i}"${k>5?' class="more" hidden':''}><b>${STARTERS[i][0]}</b><span>${STARTERS[i][1]}</span></button>`).join('')}</div><button class="btn mx" id="mx">More examples (${STARTERS.length-6})</button>
+ <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this device. Nothing is uploaded to Samvid.</p></div></div><div class="uses"><span>Guides:</span><a href="audit-report/">Audit</a><a href="survey-results/">Survey</a><a href="student-marks-analysis/">Marks</a><a href="sales-report/">Sales</a><a href="expense-report/">Expenses</a><a href="attendance-report/">Attendance</a><a href="youtube-instagram-analytics/">Creators</a><a href="job-application-tracker/">Job search</a><a href="home-budget/">Home budget</a><a href="player-stats/">Sports</a></div>`;
  app.innerHTML=h;
  const $=id=>document.getElementById(id);
  if(last)$('last').onclick=()=>{S=last;go('dash')};
  $('up').onclick=()=>$('file').click();
  $('pb').onclick=()=>{$('pz').hidden=false;$('pb').hidden=true;$('pt').focus();};
  $('pc').onclick=()=>{$('pz').hidden=true;$('pb').hidden=false;};
- $('pm').onclick=()=>{const t=$('pt').value;if(!t.trim()){toast('Paste or type your data first.');return;}const r=parseText(t);if(r.length<2){toast('Add a heading line and at least one row.');return;}if(build(r[0],r.slice(1),'My dashboard','paste'))go('dash');};
+ $('pm').onclick=()=>{const t=$('pt').value;if(!t.trim()){toast('Paste or type your data first.');return;}const r=parseText(t);if(r.length<2){toast('Add a heading line and at least one row.');return;}window.WB=null;const P=prep(r);if(build(P.head,P.rows,'My dashboard','paste'))go('dash');};
  if(cashN)$('cb').onclick=fromCash;
- app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=STARTERS[+b.dataset.s],[hd,rows]=s[2]();if(build(hd,rows,s[0]+' dashboard','sample'))go('dash');});}
+ if(CK)$('ckb').onclick=()=>fromChecks();
+ $('mx').onclick=()=>{app.querySelectorAll('.st .more').forEach(b=>b.hidden=false);$('mx').remove();};
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>openStarter(+b.dataset.s));}
 function dash(){const G=groups(),st=stats(),se=series(),ins=insights(G,st,se);const{head,types}=S;
- const nums=types.map((t,i)=>t==='num'?i:-1).filter(i=>i>=0),grp=types.map((t,i)=>t==='cat'||t==='text'?i:-1).filter(i=>i>=0);
+ const nums=types.map((t,i)=>t==='num'||t==='ans'?i:-1).filter(i=>i>=0),grp=types.map((t,i)=>t==='cat'||t==='text'?i:-1).filter(i=>i>=0);
  const mN=S.m>=0?head[S.m]:'Entries',gN=S.g>=0?head[S.g]:'';
- let h=`<input class="ttl" id="ttl" value="${esc(S.title)}" aria-label="Dashboard title" maxlength="60"><div class="meta">${S.rows.length} rows, ${head.length} columns${S.src==='sample'?'. Example data, try your own next.':''}</div>`;
+ let h=`<input class="ttl" id="ttl" value="${esc(S.title)}" aria-label="Dashboard title" maxlength="60"><div class="meta">${[S.rows.length+' rows, '+head.length+' columns',S.src==='sample'?'Example data, try your own next':'',S.wide?'Columns '+esc(S.wide)+' read as a trend':'',esc(latestNote()).replace(/\.$/,'')].filter(Boolean).join('. ')}.</div>`;
+ if(window.WB&&WB.names.length>1)h+=`<div class="ctl"><small>Sheet</small><div class="chips">${WB.names.map(n=>`<button data-sh="${esc(n)}" class="${n===WB.cur?'on':''}">${esc(n)}</button>`).join('')}</div></div>`;
  h+=`<div class="ctls">`;
  if(nums.length>1)h+=`<div class="ctl"><small>Measure</small><div class="chips">${nums.map(i=>`<button data-m="${i}" class="${i===S.m?'on':''}">${esc(head[i])}</button>`).join('')}</div></div>`;
  if(grp.length>1)h+=`<div class="ctl"><small>Group by</small><div class="chips">${grp.map(i=>`<button data-g="${i}" class="${i===S.g?'on':''}">${esc(head[i])}</button>`).join('')}</div></div>`;
- if(S.m>=0)h+=`<div class="ctl"><small>Show</small><div class="chips"><button data-a="sum" class="${S.agg==='sum'?'on':''}">Total</button><button data-a="avg" class="${S.agg==='avg'?'on':''}">Average</button></div></div>`;
+ if(S.m>=0&&!isPct())h+=`<div class="ctl"><small>Show</small><div class="chips"><button data-a="sum" class="${S.agg==='sum'?'on':''}">Total</button><button data-a="avg" class="${S.agg==='avg'?'on':''}">Average</button></div></div>`;
  h+=`</div>`;
  h+=`<div class="kpis">`;
- if(S.m>=0){h+=`<div class="kp big"><small>${S.agg==='avg'?'Average':'Total'} ${esc(mN.toLowerCase())}</small><b>${fm(S.agg==='avg'?st.avg:st.tot)}</b><em>${st.cnt} entries</em></div>
+ if(isSurvey()){const pos=S.rows.filter(r=>{const a=ansScore(r[S.m]);return a!=null&&a>=.75;}).length,neg=S.rows.filter(r=>{const a=ansScore(r[S.m]);return a!=null&&a<=.25;}).length;
+  h+=`<div class="kp big"><small>Overall agreement</small><b>${Math.round(st.avg)}%</b><em>${st.cnt} answers</em></div>
+  <div class="kp"><small>Positive</small><b>${Math.round(pos/st.cnt*100)}%</b><em>${pos} answers</em></div>
+  <div class="kp"><small>Negative</small><b>${Math.round(neg/st.cnt*100)}%</b><em>${neg} answers</em></div>
+  <div class="kp"><small>${S.g>=0?'Most positive '+esc(gN.toLowerCase()):'Highest'}</small><b>${esc(S.g>=0&&G.length?G[0].k:'')}</b><em>${S.g>=0&&G.length?Math.round(G[0].v)+'%':''}</em></div>
+  <div class="kp"><small>${S.g>=0?'Least positive':'Lowest'}</small><b>${esc(S.g>=0&&G.length?G[G.length-1].k:'')}</b><em>${S.g>=0&&G.length?Math.round(G[G.length-1].v)+'%':''}</em></div>`;}
+ else if(isPct()){const F=findings(),c=auditCols(),ov=F.filter(x=>x.over).length;h+=`<div class="kp big"><small>Overall score</small><b>${Math.round(st.avg)}%</b><em>${st.cnt} items checked, from ${esc(mN)}</em></div>
+  <div class="kp"><small>Need action</small><b>${F.length}</b><em>not fully done</em></div>
+  <div class="kp"><small>${S.g>=0?'Weakest '+esc(gN.toLowerCase()):'Lowest'}</small><b>${esc(S.g>=0&&G.length?G[G.length-1].k:'')}</b><em>${S.g>=0&&G.length?Math.round(G[G.length-1].v)+'%':''}</em></div>
+  <div class="kp"><small>${S.g>=0?'Strongest '+esc(gN.toLowerCase()):'Highest'}</small><b>${esc(S.g>=0&&G.length?G[0].k:'')}</b><em>${S.g>=0&&G.length?Math.round(G[0].v)+'%':''}</em></div>
+  <div class="kp"><small>${c.due>=0?'Overdue':'Fully done'}</small><b>${c.due>=0?ov:st.cnt-F.length}</b><em>${c.due>=0?'past the due date':'items'}</em></div>`;}
+ else if(S.m>=0){h+=`<div class="kp big"><small>${S.agg==='avg'?'Average':'Total'} ${esc(mN.toLowerCase())}</small><b>${fm(S.agg==='avg'?st.avg:st.tot)}</b><em>${st.cnt} entries</em></div>
   <div class="kp"><small>${S.agg==='avg'?'Total':'Average'}</small><b>${fm(S.agg==='avg'?st.tot:st.avg)}</b><em>per entry</em></div>
   <div class="kp"><small>${S.g>=0?'Top '+esc(gN.toLowerCase()):'Highest'}</small><b>${esc(S.g>=0&&G[0]?G[0].k:fm(st.hi?st.hi.v:0))}</b><em>${S.g>=0&&G[0]?fm(G[0].v):''}</em></div>
   <div class="kp"><small>Highest entry</small><b>${fm(st.hi?st.hi.v:0)}</b><em>${esc(st.hi?label(st.hi.r):'')}</em></div>
@@ -256,8 +360,12 @@ function dash(){const G=groups(),st=stats(),se=series(),ins=insights(G,st,se);co
  h+=`</div>`;
  h+=`<div class="g2">`;
  if(ins.length)h+=`<div class="cd"><h3>What this shows</h3><div class="s">Written for you from your data</div><ul class="ins">${ins.map(t=>`<li><i></i><span>${esc(t)}</span></li>`).join('')}</ul></div>`;
- if(S.g>=0&&G.length>1)h+=`<div class="cd"><h3>${S.agg==='avg'?'Average':'Total'} ${esc(mN.toLowerCase())} by ${esc(gN.toLowerCase())}</h3><div class="s">Highest first</div>${bars(G)}</div>`;
- if(se)h+=`<div class="cd"><h3>${esc(mN)} over time</h3><div class="s">${se.monthly?'By month':'By day'}</div>${line(se)}</div>`;
+ if(S.g>=0&&G.length>1)h+=`<div class="cd"><h3>${isSurvey()?'Agreement':isPct()?'Score':S.agg==='avg'?'Average':'Total'} ${isPct()?'':esc(mN.toLowerCase())} by ${esc(gN.toLowerCase())}</h3><div class="s">Highest first</div>${bars(G)}</div>`;
+ if(isPct()){const A=answerCounts();if(A.length>1)h+=`<div class="cd"><h3>Answers</h3><div class="s">How many of each</div>${donut(A)}</div>`;
+}
+
+ if(se)h+=`<div class="cd"><h3>${isPct()?(isSurvey()?'Agreement':'Score'):esc(mN)} over time</h3><div class="s">${se.monthly?'By month':'By day'}</div>${line(se)}</div>`;
+   {const F=findings(),c=auditCols();if(F.length&&isPct())h+=`<div class="cd full"><h3>Needs action</h3><div class="s">${F.length} ${F.length===1?'item':'items'}${c.due>=0?', overdue first':', weakest first'}</div><div class="tb"><table><tr><th>Item</th>${S.g>=0?'<th>'+esc(gN)+'</th>':''}<th>Answer</th>${c.owner>=0?'<th>Owner</th>':''}${c.due>=0?'<th>Due</th>':''}</tr>${F.slice(0,25).map(x=>`<tr><td>${esc(x.item)}</td>${S.g>=0?'<td>'+esc(x.grp)+'</td>':''}<td>${esc(x.ans)}</td>${c.owner>=0?'<td>'+esc(x.owner)+'</td>':''}${c.due>=0?`<td style="color:${x.over?'var(--red)':'inherit'};font-weight:${x.over?700:400}">${x.due!=null?fd(x.due)+(x.over?' (overdue)':''):''}</td>`:''}</tr>`).join('')}</table></div></div>`;}
  if(S.g>=0&&G.length>1&&S.agg!=='avg'&&G.every(x=>x.v>=0))h+=`<div class="cd"><h3>Share by ${esc(gN.toLowerCase())}</h3><div class="s">Part of the total</div>${donut(G)}</div>`;
  h+=`<div class="cd full"><h3>Your data</h3><div class="s">${S.rows.length>20?'First 20 of '+S.rows.length+' rows':'All rows'}</div><div class="tb"><table><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${S.rows.slice(0,20).map(r=>`<tr>${r.map((c,i)=>`<td class="${types[i]==='num'?'r':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div></div></div>`;
  h+=`<div class="acts"><button class="btn pri" id="pdf">Download PDF</button><button class="btn" id="wa">Share on WhatsApp</button><button class="btn" id="new">New dashboard</button><button class="btn" id="csv">Summary CSV</button></div>
@@ -265,11 +373,12 @@ function dash(){const G=groups(),st=stats(),se=series(),ins=insights(G,st,se);co
  app.innerHTML=h;
  const $=id=>document.getElementById(id);
  $('ttl').oninput=e=>{S.title=e.target.value||'My dashboard';save();};
- app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.m=+b.dataset.m;S.agg=/marks|score|rating|percent|%|rate|age|price|avg|average/i.test(S.head[S.m])?'avg':'sum';save();keep(dash);});
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.m=+b.dataset.m;S.agg=S.types[S.m]==='ans'||/marks|score|rating|percent|%|rate|age|price|avg|average/i.test(S.head[S.m])?'avg':'sum';save();keep(dash);});
+ app.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const t=S.title;if(useSheet(b.dataset.sh,t))keep(dash);});
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.g=+b.dataset.g;save();keep(dash);});
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.agg=b.dataset.a;save();keep(dash);});
  $('new').onclick=()=>go('home');
- $('wa').onclick=()=>{const L=[`*${S.title}*`,''];if(S.m>=0)L.push(`${S.agg==='avg'?'Average':'Total'} ${mN.toLowerCase()}: ${fm(S.agg==='avg'?st.avg:st.tot)}`);
+ $('wa').onclick=()=>{const L=[`*${S.title}*`,''];if(isPct())L.push(`${isSurvey()?'Overall agreement':'Overall score'}: ${Math.round(st.avg)}%`);else if(S.m>=0)L.push(`${S.agg==='avg'?'Average':'Total'} ${mN.toLowerCase()}: ${fm(S.agg==='avg'?st.avg:st.tot)}`);
   if(S.g>=0&&G.length>1){L.push('',`Top ${gN.toLowerCase()}:`);G.slice(0,3).forEach((x,i)=>L.push(`${i+1}. ${x.k}: ${fm(x.v)}`));}
   if(ins.length){L.push('');ins.slice(0,3).forEach(t=>L.push(t));}L.push('','Made free with Samvid Dashboard Maker: samvidstudio.com/dashboard');
   open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank');};
@@ -285,22 +394,27 @@ async function pdf(G,st,se){try{if(!window.pdfMake){toast('Preparing PDF...');aw
  const kp=(l,v)=>({stack:[{text:l,fontSize:8,color:'#666'},{text:v,fontSize:15,bold:true,margin:[0,2,0,0]}],margin:[8,8,8,8]});
  const C=[{columns:[{text:S.title,fontSize:20,bold:true},{text:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),alignment:'right',fontSize:9,color:'#666',margin:[0,8,0,0]}]},
   {canvas:[{type:'rect',x:0,y:0,w:W,h:3,color:'#A3E635'}],margin:[0,6,0,12]}];
- if(S.m>=0)C.push({table:{widths:['*','*','*','*'],body:[[kp((S.agg==='avg'?'Average ':'Total ')+mN.toLowerCase(),fm(S.agg==='avg'?st.avg:st.tot,1)),kp(S.agg==='avg'?'Total':'Average',fm(S.agg==='avg'?st.tot:st.avg,1)),kp('Highest entry',fm(st.hi?st.hi.v:0,1)),kp('Entries',String(st.cnt))]]},layout:{hLineColor:'#ddd',vLineColor:'#ddd'},margin:[0,0,0,14]});
+ if(isPct()){const F=findings();C.push({table:{widths:['*','*','*','*'],body:[[kp(isSurvey()?'Overall agreement':'Overall score',Math.round(st.avg)+'%'),kp('Need action',String(F.length)),kp(S.g>=0&&G.length?'Weakest '+gN.toLowerCase():'Items checked',S.g>=0&&G.length?G[G.length-1].k+' '+Math.round(G[G.length-1].v)+'%':String(st.cnt)),kp('Items checked',String(st.cnt))]]},layout:{hLineColor:'#ddd',vLineColor:'#ddd'},margin:[0,0,0,14]});}
+ else if(S.m>=0)C.push({table:{widths:['*','*','*','*'],body:[[kp((S.agg==='avg'?'Average ':'Total ')+mN.toLowerCase(),fm(S.agg==='avg'?st.avg:st.tot,1)),kp(S.agg==='avg'?'Total':'Average',fm(S.agg==='avg'?st.tot:st.avg,1)),kp('Highest entry',fm(st.hi?st.hi.v:0,1)),kp('Entries',String(st.cnt))]]},layout:{hLineColor:'#ddd',vLineColor:'#ddd'},margin:[0,0,0,14]});
  if(ins.length)C.push({text:'What this shows',bold:true,fontSize:12,margin:[0,0,0,4]},{ul:ins,fontSize:10,margin:[0,0,0,14]});
  if(S.g>=0&&G.length>1){const top=G.slice(0,12),mx=Math.max(...top.map(x=>Math.abs(x.v)))||1;
-  C.push({text:`${S.agg==='avg'?'Average':'Total'} ${mN.toLowerCase()} by ${gN.toLowerCase()}`,bold:true,fontSize:12,margin:[0,0,0,6]},
+  C.push({text:isPct()?`Score by ${gN.toLowerCase()}`:`${S.agg==='avg'?'Average':'Total'} ${mN.toLowerCase()} by ${gN.toLowerCase()}`,bold:true,fontSize:12,margin:[0,0,0,6]},
   {table:{widths:[120,'*',80],body:top.map(x=>[{text:String(x.k),fontSize:9},{canvas:[{type:'rect',x:0,y:2,w:250,h:9,r:4,color:'#eeeeee'},{type:'rect',x:0,y:2,w:Math.max(3,Math.abs(x.v)/mx*250),h:9,r:4,color:'#84CC16'}]},{text:fm(x.v,1),fontSize:9,bold:true,alignment:'right'}])},layout:'noBorders',margin:[0,0,0,14]});}
  if(se){const w=W,h=120,ys=se.pts.map(p=>p[1]),mx=Math.max(...ys),mn=Math.min(0,...ys),x0=se.pts[0][0],x1=se.pts[se.pts.length-1][0];
   const pts=se.pts.map(p=>({x:(x1===x0?0:(p[0]-x0)/(x1-x0))*w,y:(1-(p[1]-mn)/((mx-mn)||1))*h}));
-  C.push({text:`${mN} over time (${se.monthly?'by month':'by day'})`,bold:true,fontSize:12,margin:[0,0,0,6]},
+  C.push({text:`${isPct()?(isSurvey()?'Agreement':'Score'):mN} over time (${se.monthly?'by month':'by day'})`,bold:true,fontSize:12,margin:[0,0,0,6]},
   {canvas:[{type:'line',x1:0,y1:h,x2:w,y2:h,lineColor:'#ccc'},{type:'polyline',lineWidth:2,lineColor:'#65A30D',points:pts}]},
   {columns:[{text:fd(se.pts[0][0],se.monthly),fontSize:8,color:'#666'},{text:'Highest: '+fm(mx,1),fontSize:8,color:'#666',alignment:'center'},{text:fd(se.pts[se.pts.length-1][0],se.monthly),fontSize:8,color:'#666',alignment:'right'}],margin:[0,4,0,14]});}
+ if(isPct()){const F=findings(),c=auditCols();if(F.length){const hd=['Item'].concat(S.g>=0?[gN]:[],['Answer'],c.owner>=0?['Owner']:[],c.due>=0?['Due']:[]);C.push({text:'Needs action ('+F.length+')',bold:true,fontSize:12,margin:[0,0,0,6]},{table:{headerRows:1,widths:hd.map((_,i)=>i?'auto':'*'),body:[hd.map(x=>({text:x,bold:true}))].concat(F.slice(0,40).map(x=>[String(x.item)].concat(S.g>=0?[String(x.grp)]:[],[String(x.ans)],c.owner>=0?[String(x.owner)]:[],c.due>=0?[{text:x.due!=null?fd(x.due)+(x.over?' (overdue)':''):'',color:x.over?'#DC2626':'#222'}]:[])))},fontSize:9,layout:'lightHorizontalLines',margin:[0,0,0,14]});}}
  if(S.g>=0&&G.length>1)C.push({text:'Summary table',bold:true,fontSize:12,margin:[0,0,0,6]},{table:{headerRows:1,widths:['*',110,60],body:[[{text:gN,bold:true},{text:(S.agg==='avg'?'Average ':'Total ')+mN,bold:true,alignment:'right'},{text:'Entries',bold:true,alignment:'right'}]].concat(G.slice(0,40).map(x=>[String(x.k),{text:fm(x.v,1),alignment:'right'},{text:String(x.c),alignment:'right'}]))},fontSize:9,layout:'lightHorizontalLines'});
  pdfMake.createPdf({pageSize:'A4',pageMargins:[40,40,40,50],content:C,defaultStyle:{fontSize:10},footer:()=>({text:'Made free with Samvid Dashboard Maker  |  samvidstudio.com/dashboard',alignment:'center',fontSize:8,color:'#888',margin:[0,16,0,0]})}).download((S.title||'dashboard').replace(/[^\w\- ]+/g,'')+'.pdf');svTap();}
 
 /* ---------- start ---------- */
 const qs=new URLSearchParams(location.search);
+const qsS=STARTERS.findIndex(x=>x[3]===qs.get('s'));
 if(qs.get('from')==='cash')fromCash();
+else if(qs.get('from')==='checks'){history.replaceState({v:'home'},'');home();fromChecks(qs.get('id'));}
+else if(qsS>=0){history.replaceState({v:'home'},'');home();openStarter(qsS);}
 else if(location.hash==='#dash'&&load()){S=load();history.replaceState({v:'dash'},'');dash();}
 else{history.replaceState({v:'home'},'');home();}
 </script>
