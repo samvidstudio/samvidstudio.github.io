@@ -171,34 +171,30 @@ html{scroll-behavior:smooth}
 
 <section id="people" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 24px">
 <style>
-#people .pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;perspective:1400px;margin-top:34px}
+#people .pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;perspective:1400px;margin-top:40px}
 #people .pc{position:relative;display:block;text-decoration:none;color:#F4F4F0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
-#people .ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#1B1E1B;border:1px solid rgba(163,230,53,.28);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.04)}
-#people .ph img{width:100%;height:112%;object-fit:cover;display:block;transform:translateY(var(--py,0px)) scale(1.02);filter:saturate(.9) contrast(1.05)}
-#people .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,17,0) 45%,rgba(17,19,17,.92) 100%)}
-#people .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;transform:translateZ(40px)}
+#people .fr{position:relative;border-radius:34px;padding:9px;background:linear-gradient(160deg,#2A2F29,#111311);border:1px solid rgba(163,230,53,.32);box-shadow:0 40px 70px rgba(0,0,0,.55),0 0 50px rgba(163,230,53,.08),inset 0 1px 0 rgba(255,255,255,.08)}
+#people .sc{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:540/980;background:#111311}
+#people .sc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+#people .sc:before{content:"";position:absolute;top:8px;left:50%;width:34%;height:6px;margin-left:-17%;border-radius:6px;background:#0B0C0B;z-index:2}
+#people .chip{position:absolute;top:26%;left:-14px;z-index:3;background:#A3E635;color:#111311;font:800 12.5px Inter,sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:translateZ(70px)}
+#people .pc:nth-child(even) .chip{left:auto;right:-14px;top:58%;background:#111311;color:#A3E635;border:1px solid rgba(163,230,53,.5)}
+#people .cap{margin-top:18px;transform:translateZ(30px)}
 #people .cap b{display:block;font:800 19px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px}
-#people .cap span{font-size:14px;color:#C9CDC5}
-#people .chip{position:absolute;top:16px;left:-10px;z-index:3;background:#A3E635;color:#111311;font:800 12.5px Inter,sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:translateZ(60px)}
-#people .pc:nth-child(2) .chip,#people .pc:nth-child(4) .chip{left:auto;right:-10px;background:#111311;color:#A3E635;border:1px solid rgba(163,230,53,.5)}
-#people .cr{margin:16px 0 0;font-size:12.5px;color:#7E837B}
-@media (max-width:980px){#people .pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){#people .pg{gap:14px}#people .cap b{font-size:16px}#people .cap span{font-size:12.5px}#people .chip{font-size:11px;padding:6px 9px;left:-4px}#people .pc:nth-child(2) .chip,#people .pc:nth-child(4) .chip{right:-4px}}
-@media (prefers-reduced-motion:reduce){#people .pc{transition:none;transform:none!important}#people .ph img{transform:none}}
+#people .cap span{font-size:14px;color:#A9ADA6}
+#people .cr{margin:22px 0 0;font-size:12.5px;color:#7E837B}
+@media (max-width:980px){#people .pg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}}
+@media (max-width:560px){#people .pg{gap:16px;row-gap:28px}#people .fr{border-radius:24px;padding:6px}#people .sc{border-radius:19px}#people .cap b{font-size:16px}#people .cap span{font-size:12.5px}#people .chip{font-size:11px;padding:6px 9px;left:-6px}#people .pc:nth-child(even) .chip{right:-6px}}
+@media (prefers-reduced-motion:reduce){#people .pc{transition:none;transform:none!important}}
 </style>
 <div style="color: #C8F27A; font-weight: 600; font-size: 15px">For everyone</div>
 <h2 style="font-size: clamp(32px, 4vw, 52px); letter-spacing: -1.5px; margin: 12px 0 12px; line-height: 1.06">One phone. Tools for the way you work.</h2>
 <p style="color: #A9ADA6; font-size: 17px; line-height: 1.6; margin: 0; max-width: 640px">A shop counter, a job search, a Sunday match or a busy day at home. The same free tools work for all of them, with nothing to install.</p>
-<div class="pg">
-<a class="pc" href="cash/"><span class="chip">Today's balance</span><div class="ph"><img src="img/people/shop.jpg" alt="A neighbourhood grocery shop with goods on display" loading="lazy" width="640" height="800"><div class="cap"><b>Run the shop</b><span>Cash Book and Bill Maker</span></div></div></a>
-<a class="pc" href="cv/"><span class="chip">ATS friendly CV</span><div class="ph"><img src="img/people/job.jpg" alt="A young woman working on a laptop on a park bench" loading="lazy" width="640" height="800"><div class="cap"><b>Find the job</b><span>Smart CV maker</span></div></div></a>
-<a class="pc" href="planner/"><span class="chip">Fixtures in minutes</span><div class="ph"><img src="img/people/team.jpg" alt="Friends playing street cricket on a quiet road" loading="lazy" width="640" height="800"><div class="cap"><b>Run the match</b><span>Fixture Maker</span></div></div></a>
-<a class="pc" href="today/"><span class="chip">Everything for today</span><div class="ph"><img src="img/people/phone.jpg" alt="Hands holding a phone at a cafe table" loading="lazy" width="640" height="800"><div class="cap"><b>Plan the day</b><span>My Day and Checklist</span></div></div></a>
-</div>
-<p class="cr">Photos from Unsplash, for illustration only.</p>
+<div class="pg"><a class="pc" href="bill/"><span class="chip">Total in words</span><div class="fr"><div class="sc"><img src="img/people/bill.jpg" alt="Bill Maker screen with a sample cash memo" loading="lazy" width="540" height="980"></div></div><div class="cap"><b>Run the shop</b><span>Bill Maker and Cash Book</span></div></a><a class="pc" href="cv/"><span class="chip">ATS friendly</span><div class="fr"><div class="sc"><img src="img/people/cv.jpg" alt="Smart CV maker start screen" loading="lazy" width="540" height="980"></div></div><div class="cap"><b>Find the job</b><span>Smart CV maker</span></div></a><a class="pc" href="planner/"><span class="chip">Live results</span><div class="fr"><div class="sc"><img src="img/people/fixture.jpg" alt="Fixture Maker sport and format screen" loading="lazy" width="540" height="980"></div></div><div class="cap"><b>Run the match</b><span>Fixture Maker</span></div></a><a class="pc" href="dashboard/"><span class="chip">Charts in one tap</span><div class="fr"><div class="sc"><img src="img/people/dashboard.jpg" alt="Dashboard Maker start screen" loading="lazy" width="540" height="980"></div></div><div class="cap"><b>See your numbers</b><span>Dashboard Maker</span></div></a></div>
+<p class="cr">Real screens from our free tools. The bill shows example data.</p>
 <script>
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var C=[].slice.call(document.querySelectorAll('#people .pc'));var fine=matchMedia('(pointer:fine)').matches;var raf=0;
-function scroll(){raf=0;var vh=innerHeight;C.forEach(function(c,i){if(c._h)return;var r=c.getBoundingClientRect();var p=((r.top+r.height/2)-vh/2)/vh;p=Math.max(-1,Math.min(1,p));var side=(i%2?1:-1);c.style.transform='rotateX('+(p*10).toFixed(2)+'deg) rotateY('+(side*p*8).toFixed(2)+'deg) translateY('+(p*18).toFixed(1)+'px)';var im=c.querySelector('img');if(im)im.style.setProperty('--py',(-p*22).toFixed(1)+'px');});}
+function scroll(){raf=0;var vh=innerHeight;C.forEach(function(c,i){if(c._h)return;var r=c.getBoundingClientRect();var p=((r.top+r.height/2)-vh/2)/vh;p=Math.max(-1,Math.min(1,p));var side=(i%2?1:-1);c.style.transform='rotateX('+(p*10).toFixed(2)+'deg) rotateY('+(side*p*8).toFixed(2)+'deg) translateY('+(p*18).toFixed(1)+'px)';});}
 addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(scroll);},{passive:true});addEventListener('resize',scroll);scroll();
 if(fine)C.forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c._h=1;c.style.transform='rotateY('+(x*16).toFixed(2)+'deg) rotateX('+(-y*14).toFixed(2)+'deg) translateZ(20px)';});c.addEventListener('pointerleave',function(){c._h=0;scroll();});});})();
 </script>
