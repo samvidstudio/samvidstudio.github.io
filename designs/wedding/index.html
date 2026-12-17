@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav and Meera wedding invitation | Sample design by Samvid</title>
+<meta name="description" content="A sample wedding invitation website by Samvid: events, countdown, venue and RSVP. Like it? Samvid can make one for you.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}img{display:block;max-width:100%}
+body{margin:0;padding-top:52px;-webkit-font-smoothing:antialiased}
+.w{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sbar{position:fixed;top:0;left:0;right:0;z-index:50;background:#111311;color:#F4F4F0;font:500 13px Inter,system-ui,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+.sbar .w{display:flex;align-items:center;gap:12px;min-height:52px;flex-wrap:wrap}.sbar img{width:26px;height:26px;border-radius:7px}
+.sbar a{color:#F4F4F0;text-decoration:none}.sbar .mine{margin-left:auto;background:#A3E635;color:#111311;font-weight:700;padding:8px 14px;border-radius:8px}.sbar .back{color:#A9ADA6}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#111311;color:#F4F4F0;border:1px solid rgba(163,230,53,.5);border-radius:14px;padding:14px 18px;font:500 14px Inter,sans-serif;max-width:min(92vw,440px);transition:.25s;z-index:60;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}.toast a{color:#A3E635;font-weight:700}
+@media (max-width:520px){.sbar .back{display:none}.sbar .txt{font-size:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+:root{--bg:#FBF7F1;--ink:#2B1A14;--mut:#6E5A50;--ac:#A4302B;--gold:#B88A3E;--line:rgba(43,26,20,.14)}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap;gap:12px}
+nav .mono{font:600 26px 'Cormorant Garamond',serif;letter-spacing:1px}nav .lk{display:flex;gap:22px;font-size:14px}nav .lk a{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.b1{background:var(--ac);color:#fff}.b2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,6,.05) 30%,rgba(20,8,6,.78))}
+.hero .in{position:relative;z-index:1;padding:44px;max-width:720px}
+.hero small{letter-spacing:4px;text-transform:uppercase;font-size:12.5px;color:#F3D9B1}
+.hero h1{font:600 clamp(52px,8vw,96px)/1 'Cormorant Garamond',serif;margin:10px 0}
+.hero p{font-size:18px;margin:0 0 22px;color:#F6EDE4}
+.cd{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}.cd div{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 16px;text-align:center;min-width:76px}.cd b{display:block;font:600 30px 'Cormorant Garamond',serif}.cd span{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.sec{padding:84px 0 0}.sec h2{font:600 clamp(38px,5vw,56px)/1.05 'Cormorant Garamond',serif;margin:0 0 10px}.lead{color:var(--mut);max-width:620px;margin:0 0 34px;font-size:17px}
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ev article{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.ev img{width:100%;aspect-ratio:4/3;object-fit:cover}.ev .b{padding:18px 20px 22px}.ev h3{font:600 26px 'Cormorant Garamond',serif;margin:0}.ev .t{color:var(--ac);font-weight:600;font-size:14px;margin:4px 0}.ev p{margin:0;color:var(--mut);font-size:14.5px}
+.ven{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+.ven .ph{border-radius:24px;overflow:hidden;min-height:340px}.ven .ph img{width:100%;height:100%;object-fit:cover}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.card h3{font:600 30px 'Cormorant Garamond',serif;margin:0 0 6px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut);margin-bottom:14px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 12px;width:100%}
+.gal{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:14px}.gal img{width:100%;height:340px;object-fit:cover;border-radius:22px}
+footer{margin-top:84px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--ink)}
+@media (max-width:900px){.ev{grid-template-columns:1fr 1fr}.ven{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal img:nth-child(2){grid-column:1/-1;order:-1}.gal img{height:220px}}
+@media (max-width:560px){nav .lk{display:none}.hero{min-height:520px;border-radius:22px}.hero .in{padding:26px}.ev{grid-template-columns:1fr}}
+
+</style>
+<script src="/stats.js" defer></script>
+</head><body>
+<div class="sbar"><div class="w"><img src="../../logo.png" alt="Samvid logo"><span class="txt">Sample design by <b>Samvid</b></span><a class="back" href="../">Back to all designs</a><a class="mine" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Aarav%20and%20Meera%20wedding%20sample%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F">Make this mine</a></div></div>
+<div class="w">
+<nav><span class="mono">A &amp; M</span><div class="lk"><a href="#events">Events</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div><a class="btn b1" href="#rsvp">RSVP now</a></nav>
+<header class="hero"><img src="../../img/stock/wed-couple.jpg" alt="Bride and groom in traditional wedding clothes">
+<div class="in"><small>Together with our families</small><h1>Aarav &amp; Meera</h1><p>invite you to celebrate our wedding on [14 February 2027], in [Dehradun].</p>
+<div class="cd" id="cd"><div><b id="cdd">0</b><span>Days</span></div><div><b id="cdh">0</b><span>Hours</span></div><div><b id="cdm">0</b><span>Minutes</span></div></div></div></header>
+
+<section class="sec" id="events"><h2>Four days of celebration</h2><p class="lead">Every event with its time, dress colour and place. Guests can add each one to their phone calendar.</p>
+<div class="ev">
+<article><img src="../../img/stock/wed-henna.jpg" alt="Hands with henna patterns" loading="lazy"><div class="b"><h3>Mehendi</h3><p class="t">[12 Feb] · 4 pm</p><p>Green and yellow. Music, henna and chai in the garden.</p></div></article>
+<article><img src="../../img/stock/wed-bride.jpg" alt="Bride in red bridal outfit" loading="lazy"><div class="b"><h3>Haldi</h3><p class="t">[13 Feb] · 10 am</p><p>Wear yellow and old clothes. You will get haldi on you.</p></div></article>
+<article><img src="../../img/stock/wed-venue.jpg" alt="Floral wedding arch and aisle" loading="lazy"><div class="b"><h3>Sangeet</h3><p class="t">[13 Feb] · 7 pm</p><p>Dance, dinner and a few surprise performances.</p></div></article>
+<article><img src="../../img/stock/wed-mandap.jpg" alt="Decorated wedding mandap" loading="lazy"><div class="b"><h3>Pheras</h3><p class="t">[14 Feb] · 8 pm</p><p>The wedding ceremony, followed by dinner for all.</p></div></article>
+</div></section>
+
+<section class="sec" id="venue"><div class="ven"><div class="ph"><img src="../../img/stock/hill-valley.jpg" alt="Hills and valley near the venue" loading="lazy"></div>
+<div class="card"><h3>The venue</h3><p style="color:var(--mut);margin:0 0 16px">[Venue name], [full address], Dehradun.</p>
+<p style="margin:0 0 6px"><b>Getting there</b></p><p style="color:var(--mut);margin:0 0 20px">25 minutes from Dehradun railway station. Free parking for guests.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b1 demo" href="#" data-msg="open the venue in Google Maps">Open in Maps</a><a class="btn b2 demo" href="#" data-msg="add every event to the guest's calendar">Add to calendar</a></div></div></div></section>
+
+<section class="sec" id="rsvp"><div class="ven"><div class="card"><h3>Will you join us?</h3><p style="color:var(--mut);margin:0 0 18px">Please reply by [31 January], so we can plan food and rooms.</p>
+<form class="demo-f" data-msg="replies arrive in your own sheet and on WhatsApp">
+<label>Your name<input placeholder="Your full name" autocomplete="off"></label>
+<label>Guests coming<select><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></label>
+<label>Will you attend?<select><option>Yes, all events</option><option>Only the wedding</option><option>Sorry, cannot come</option></select></label>
+<button class="btn b1" style="width:100%">Send my reply</button></form></div>
+<div class="gal" style="grid-template-columns:1fr"><img src="../../img/stock/wed-mandap.jpg" alt="Mandap with flowers" loading="lazy" style="height:100%;min-height:300px"></div></div></section>
+</div>
+<footer><div class="w"><span>Aarav and Meera are sample names. Dates, places and details are placeholders.</span><span>Designed by <a href="../../">Samvid</a> · Photos from Unsplash</span></div></footer>
+<script>(function(){var T=new Date();T.setDate(T.getDate()+58);T.setHours(20,0,0,0);function f(){var d=Math.max(0,T-new Date());document.getElementById('cdd').textContent=Math.floor(d/864e5);document.getElementById('cdh').textContent=Math.floor(d%864e5/36e5);document.getElementById('cdm').textContent=Math.floor(d%36e5/6e4);}f();setInterval(f,30000);})();</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){var t=document.getElementById('toast'),h,WA='https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Aarav%20and%20Meera%20wedding%20sample%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F';
+document.querySelectorAll('.demo').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();
+t.innerHTML='On your website, this will '+b.dataset.msg+'. <a href="'+WA+'">Make this mine</a>';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show');},4500);});});
+document.querySelectorAll('form.demo-f').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();t.innerHTML='This is a sample, so nothing was sent. On your website, '+f.dataset.msg+'. <a href="'+WA+'">Make this mine</a>';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show');},5000);});});})();
+</script>
+</body></html>
