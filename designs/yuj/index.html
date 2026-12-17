@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuj Yoga and Wellness | Website design by Samvid</title>
+<meta name="description" content="A yoga and wellness website designed by Samvid, with a free wellness check-in, three levels and a calm 3D feel. Like it? Samvid can make one for you.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--g:#2F4A3A;--gd:#1E3328;--sage:#EEF3EC;--sage2:#CFDCCD;--ink:#1F2A22;--txt:#3B4A40;--mut:#4A564E;--lab:#4D6B57;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;padding-top:52px}
+img{display:block;max-width:100%}
+a{color:var(--g)}a:hover{color:var(--gd)}
+.w{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+.serif{font-family:var(--serif);font-weight:600}
+.lab{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--lab)}
+.sbar{position:fixed;top:0;left:0;right:0;z-index:50;background:#111311;color:#F4F4F0;font:500 13px Inter,system-ui,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+.sbar .w{display:flex;align-items:center;gap:12px;min-height:52px;flex-wrap:wrap}
+.sbar img{width:26px;height:26px;border-radius:7px}
+.sbar a{color:#F4F4F0;text-decoration:none}
+.sbar .mine{margin-left:auto;background:#A3E635;color:#111311;font-weight:700;padding:8px 14px;border-radius:8px}
+.sbar .back{color:#A9ADA6}
+.lift{transition:transform .35s ease,box-shadow .35s ease}
+.lift:hover{transform:translateY(-6px) rotateX(3deg)}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.btn{display:inline-block;text-decoration:none;border:0;cursor:pointer;font:600 16px Inter,sans-serif;padding:15px 28px;border-radius:999px;min-height:48px}
+.btn-g{background:var(--g);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 0 var(--gd),0 16px 28px rgba(30,51,40,.3)}
+.btn-g:hover{color:#fff}
+.btn-w{background:#fff;color:var(--g);box-shadow:0 4px 0 var(--sage2),0 14px 26px rgba(30,51,40,.12)}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(30,51,40,.06),0 14px 30px rgba(30,51,40,.1),0 34px 60px rgba(30,51,40,.08)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .b{padding:22px 24px 26px}.card h3{font-size:19px;color:var(--gd);margin-bottom:6px}.card p{margin:0;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;perspective:1200px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+input,select,textarea{font:inherit;padding:12px;border-radius:12px;border:0;min-height:44px;width:100%;color:var(--ink);background:#fff}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#111311;color:#F4F4F0;border:1px solid rgba(163,230,53,.5);border-radius:14px;padding:14px 18px;font:500 14px Inter,sans-serif;max-width:min(92vw,440px);transition:.25s;z-index:60;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}.toast a{color:#A3E635;font-weight:700}
+@media (max-width:520px){.sbar .back{display:none}.sbar .txt{font-size:12px}.nav-links a:not(.btn){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{animation:none}.lift,.lift:hover{transition:none;transform:none}.toast{transition:none}}
+</style>
+<script src="/stats.js" defer></script>
+</head><body>
+<div class="sbar"><div class="w"><img src="../../logo.png" alt="Samvid logo"><span class="txt">Website design by <b>Samvid</b></span><a class="back" href="../">Back to all designs</a><a class="mine" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Yuj%20website%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F">Make one like this</a></div></div>
+
+<header style="position:relative;z-index:2;background:rgba(255,255,255,.95);box-shadow:0 1px 0 #E3E9E2,0 8px 24px rgba(30,51,40,.06)">
+<nav class="w" aria-label="Main" style="padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+<a href="#top" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--g)">
+<span style="width:40px;height:40px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 3px rgba(255,255,255,.25),0 6px 14px rgba(30,51,40,.3)"><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><circle cx="17" cy="17" r="14"/><path d="M17 5c4 5 4 19 0 24M17 5c-4 5-4 19 0 24M4 17h26"/></svg></span>
+<span class="serif" style="font-size:30px;letter-spacing:1px">Yuj</span></a>
+<div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:15px;font-weight:500">
+<a href="#services" style="text-decoration:none;padding:10px 0">Services</a>
+<a href="#about-yoga" style="text-decoration:none;padding:10px 0">About Yoga</a>
+<a href="#about-us" style="text-decoration:none;padding:10px 0">About Us</a>
+<a href="#share" style="text-decoration:none;padding:10px 0">Talk to Us</a>
+<a href="#check-in" class="btn btn-g" style="padding:12px 20px;min-height:44px;font-size:15px">Free check-in</a>
+</div></nav></header>
+
+<section id="top" style="background:var(--sage);overflow:hidden">
+<div class="w" style="padding-top:64px;padding-bottom:80px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<p class="lab" style="margin:0">Namaste. Welcome to Yuj.</p>
+<h1 class="serif" style="font-size:clamp(42px,5.4vw,72px);line-height:1.04;color:var(--gd);text-shadow:0 2px 0 #fff,0 14px 30px rgba(30,51,40,.15)">Yoga, the way it was meant to be.</h1>
+<p style="margin:0;font-size:19px;color:var(--txt);max-width:520px">Not just poses. Not just flexibility. Real yoga for your body, mind and everyday life, explained simply and taught honestly.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px"><a class="btn btn-g" href="#check-in">Begin with a free check-in</a><a class="btn btn-w" href="#services">Explore our services</a></div>
+<div style="margin-top:14px">
+<p id="quote" class="serif" style="margin:0;font-style:italic;font-weight:500;font-size:24px;color:var(--g);min-height:72px">&ldquo;Calm before flexibility. Alignment before ambition.&rdquo;</p>
+<div id="dots" role="group" aria-label="Choose a thought" style="display:flex;gap:4px;margin-left:-9px"></div>
+</div></div>
+<div style="flex:1 1 380px;min-width:0;position:relative;perspective:1400px;padding:20px 10px 30px">
+<div style="position:absolute;left:12%;right:0;top:0;bottom:6%;border-radius:32px;background:var(--sage2);transform:rotate(4deg)"></div>
+<div style="position:relative;border-radius:28px;overflow:hidden;transform:rotateY(-10deg) rotateX(4deg);box-shadow:0 2px 4px rgba(30,51,40,.08),0 24px 48px rgba(30,51,40,.18),0 60px 100px rgba(30,51,40,.22)">
+<img src="img/hero.jpg" alt="Woman in tree pose on a rock beside a mountain lake" width="900" height="600" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% 50%">
+</div>
+<div class="float" style="position:absolute;left:-6px;bottom:6px;background:rgba(255,255,255,.95);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 40px rgba(30,51,40,.22)">
+<span style="width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none">5</span>
+<div><p style="margin:0;font-weight:600;color:var(--gd)">Koshas, one you</p><p style="margin:0;font-size:13px;color:var(--mut)">Body, energy, mind, wisdom, joy</p></div></div>
+<div class="float" style="position:absolute;right:-4px;top:34px;background:var(--g);color:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(30,51,40,.3);animation-delay:1.5s">
+<p style="margin:0;font-size:13px;color:#CFE0D1">First personal class</p><p style="margin:0;font-size:22px;font-weight:600">&#8377;49</p></div>
+</div></div></section>
+
+<section id="services" class="w" style="padding-top:84px;padding-bottom:44px">
+<p class="lab">Services</p>
+<h2 class="serif" style="margin:0 0 32px;font-size:44px;color:var(--gd)">What we offer</h2>
+<div class="grid">
+<div class="card lift"><img src="img/checkin.jpg" alt="Breakfast bowl, tea and an open notebook" loading="lazy"><div class="b"><h3>Free Wellness Check-in</h3><p>A short questionnaire about your lifestyle, so we understand you first.</p></div></div>
+<div class="card lift"><img src="img/personal.jpg" alt="Teacher guiding a student in triangle pose" loading="lazy" style="object-position:50% 35%"><div class="b"><h3>Personal Classes</h3><p>One-on-one sessions shaped around your body, pace and goals.</p></div></div>
+<div class="card lift"><img src="img/group.jpg" alt="Four people in tree pose in a park" loading="lazy"><div class="b"><h3>Group Classes</h3><p>Friendly, affordable sessions where nobody competes.</p></div></div>
+<div class="card lift"><img src="img/reset.jpg" alt="Fruit and granola breakfast bowls" loading="lazy"><div class="b"><h3>21-Day Lifestyle Reset</h3><p>Small daily changes in routine, food, breath and mind.</p></div></div>
+<div class="card lift"><img src="img/kids.jpg" alt="Young girl in tree pose with hands in namaste" loading="lazy" style="object-position:50% 20%"><div class="b"><h3>Yoga for Kids</h3><p>Playful yoga and activities that pull children away from screens.</p></div></div>
+<div class="card lift"><img src="img/expert.jpg" alt="Teacher adjusting a student in triangle pose" loading="lazy" style="object-position:50% 40%"><div class="b"><h3>Talk to an Expert</h3><p>Guidance from qualified, degree-holding teachers when you need more.</p></div></div>
+</div></section>
+
+<section class="w" style="padding-top:44px;padding-bottom:84px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
+<div style="flex:1 1 360px;min-width:0;position:relative;padding:0 24px 24px 0">
+<div style="position:absolute;left:24px;top:24px;right:0;bottom:0;border-radius:28px;background:var(--g)"></div>
+<div style="position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(30,51,40,.25)"><img src="img/calm.jpg" alt="Woman meditating in a wooden shelter at sunrise" loading="lazy" style="width:100%;aspect-ratio:5/4;object-fit:cover"></div></div>
+<div id="about-yoga" style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<p class="lab" style="margin:0">About yoga</p>
+<h2 class="serif" style="font-size:40px;line-height:1.12;color:var(--gd)">Yoga is more than asanas</h2>
+<p style="margin:0;color:var(--txt)">Online, yoga often looks like a fitness trend. That is not even a small part of it. Yoga is a 5,000-year-old system for living well, working on body, breath, emotions, thoughts and habits together.</p>
+<p style="margin:0;color:var(--txt)">We follow the Kosha approach, which sees you in five layers: body, energy, mind, wisdom and joy.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px">
+<div style="background:var(--sage);border-radius:16px;padding:14px 16px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(30,51,40,.08)"><p style="margin:0;font-weight:600;color:var(--gd)">Alignment</p><p style="margin:0;font-size:14px;color:var(--mut)">before how far you stretch</p></div>
+<div style="background:var(--sage);border-radius:16px;padding:14px 16px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(30,51,40,.08)"><p style="margin:0;font-weight:600;color:var(--gd)">Calmness</p><p style="margin:0;font-size:14px;color:var(--mut)">before flexibility</p></div>
+<div style="background:var(--sage);border-radius:16px;padding:14px 16px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(30,51,40,.08)"><p style="margin:0;font-weight:600;color:var(--gd)">Daily life</p><p style="margin:0;font-size:14px;color:var(--mut)">is your real practice</p></div>
+</div></div></section>
+
+<section style="background:var(--sage)">
+<div class="w" style="padding-top:76px;padding-bottom:76px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start">
+<div id="about-us" style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<div class="lift" style="background:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 14px 30px rgba(30,51,40,.1)"><h3 class="serif" style="font-size:30px;color:var(--gd);margin-bottom:6px">About us</h3><p style="margin:0;color:var(--txt)">Three yoga practitioners who grew tired of seeing yoga reduced to trends and half-truths. Yuj means &ldquo;to unite&rdquo;. We bring real, research-backed yoga to everyone, at a fair price.</p></div>
+<div class="lift" style="background:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 14px 30px rgba(30,51,40,.1)"><h3 class="serif" style="font-size:30px;color:var(--gd);margin-bottom:6px">About you</h3><p style="margin:0;color:var(--txt)">You do not need to be flexible, fit or spiritual to start. Tell us about your day, and we will suggest small changes that fit your life. Nobody here compares you to anyone.</p></div>
+<div class="lift" style="background:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 14px 30px rgba(30,51,40,.1)"><h3 class="serif" style="font-size:30px;color:var(--gd);margin-bottom:6px">About the world</h3><p style="margin:0;color:var(--txt)">The world moves fast and feels loud. Yoga teaches us to slow down, live closer to nature and be kind, to ourselves and others.</p></div>
+</div>
+<form id="check-in" aria-label="Free check-in" style="flex:1 1 340px;min-width:0;background:var(--g);color:#fff;border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 0 var(--gd),0 40px 80px rgba(30,51,40,.35)">
+<div id="ci-form" style="display:flex;flex-direction:column;gap:14px">
+<h2 class="serif" style="font-size:34px;line-height:1.15">Let us get to know you first</h2>
+<p style="margin:0;font-size:15px;color:#DCE7DD">A few quick questions about your health, food, sleep, work and mood. About 3 minutes. No right or wrong answers, only honest ones.</p>
+<label>Name<input type="text" placeholder="Your name" autocomplete="off"></label>
+<label>Primary goal with yoga<select><option>Stress relief</option><option>Flexibility</option><option>Weight loss</option><option>Strength</option></select></label>
+<label>Hours of sleep per night<select><option>Less than 6</option><option>6 to 8</option><option>8+</option></select></label>
+<label style="flex-direction:row;gap:10px;align-items:flex-start;font-size:13px;color:#DCE7DD"><input type="checkbox" style="margin-top:3px;width:18px;height:18px;min-height:0;flex:none"><span>I agree that Yuj may use my answers only to suggest suitable practices. My details stay private.</span></label>
+<button type="submit" class="btn" style="background:#fff;color:var(--g);box-shadow:0 4px 0 #B9CBB8,0 12px 24px rgba(0,0,0,.2)">Take the free check-in</button>
+</div>
+<div id="ci-done" hidden><h2 class="serif" style="font-size:34px">Thank you for sharing</h2><p style="margin:8px 0 0;color:#DCE7DD">We will read your answers carefully and reach out within 48 hours. Until then, take three slow breaths. You have already started.</p></div>
+</form>
+</div></section>
+
+<section class="w" style="padding-top:84px;padding-bottom:36px">
+<p class="lab">How it works</p>
+<h2 class="serif" style="margin:0 0 36px;font-size:44px;color:var(--gd)">Start small. Go deeper when you are ready.</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:center">
+<div class="lift" style="background:#fff;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(30,51,40,.06),0 16px 34px rgba(30,51,40,.12)"><p class="lab" style="margin:0;letter-spacing:1px">Level 1</p><h3 style="font-size:24px;color:var(--gd)">Explore</h3><p style="margin:0;color:var(--mut);font-size:15px">Free check-in, daily yoga facts, simple tips and open content.</p><p style="margin:8px 0 0;font-size:28px;font-weight:600;color:var(--g)">Free</p></div>
+<div class="lift" style="background:var(--g);color:#fff;border-radius:22px;padding:38px 30px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 0 var(--gd),0 40px 70px rgba(30,51,40,.35)"><p style="margin:0;font-size:13px;font-weight:600;color:#CFE0D1">Level 2 &middot; Most chosen</p><h3 style="font-size:24px">Practice</h3><p style="margin:0;color:#DCE7DD;font-size:15px">Personal classes over 2 to 5 days, with tips for your lifestyle. Group classes open once a batch forms.</p><p style="margin:8px 0 0;font-size:28px;font-weight:600">&#8377;49 <span style="font-size:15px;font-weight:400">personal</span> &middot; &#8377;69 <span style="font-size:15px;font-weight:400">group</span></p></div>
+<div class="lift" style="background:#fff;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(30,51,40,.06),0 16px 34px rgba(30,51,40,.12)"><p class="lab" style="margin:0;letter-spacing:1px">Level 3</p><h3 style="font-size:24px;color:var(--gd)">Personal Care</h3><p style="margin:0;color:var(--mut);font-size:15px">A detailed lifestyle review, one-on-one counselling and a plan made only for you.</p><p style="margin:8px 0 0;font-size:20px;font-weight:600;color:var(--g)">Price on request</p></div>
+</div>
+<p style="margin:24px 0 0;color:var(--txt);font-size:15px">Students get selected content free and full access at a minimum price with a valid student ID.</p>
+</section>
+
+<section id="share" class="w" style="padding-top:44px;padding-bottom:84px;display:flex;flex-wrap:wrap;gap:26px;align-items:stretch">
+<div class="lift" style="flex:1 1 320px;min-width:0;background:#fff;border-radius:22px;padding:28px;display:flex;gap:18px;align-items:flex-start;box-shadow:0 16px 34px rgba(30,51,40,.12)">
+<span style="flex:none;width:64px;height:64px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="#2F4A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="28" cy="12" r="5"/><path d="M28 17v16M16 26l12 6 12-6M20 48l8-15 8 15"/></svg></span>
+<div style="display:flex;flex-direction:column;gap:8px"><p class="lab" style="margin:0">Did you know?</p><p id="fact" style="margin:0;font-size:17px">The physical poses were designed so you could sit still for meditation without pain. The real goal was a quiet mind.</p>
+<button type="button" id="nextFact" class="btn btn-w" style="align-self:flex-start;padding:0 18px;min-height:44px;font-size:15px">Tell me more</button></div></div>
+<form id="ideas" aria-label="Share your thoughts" style="flex:1 1 320px;min-width:0;background:var(--sage);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<h2 class="serif" style="font-size:30px;color:var(--gd)">Help us build better yoga</h2>
+<p style="margin:0;color:var(--txt);font-size:15px">Something confusing? Something you wish yoga offered? We read every message.</p>
+<label>Your concern or idea<textarea rows="3" placeholder="Write your concern or idea here" style="resize:vertical"></textarea></label>
+<button type="submit" class="btn btn-g" style="align-self:flex-start;padding:0 22px;min-height:46px;font-size:15px">Send to the Yuj team</button>
+</form></section>
+
+<footer style="background:var(--gd);color:#DCE7DD">
+<div class="w" style="padding-top:52px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px">
+<p class="serif" style="margin:0;font-size:30px;color:#fff">Yuj. Real yoga, for the people, by the people.</p>
+<p style="margin:0;font-size:13px;color:#B8C8BA;max-width:900px">Yuj offers yoga, lifestyle guidance and wellness support. We do not diagnose or treat medical conditions, and our guidance is not a replacement for a doctor. Please consult your doctor before starting a new practice. If you are in crisis or having thoughts of harming yourself, please contact a local emergency number or a mental health helpline right away.</p>
+<p style="margin:0;font-size:13px;color:#B8C8BA">&copy; 2026 Yuj. Photos from Unsplash. Website by <a href="../../" style="color:#fff">Samvid</a>.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var Q=['Calm before flexibility. Alignment before ambition.','You do not need an expensive mat. You need to show up.','Yoga is not a workout. It is a way of living.','Your pace is the right pace.','Be at peace before your goals are achieved. That is Santosha.'];
+var F=['The physical poses were designed so you could sit still for meditation without pain. The real goal was a quiet mind.','Ujjayi breath, the soft ocean sound, can help slow your breathing down. Your nervous system notices.','Feeling like crying in pigeon pose is common. Hips hold a lot of tension. You are not weird.','Ahimsa means non-violence, and that includes how you talk to yourself after a mistake.','Closing an app when you start doom-scrolling is yoga too. It is called Aparigraha.'];
+var q=document.getElementById('quote'),dots=document.getElementById('dots'),cur=0;
+function show(i){cur=i;q.textContent='\u201C'+Q[i]+'\u201D';Array.prototype.forEach.call(dots.children,function(b,j){b.firstChild.style.background=j===i?'#2F4A3A':'#B9C9BB';b.setAttribute('aria-pressed',j===i);});}
+Q.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Thought '+(i+1));b.style.cssText='width:28px;height:28px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';var s=document.createElement('span');s.style.cssText='width:9px;height:9px;border-radius:50%;display:block';b.appendChild(s);b.addEventListener('click',function(){show(i)});dots.appendChild(b);});
+show(0);
+var f=0,fe=document.getElementById('fact');document.getElementById('nextFact').addEventListener('click',function(){f=(f+1)%F.length;fe.textContent=F[f];});
+var t=document.getElementById('toast'),h,WA='https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Yuj%20website%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F';
+function toast(msg){t.innerHTML=msg+' <a href="'+WA+'">Make one like this</a>';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show')},5000);}
+document.getElementById('check-in').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ci-form').hidden=true;document.getElementById('ci-done').hidden=false;toast('This is a preview, so nothing was sent. On a live site, answers reach the team by email or WhatsApp.');});
+document.getElementById('ideas').addEventListener('submit',function(e){e.preventDefault();toast('This is a preview, so nothing was sent. On a live site, messages reach the team.');});
+})();
+</script>
+</body></html>
