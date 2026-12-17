@@ -25,7 +25,7 @@ function tabs(){var cur=document.body.getAttribute('data-tab');if(!cur)return;do
  var ic=function(k){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';};
  n.innerHTML='<div class="in">'+T.map(function(t){if(t[0]==='more')return'<button type="button" id="svMoreBtn"'+(cur==='more'?' class="on"':'')+'>'+ic('more')+t[2]+'</button>';return'<a href="'+L(t[1])+'"'+(t[0]===cur?' class="on" aria-current="page"':'')+'>'+ic(t[0])+t[2]+'</a>';}).join('')+'</div>';
  document.body.appendChild(n);document.getElementById('svMoreBtn').onclick=more;}
-var TOOLS=[['today/','My Day','Everything on one screen'],['dashboard/','Dashboard Maker','Charts from any data'],['cash/','Cash Book','Money in and out'],['checklist/','Checklist','Daily checks, score'],['cv/','Smart CV maker','Free, ATS friendly'],['planner/','Fixture Maker','Tournaments in minutes']];
+var TOOLS=[['today/','My Day','Everything on one screen'],['dashboard/','Dashboard Maker','Charts from any data'],['cash/','Cash Book','Money in and out'],['bill/','Bill Maker','Memo, voucher, quote'],['checklist/','Checklist','Daily checks, score'],['cv/','Smart CV maker','Free, ATS friendly'],['planner/','Fixture Maker','Tournaments in minutes']];
 function more(){var M=[['','Samvid website','Home page'],['designs/','Website designs','Live samples to try'],['pricing/','Prices','Fixed, one-time'],['#story','About Samvid','Our story']];
  var a=function(m){return'<a href="'+L(m[0])+'">'+m[1]+'<span>'+m[2]+'</span></a>';};
  var s=sheet('<h3>All free tools</h3><div class="svmore">'+TOOLS.map(a).join('')+'</div><h3>Samvid</h3><div class="svmore">'+M.map(a).join('')+'<a href="https://www.youtube.com/@SamvidStudio" target="_blank" rel="noopener">Samvid on YouTube<span>Short how-to videos</span></a>'+'<a href="https://www.instagram.com/samvidstudio" target="_blank" rel="noopener">Samvid on Instagram<span>Tips and new tools</span></a>'+'<a class="wa" href="https://wa.me/918193968270?text='+encodeURIComponent('Namaste Amit ji, I would like to know more about Samvid.')+'" target="_blank" rel="noopener">Chat on WhatsApp<span>Free sample design, any question</span></a></div><div class="bt"><button data-x>Close</button></div>');
@@ -52,6 +52,17 @@ var shown=false;function oops(msg){if(shown)return;shown=true;
 window.addEventListener('error',function(e){if(e&&e.filename&&e.filename.indexOf(location.origin)!==0&&e.filename!=='')return;if(e&&e.message&&/ResizeObserver|Script error/i.test(e.message))return;oops(e.message||'error');});
 window.addEventListener('unhandledrejection',function(e){var m=e&&e.reason&&(e.reason.message||e.reason);if(/abort|share|NotAllowed/i.test(String(m)))return;oops(m);});
 
+
+/* v30: after a PDF, offer home screen once, then ask for an honest review once. Weekly backup reminder in Cash Book. */
+window.svAfterPdf=function(){try{var n=(+localStorage.getItem('sv_pdf_n')||0)+1;localStorage.setItem('sv_pdf_n',n);
+ if(n===1){window.svOfferInstall&&window.svOfferInstall();return;}
+ if(n<3||localStorage.getItem('sv_rev_asked'))return;localStorage.setItem('sv_rev_asked','1');}catch(e){return;}
+ setTimeout(function(){var s=sheet('<h3>Did Samvid help you today?</h3><p>If yes, a short Google review helps other people find these free tools. Say what you honestly feel, good or bad.</p><div class="bt"><button data-a="0">Not now</button><button data-a="1" class="ok">Write a review</button></div>');
+  s.el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){s.close();if(b.getAttribute('data-a')==='1')window.open('https://g.page/r/CcfqE5w_V2EOEBM/review','_blank','noopener');};});},1500);};
+window.svBackupNudge=function(count,run){try{if(!count)return;var last=+localStorage.getItem('sv_bk_cash')||0,asked=+localStorage.getItem('sv_bk_ask')||0,now=Date.now(),wk=7*864e5;
+ if(now-last<wk||now-asked<wk)return;localStorage.setItem('sv_bk_ask',now);}catch(e){return;}
+ setTimeout(function(){var s=sheet('<h3>Keep a backup of your entries</h3><p>Your '+count+' entries live only on this phone. Save a small backup file once a week, so a new phone or a cleared browser never loses them.</p><div class="bt"><button data-a="0">Later</button><button data-a="1" class="ok">Back up now</button></div>');
+  s.el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){s.close();if(b.getAttribute('data-a')==='1'&&run)run();};});},1200);};
 /* Install at the right moment */
 var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
 var standalone=function(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;};

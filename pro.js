@@ -4,7 +4,7 @@
   var PUB = {"kty":"EC","crv":"P-256","x":"4ZOwhuWuZ4CvE7XgNUJVInBIccQE8ZFSOEYG7YNVmCw","y":"cCzr1BtpppIe8S8yo7CNv7wl_qQKh-HRcOjpFY9Q8Vk"};
   var KP = 'sv_pro', KB = 'sv_brand';
   var NAMES = { cv: 'Smart CV maker', cash: 'Cash Book', dash: 'Dashboard Maker', check: 'Checklist', fix: 'Fixture Maker', all: 'All Pro tools' };
-  var PATH = { cv: /\/cv\/(index\.html)?$/, cash: /\/cash\//, dash: /\/dashboard\//, check: /\/checklist\//, fix: /\/planner\/(index\.html)?$/ };
+  var PATH = { cv: /\/cv\/(index\.html)?$/, cash: /\/(cash|bill)\//, dash: /\/dashboard\//, check: /\/checklist\//, fix: /\/planner\/(index\.html)?$/ };
   function get(k, d){ try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch(e){ return d; } }
   function put(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
   function b64u(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -47,7 +47,7 @@
     return d;
   }
   var _pm = window.pdfMake;
-  function wrap(v){ if (v && v.createPdf && !v.__svpro) { var o = v.createPdf; v.createPdf = function(d){ var a = [].slice.call(arguments); a[0] = decorate(d); return o.apply(v, a); }; v.__svpro = 1; } return v; }
+  function wrap(v){ if (v && v.createPdf && !v.__svpro) { var o = v.createPdf; v.createPdf = function(d){ try { if (window.svAfterPdf) setTimeout(window.svAfterPdf, 600); } catch(e){} var a = [].slice.call(arguments); a[0] = decorate(d); return o.apply(v, a); }; v.__svpro = 1; } return v; }
   try { Object.defineProperty(window, 'pdfMake', { configurable: true, get: function(){ return _pm; }, set: function(v){ _pm = wrap(v); } }); if (_pm) wrap(_pm); } catch(e){}
 
   /* small Pro chip in the tool header, and no watermark on the CV preview */
