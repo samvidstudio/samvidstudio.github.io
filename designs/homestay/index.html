@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pine Hill Homestay | Sample design by Samvid</title>
+<meta name="description" content="A sample homestay website by Samvid: rooms with prices, booking request, nearby places and food. Like it? Samvid can make one for you.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}img{display:block;max-width:100%}
+body{margin:0;padding-top:52px;-webkit-font-smoothing:antialiased}
+.w{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sbar{position:fixed;top:0;left:0;right:0;z-index:50;background:#111311;color:#F4F4F0;font:500 13px Inter,system-ui,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+.sbar .w{display:flex;align-items:center;gap:12px;min-height:52px;flex-wrap:wrap}.sbar img{width:26px;height:26px;border-radius:7px}
+.sbar a{color:#F4F4F0;text-decoration:none}.sbar .mine{margin-left:auto;background:#A3E635;color:#111311;font-weight:700;padding:8px 14px;border-radius:8px}.sbar .back{color:#A9ADA6}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#111311;color:#F4F4F0;border:1px solid rgba(163,230,53,.5);border-radius:14px;padding:14px 18px;font:500 14px Inter,sans-serif;max-width:min(92vw,440px);transition:.25s;z-index:60;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}.toast a{color:#A3E635;font-weight:700}
+@media (max-width:520px){.sbar .back{display:none}.sbar .txt{font-size:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+:root{--bg:#F4F1EA;--ink:#1D2A22;--mut:#5A675E;--ac:#2F5D46;--sand:#E4DCCB;--line:rgba(29,42,34,.14)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;letter-spacing:-.5px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{font:700 22px Fraunces,serif}nav .lk{display:flex;gap:22px;font-size:14px}nav .lk a{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.b1{background:var(--ac);color:#fff}.b2{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:20px 0 40px}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:1}.hero p{font-size:18px;color:var(--mut);margin:18px 0 24px;max-width:480px}
+.tag{display:inline-block;background:var(--sand);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+.pic{position:relative}.pic img{width:100%;height:520px;object-fit:cover;border-radius:28px}
+.book{position:absolute;left:-30px;bottom:-26px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(380px,92%)}
+.book label{display:grid;gap:4px;font-size:12px;color:var(--mut)}.book input,.book select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;min-height:42px;padding:6px 10px;background:var(--bg);color:var(--ink);width:100%}
+.book .btn{grid-column:1/-1}
+.sec{padding:96px 0 0}.sec h2{font-size:clamp(34px,4.5vw,52px)}.lead{color:var(--mut);margin:10px 0 30px;max-width:620px;font-size:17px}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.room{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}.room img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.room .b{padding:18px 20px 20px}.room h3{font-size:22px}.room p{color:var(--mut);margin:6px 0 12px;font-size:14.5px}.room .pr{display:flex;justify-content:space-between;align-items:center}.room b{font-size:18px}
+.near{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}.near figure{margin:0;position:relative;border-radius:22px;overflow:hidden;height:300px}.near img{width:100%;height:100%;object-fit:cover}
+.near figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.food{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.food img{width:100%;height:380px;object-fit:cover;border-radius:26px}
+.food ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:10px}.food li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--ink)}
+@media (max-width:900px){.hero,.food{grid-template-columns:1fr}.rooms{grid-template-columns:1fr 1fr}.near{grid-template-columns:1fr 1fr}.near figure:first-child{grid-column:1/-1}.pic img{height:380px}.book{position:relative;left:auto;bottom:auto;margin:-60px auto 0;width:92%}}
+@media (max-width:560px){nav .lk{display:none}.rooms{grid-template-columns:1fr}.near figure{height:200px}}
+
+</style>
+<script src="/stats.js" defer></script>
+</head><body>
+<div class="sbar"><div class="w"><img src="../../logo.png" alt="Samvid logo"><span class="txt">Sample design by <b>Samvid</b></span><a class="back" href="../">Back to all designs</a><a class="mine" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Pine%20Hill%20Homestay%20sample%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F">Make this mine</a></div></div>
+<div class="w">
+<nav><span class="logo">Pine Hill Homestay</span><div class="lk"><a href="#rooms">Rooms</a><a href="#near">Around us</a><a href="#food">Food</a></div><a class="btn b1 demo" href="#" data-msg="open WhatsApp with the dates filled in">Book on WhatsApp</a></nav>
+<section class="hero"><div><span class="tag">Dhanaulti, Uttarakhand · 2,250 m</span><h1>Wake up above the clouds.</h1><p>A family run homestay with four rooms, home cooked food and a view that makes you put the phone down.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b1" href="#rooms">See rooms</a><a class="btn b2" href="#near">What is nearby</a></div></div>
+<div class="pic"><img src="../../img/stock/stay-house.jpg" alt="Wooden house among pine trees with mountains behind">
+<form class="book demo-f" data-msg="the booking request reaches you on WhatsApp with dates and guests">
+<label>Check in<input type="date"></label><label>Check out<input type="date"></label>
+<label>Guests<select><option>2 adults</option><option>2 adults, 1 child</option><option>4 adults</option></select></label><label>Room<select><option>Any room</option><option>Valley View</option><option>Pine Cottage</option></select></label>
+<button class="btn b1">Check availability</button></form></div></section>
+
+<section class="sec" id="rooms"><h2>Rooms</h2><p class="lead">Clean beds, hot water all day and a window that looks at the hills. Prices include breakfast.</p>
+<div class="rooms">
+<article class="room"><img src="../../img/stock/stay-room.jpg" alt="Bright room with two beds" loading="lazy"><div class="b"><h3>Valley View</h3><p>Twin beds, big window, sunrise side.</p><div class="pr"><b>₹[2,800] / night</b><a class="btn b2 demo" href="#" data-msg="book the Valley View room">Book</a></div></div></article>
+<article class="room"><img src="../../img/stock/stay-cottage.jpg" alt="Small white cottage with wooden roof" loading="lazy"><div class="b"><h3>Pine Cottage</h3><p>Private cottage with a sit-out for two.</p><div class="pr"><b>₹[3,600] / night</b><a class="btn b2 demo" href="#" data-msg="book the Pine Cottage">Book</a></div></div></article>
+<article class="room"><img src="../../img/stock/stay-green.jpg" alt="Green house in a mountain meadow" loading="lazy"><div class="b"><h3>Family Suite</h3><p>Two rooms, one bathroom, sleeps five.</p><div class="pr"><b>₹[5,200] / night</b><a class="btn b2 demo" href="#" data-msg="book the Family Suite">Book</a></div></div></article>
+</div></section>
+
+<section class="sec" id="near"><h2>Around us</h2><p class="lead">Easy walks, temple treks and long drives. We help you plan each day.</p>
+<div class="near"><figure><img src="../../img/stock/hill-peaks.jpg" alt="Snow peaks at sunrise" loading="lazy"><figcaption>Sunrise point · 10 min walk</figcaption></figure>
+<figure><img src="../../img/stock/hill-valley.jpg" alt="Misty valley" loading="lazy"><figcaption>Eco park · 2 km</figcaption></figure>
+<figure><img src="../../img/stock/hill-river.jpg" alt="River town in the hills" loading="lazy"><figcaption>Day trip · 1.5 hours</figcaption></figure></div></section>
+
+<section class="sec" id="food"><div class="food"><img src="../../img/stock/food-thali.jpg" alt="Home cooked thali with dal, rice and roti" loading="lazy">
+<div><h2>Food from our kitchen</h2><p class="lead" style="margin-bottom:0">Simple pahadi meals cooked by the family. Tell us what you like.</p>
+<ul><li><b>Breakfast</b> · parathas, eggs, chai</li><li><b>Lunch and dinner</b> · dal, sabzi, rice, roti</li><li><b>On request</b> · bhatt ki churkani, mandua roti</li></ul></div></div></section>
+</div>
+<footer><div class="w"><span>Pine Hill Homestay is a sample business. Prices and details are placeholders.</span><span>Designed by <a href="../../">Samvid</a> · Photos from Unsplash</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){var t=document.getElementById('toast'),h,WA='https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Pine%20Hill%20Homestay%20sample%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F';
+document.querySelectorAll('.demo').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();
+t.innerHTML='On your website, this will '+b.dataset.msg+'. <a href="'+WA+'">Make this mine</a>';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show');},4500);});});
+document.querySelectorAll('form.demo-f').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();t.innerHTML='This is a sample, so nothing was sent. On your website, '+f.dataset.msg+'. <a href="'+WA+'">Make this mine</a>';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show');},5000);});});})();
+</script>
+</body></html>

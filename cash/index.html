@@ -163,7 +163,7 @@ function books(){const pro=window.svPro&&svPro.has('cash');const w=document.crea
   w.querySelector('#rn').onclick=()=>{mode='rn';draw();};
   w.querySelector('#ad').onclick=async()=>{if(!pro){w.remove();if(await svConfirm('More books are part of Pro','Keep separate books for each shop, branch or home. Cash Book Pro starts at ₹79 for a month.','See Pro plans'))location.href='../pricing/'+(/index\.html$/.test(location.pathname)?'index.html':'')+'#pro';return;}mode='add';draw();};};
  draw();document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w)w.remove();});}
-function backup(){dl('samvid-cash-backup-'+TODAY+'.json',JSON.stringify(D),'application/json');}
+function backup(){try{localStorage.setItem('sv_bk_cash',Date.now());}catch(e){}dl('samvid-cash-backup-'+TODAY+'.json',JSON.stringify(D),'application/json');}
 async function restore(f){if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!Array.isArray(j.e))throw 0;if(!await svConfirm('Restore this backup?','It has '+j.e.length+' entries. Entries on this phone will be replaced.','Restore',true))return;D=j;save();render();}catch(e){alert('That file is not a Samvid cash book backup.');}}
 function opening(){const w=document.createElement('div');w.className='sheet';w.innerHTML='<div class="pn"><h3>Cash in hand at start</h3><p style="color:var(--mut);margin:6px 0 0">The cash you had before you started using Samvid. It is added to "Cash in hand".</p><div class="amt"><span>₹</span><input id="am" inputmode="decimal" value="'+(D.open||'')+'" placeholder="0"></div><button class="btn" id="sv">Save</button><button class="btn g" id="cl">Cancel</button></div>';
  document.body.appendChild(w);w.querySelector('#cl').onclick=()=>w.remove();w.querySelector('#sv').onclick=()=>{D.open=parseFloat(w.querySelector('#am').value)||0;save();w.remove();render();};}
@@ -181,6 +181,8 @@ async function monthPdf(){try{if(!window.pdfMake){await loadJs('https://cdnjs.cl
  if(!L.length)doc.content.push({text:'No entries this month.',margin:[0,10,0,0]});
  pdfMake.createPdf(JSON.parse(JSON.stringify(doc))).download('Samvid_cash_book_'+V.month+'.pdf');}
 render();
+try{if(!localStorage.getItem('sv_bk_cash')&&D.e.length)localStorage.setItem('sv_bk_cash',Date.now());}catch(e){}
+setTimeout(()=>{window.svBackupNudge&&svBackupNudge(D.e.length,backup);},2500);
 (function(){const a=new URLSearchParams(location.search).get('add');if(a==='in'||a==='out')entry(a);})();
 </script>
 </body>

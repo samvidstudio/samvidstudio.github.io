@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrightPath Academy | Sample design by Samvid</title>
+<meta name="description" content="A sample coaching institute website by Samvid: courses, batch timings with seats, weekly reports and a free demo booking. Like it? Samvid can make one for you.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}img{display:block;max-width:100%}
+body{margin:0;padding-top:52px;-webkit-font-smoothing:antialiased}
+.w{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sbar{position:fixed;top:0;left:0;right:0;z-index:50;background:#111311;color:#F4F4F0;font:500 13px Inter,system-ui,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+.sbar .w{display:flex;align-items:center;gap:12px;min-height:52px;flex-wrap:wrap}.sbar img{width:26px;height:26px;border-radius:7px}
+.sbar a{color:#F4F4F0;text-decoration:none}.sbar .mine{margin-left:auto;background:#A3E635;color:#111311;font-weight:700;padding:8px 14px;border-radius:8px}.sbar .back{color:#A9ADA6}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#111311;color:#F4F4F0;border:1px solid rgba(163,230,53,.5);border-radius:14px;padding:14px 18px;font:500 14px Inter,sans-serif;max-width:min(92vw,440px);transition:.25s;z-index:60;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}.toast a{color:#A3E635;font-weight:700}
+@media (max-width:520px){.sbar .back{display:none}.sbar .txt{font-size:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+:root{--bg:#0F1530;--card:#172046;--ink:#F3F5FF;--mut:#A9B1D6;--ac:#FFC53D;--ac2:#5B8CFF;--line:rgba(255,255,255,.12)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.6px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{font:700 21px 'Space Grotesk',sans-serif}.logo span{color:var(--ac)}nav .lk{display:flex;gap:22px;font-size:14px}nav .lk a{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.b1{background:var(--ac);color:#111}.b2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:28px 0 20px}
+.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02}.hero h1 em{font-style:normal;color:var(--ac)}
+.hero p{color:var(--mut);font-size:18px;margin:18px 0 24px;max-width:520px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mut);margin-bottom:16px}
+.pic{position:relative}.pic img{width:100%;height:460px;object-fit:cover;border-radius:26px;border:1px solid var(--line)}
+.badge{position:absolute;right:-12px;top:24px;background:var(--ac);color:#111;border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.badge small{display:block;font-weight:600;font-size:12px}
+.demo-card{position:absolute;left:-18px;bottom:-22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 30px 60px rgba(0,0,0,.4);width:min(300px,88%)}
+.demo-card b{display:block}.demo-card span{color:var(--mut);font-size:13.5px}
+.sec{padding:92px 0 0}.sec h2{font-size:clamp(32px,4.5vw,50px)}.lead{color:var(--mut);margin:10px 0 30px;max-width:620px;font-size:17px}
+.crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}.c .k{color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.5px}
+.c h3{font-size:24px;margin:8px 0}.c p{color:var(--mut);margin:0 0 14px;font-size:15px}.c ul{margin:0;padding-left:18px;color:var(--mut);font-size:14.5px}
+.tt{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;font-size:15px}
+.tt th,.tt td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}.tt th{color:var(--mut);font-weight:600;font-size:13px}.tt td b{color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.two img{width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:24px}
+form label{display:grid;gap:6px;font-size:14px;color:var(--mut);margin-bottom:12px}
+form input,form select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 12px;width:100%}
+footer{margin-top:92px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--ink)}
+@media (max-width:900px){.hero,.two{grid-template-columns:1fr}.crs{grid-template-columns:1fr}.pic img{height:340px}.demo-card{position:relative;left:auto;bottom:auto;margin:-50px auto 0;width:90%}.badge{right:8px}}
+@media (max-width:560px){nav .lk{display:none}.tt{font-size:13.5px}.tt th,.tt td{padding:10px}}
+
+</style>
+<script src="/stats.js" defer></script>
+</head><body>
+<div class="sbar"><div class="w"><img src="../../logo.png" alt="Samvid logo"><span class="txt">Sample design by <b>Samvid</b></span><a class="back" href="../">Back to all designs</a><a class="mine" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20BrightPath%20Academy%20sample%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F">Make this mine</a></div></div>
+<div class="w">
+<nav><span class="logo">Bright<span>Path</span> Academy</span><div class="lk"><a href="#courses">Courses</a><a href="#batches">Batches</a><a href="#demo">Free demo</a></div><a class="btn b1" href="#demo">Book a free class</a></nav>
+<section class="hero"><div><span class="chip">Classes 9 to 12 · JEE · NEET · Dehradun</span><h1>Small batches. <em>Big</em> clarity.</h1><p>Maximum 20 students in a batch, weekly tests with a report for parents, and doubt classes every Sunday.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b1" href="#demo">Book a free demo class</a><a class="btn b2" href="#batches">See batch timings</a></div></div>
+<div class="pic"><img src="../../img/stock/class-1.jpg" alt="Students in a classroom listening to a teacher"><div class="badge"><small>New batch</small>[5 January]</div>
+<div class="demo-card"><b>Weekly test report</b><span>Marks, rank in batch and topics to revise, sent to parents on WhatsApp.</span></div></div></section>
+
+<section class="sec" id="courses"><h2>Courses</h2><p class="lead">Every course has notes, weekly tests and one parent meeting a month.</p>
+<div class="crs">
+<div class="c"><span class="k">CLASS 9 AND 10</span><h3>Foundation</h3><p>Maths and Science with strong basics for board exams.</p><ul><li>4 days a week</li><li>Board pattern tests</li></ul></div>
+<div class="c"><span class="k">CLASS 11 AND 12</span><h3>Science</h3><p>Physics, Chemistry, Maths or Biology with board and entrance prep.</p><ul><li>5 days a week</li><li>Chapter tests and mocks</li></ul></div>
+<div class="c"><span class="k">JEE AND NEET</span><h3>Entrance</h3><p>Full syllabus, mock tests in exam pattern and mentor calls.</p><ul><li>6 days a week</li><li>All India pattern mocks</li></ul></div>
+</div></section>
+
+<section class="sec" id="batches"><h2>Batch timings</h2><p class="lead">Seats left update every evening.</p>
+<div style="overflow-x:auto"><table class="tt"><thead><tr><th>Batch</th><th>Days</th><th>Time</th><th>Seats left</th></tr></thead><tbody>
+<tr><td>Class 10 Foundation</td><td>Mon to Thu</td><td>4 to 6 pm</td><td><b>6</b></td></tr>
+<tr><td>Class 12 Science</td><td>Mon to Fri</td><td>6:30 to 8:30 am</td><td><b>3</b></td></tr>
+<tr><td>JEE Entrance</td><td>Mon to Sat</td><td>5 to 8 pm</td><td><b>8</b></td></tr>
+<tr><td>NEET Entrance</td><td>Mon to Sat</td><td>2 to 5 pm</td><td><b>Full</b></td></tr></tbody></table></div></section>
+
+<section class="sec" id="demo"><div class="two"><img src="../../img/stock/class-2.jpg" alt="Students writing at their desks" loading="lazy">
+<div class="c"><h3>Book a free demo class</h3><p>Come for one class, meet the teacher and see how we teach. No fee, no pressure.</p>
+<form class="demo-f" data-msg="the request reaches you on WhatsApp and in your student sheet">
+<label>Student name<input placeholder="Full name" autocomplete="off"></label>
+<label>Class<select><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>JEE or NEET</option></select></label>
+<label>Parent's WhatsApp number<input inputmode="numeric" placeholder="10 digit number"></label>
+<button class="btn b1" style="width:100%">Book my free class</button></form></div></div></section>
+</div>
+<footer><div class="w"><span>BrightPath Academy is a sample business. Names, timings and seats are placeholders.</span><span>Designed by <a href="../../">Samvid</a> · Photos from Unsplash</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){var t=document.getElementById('toast'),h,WA='https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20BrightPath%20Academy%20sample%20design%20on%20samvidstudio.com.%20Can%20you%20make%20one%20for%20me%3F';
+document.querySelectorAll('.demo').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();
+t.innerHTML='On your website, this will '+b.dataset.msg+'. <a href="'+WA+'">Make this mine</a>';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show');},4500);});});
+document.querySelectorAll('form.demo-f').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();t.innerHTML='This is a sample, so nothing was sent. On your website, '+f.dataset.msg+'. <a href="'+WA+'">Make this mine</a>';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show');},5000);});});})();
+</script>
+</body></html>

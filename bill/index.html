@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free cash memo, expense voucher and quotation maker | Samvid Bill Maker</title>
+<meta name="description" content="Make a cash memo, a self-declared expense voucher or a quotation on your phone in a minute. Download a clean PDF or share on WhatsApp. Free, no signup, data stays on your phone.">
+<meta name="theme-color" content="#111311">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="canonical" href="https://samvidstudio.com/bill/">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Samvid Bill Maker","url":"https://samvidstudio.com/bill/","description":"Free cash memo, self-declared expense voucher and quotation maker with PDF download.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"creator":{"@type":"Organization","name":"Samvid","url":"https://samvidstudio.com/"}}</script>
+<script src="/stats.js" defer></script>
+<style>
+:root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--txt:#F4F4F0;--mut:#A9ADA6;--red:#F87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 130px}
+header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:620px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.hd a{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font:800 15px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:2px}.hd img{width:28px;height:28px;border-radius:8px}
+.hd .t{margin-left:auto;font-size:13px;color:var(--mut)}
+.intro{margin:18px 0 6px}.intro h1{font-size:26px;line-height:1.15}.intro p{color:var(--mut);margin:6px 0 0;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:16px 0 6px;gap:4px}
+.seg button{border:0;background:transparent;padding:10px 4px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;color:var(--mut)}
+.seg button.on{background:var(--lime);color:#111311}
+.hint{font-size:13.5px;color:var(--mut);margin:4px 2px 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.box h3{font-size:15px;margin-bottom:8px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#111311;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:grid;grid-template-columns:1fr 64px 92px 36px;gap:6px;align-items:end;margin:8px 0}
+.item input{min-height:44px;padding:8px 10px}
+.item .x{width:36px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mut);font-size:18px}
+.addi{width:100%;min-height:44px;border-radius:12px;border:1px dashed rgba(163,230,53,.5);background:transparent;color:var(--lime);font-weight:700;cursor:pointer;margin-top:4px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.tot b{font:800 26px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--lime)}
+.words{font-size:13px;color:var(--mut);margin-top:4px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.btn{min-height:54px;border-radius:14px;border:0;font:800 16px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--lime);color:#111311}.btn.s{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.note{font-size:12.5px;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.sec{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:22px 0 4px;text-transform:uppercase}
+.hrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.hrow .tx{flex:1;min-width:0}.hrow .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrow .tx span{font-size:12.5px;color:var(--mut)}
+.hrow button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;font-weight:700}
+.err{color:var(--red);font-size:13px;margin-top:6px;min-height:1em}
+.pro{display:flex;gap:10px;align-items:center;background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.35);border-radius:14px;padding:12px;margin:12px 0;font-size:14px}
+.pro a{color:var(--lime);font-weight:700;white-space:nowrap}
+@media (max-width:380px){.item{grid-template-columns:1fr 54px 80px 34px}.seg button{font-size:13px}}
+</style>
+</head>
+<body data-tab="more">
+<header><div class="hd"><a href="../"><img src="../logo.png" alt="">SAMVID</a><span class="t">Bill Maker</span></div></header>
+<main class="wrap">
+<div class="intro"><h1>Make a bill in one minute</h1><p>Cash memo, expense voucher or quotation. Download a clean PDF or share it. Your details stay on this phone.</p></div>
+
+<div class="seg" role="tablist" aria-label="Bill type">
+<button type="button" role="tab" data-k="memo">Cash memo</button>
+<button type="button" role="tab" data-k="voucher">Expense voucher</button>
+<button type="button" role="tab" data-k="quote">Quotation</button>
+</div>
+<p class="hint" id="hint"></p>
+
+<form id="f" novalidate>
+<div class="box"><h3 id="fromT">Your details</h3>
+<label for="bn" id="bnL">Business or your name</label><input id="bn" autocomplete="organization" placeholder="Sharma General Store">
+<label for="bd">Address or phone (optional)</label><input id="bd" placeholder="Rajpur Road, Dehradun · 98XXXXXXXX">
+<div class="two"><div><label for="no">Number</label><input id="no" inputmode="numeric"></div><div><label for="dt">Date</label><input id="dt" type="date"></div></div>
+</div>
+
+<div class="box" id="toBox"><h3 id="toT">Customer</h3>
+<label for="to" id="toL">Customer name</label><input id="to" placeholder="Customer name">
+<div id="vExtra" hidden>
+<label for="pur">What was it for?</label><input id="pur" placeholder="Team lunch during client visit">
+<label for="by">Claimed by (name, team)</label><input id="by" placeholder="Your name, department">
+</div>
+<div id="qExtra" hidden><label for="vt">Valid till</label><input id="vt" type="date"></div>
+</div>
+
+<div class="box"><h3>Items</h3>
+<div id="items"></div>
+<button type="button" class="addi" id="addi">+ Add item</button>
+<div class="tot"><span>Total</span><b id="tot">&#8377;0</b></div>
+<div class="words" id="words"></div>
+<label for="pm">Paid by</label><select id="pm"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option><option>Not paid yet</option></select>
+<label for="nt">Note (optional)</label><textarea id="nt" placeholder="Thank you for your business."></textarea>
+</div>
+<p class="err" id="err" role="alert"></p>
+<div class="acts"><button type="submit" class="btn p">Download PDF</button><button type="button" class="btn s" id="share">Share on WhatsApp</button></div>
+<div class="note">This is a simple bill, not a GST tax invoice. A GST invoice is coming soon: vote for it on the Samvid home page.</div>
+<div class="pro" id="proBox"><span>Want your logo and business name on every bill, with no Samvid line?</span><a href="../pro/">Get Pro</a></div>
+</form>
+
+<p class="sec">Recent bills</p>
+<div id="hist"></div>
+</main>
+<script src="../app.js"></script>
+<script>
+(function(){
+var K='samvid_bills_v1',KS='samvid_bill_from';
+var T={memo:{n:'Cash memo',hint:'For a shop, service or small sale. Give it to your customer as a proof of payment.',to:'Customer name',toT:'Customer',pm:true},
+voucher:{n:'Expense voucher',hint:'When a shop or restaurant gives no bill, fill this, attach your payment proof and submit it for your claim.',to:'Paid to (shop or person)',toT:'Expense',pm:true},
+quote:{n:'Quotation',hint:'Send prices to a customer before the work starts.',to:'Quotation for (customer)',toT:'Customer',pm:false}};
+var $=function(i){return document.getElementById(i);};
+function get(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function today(o){var d=new Date();d.setDate(d.getDate()+(o||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function inr(n){return '\u20B9'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});}
+function words(n){n=Math.round(n||0);if(!n)return '';var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');}
+ function three(x){return (x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');}
+ var s='',cr=Math.floor(n/1e7),l=Math.floor(n%1e7/1e5),th=Math.floor(n%1e5/1e3),r=n%1e3;
+ if(cr)s+=three(cr)+' Crore ';if(l)s+=two(l)+' Lakh ';if(th)s+=two(th)+' Thousand ';if(r)s+=three(r);return 'Rupees '+s.trim()+' only';}
+var kind=(location.hash||'').slice(1);if(!T[kind])kind=get('samvid_bill_last','memo');if(!T[kind])kind='memo';
+var H=get(K,[]),from=get(KS,{});
+function nextNo(k){var m=0;H.forEach(function(x){if(x.k===k)m=Math.max(m,parseInt(x.no,10)||0);});return String(m+1);}
+function itemRow(it){var d=document.createElement('div');d.className='item';
+ d.innerHTML='<div><label>Item</label><input class="d" placeholder="Item or service"></div><div><label>Qty</label><input class="q" inputmode="decimal" value="1"></div><div><label>Rate</label><input class="r" inputmode="decimal" placeholder="0"></div><button type="button" class="x" aria-label="Remove item">&times;</button>';
+ d.querySelector('.d').value=it&&it.d||'';if(it){d.querySelector('.q').value=it.q;d.querySelector('.r').value=it.r||'';}
+ d.querySelector('.x').onclick=function(){if($('items').children.length>1){d.remove();calc();}else{d.querySelectorAll('input').forEach(function(i){i.value=i.className==='q'?'1':'';});calc();}};
+ d.addEventListener('input',calc);$('items').appendChild(d);}
+function items(){return [].map.call($('items').children,function(r){var q=parseFloat(r.querySelector('.q').value)||0,rt=parseFloat(r.querySelector('.r').value)||0;return {d:r.querySelector('.d').value.trim(),q:q,r:rt,a:Math.round(q*rt*100)/100};}).filter(function(x){return x.d||x.r;});}
+function total(){return items().reduce(function(s,x){return s+x.a;},0);}
+function calc(){var t=total();$('tot').textContent=inr(t);$('words').textContent=words(t);$('err').textContent='';}
+function setKind(k){kind=k;put('samvid_bill_last',k);var t=T[k];
+ document.querySelectorAll('.seg button').forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+ $('hint').textContent=t.hint;$('toL').textContent=t.to;$('toT').textContent=t.toT;$('to').placeholder=k==='voucher'?'Hotel Green View':'Customer name';
+ $('vExtra').hidden=k!=='voucher';$('qExtra').hidden=k!=='quote';$('pm').parentNode&&($('pm').style.display=t.pm?'':'none');$('pm').previousElementSibling.style.display=t.pm?'':'none';
+ $('fromT').textContent=k==='voucher'?'Company or your name':'Your details';$('bnL').textContent=k==='voucher'?'Company or your name':'Business or your name';
+ $('no').value=nextNo(k);if(k==='quote'&&!$('vt').value)$('vt').value=today(15);}
+function data(){return {k:kind,no:$('no').value.trim()||nextNo(kind),dt:$('dt').value||today(),bn:$('bn').value.trim(),bd:$('bd').value.trim(),to:$('to').value.trim(),pur:$('pur').value.trim(),by:$('by').value.trim(),vt:$('vt').value,pm:$('pm').value,nt:$('nt').value.trim(),it:items(),tot:total(),ts:Date.now()};}
+function check(d){if(!d.bn)return ['bn','Add your business or name first.'];if(!d.to)return ['to','Add who this is '+(kind==='voucher'?'paid to':'for')+'.'];if(!d.it.length||!d.tot)return [null,'Add at least one item with a rate.'];return null;}
+function fmtD(s){if(!s)return '';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function save(d){put(KS,{bn:d.bn,bd:d.bd});H=H.filter(function(x){return !(x.k===d.k&&x.no===d.no);});H.unshift(d);H=H.slice(0,30);put(K,H);hist();}
+function loadJs(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+function pdf(d){var t=T[d.k],pro=window.svPro&&svPro.has('cash');
+ var body=[[{text:'Item',bold:true},{text:'Qty',bold:true,alignment:'right'},{text:'Rate',bold:true,alignment:'right'},{text:'Amount',bold:true,alignment:'right'}]];
+ d.it.forEach(function(x){body.push([x.d||'-',{text:String(x.q),alignment:'right'},{text:inr(x.r),alignment:'right'},{text:inr(x.a),alignment:'right'}]);});
+ body.push([{text:'Total',bold:true,colSpan:3},'','',{text:inr(d.tot),bold:true,alignment:'right'}]);
+ var c=[];
+ var br=pro&&window.svPro.brand()||{};if(!(br.name||br.logo)){c.push({text:d.bn,fontSize:16,bold:true});if(d.bd)c.push({text:d.bd,fontSize:9,color:'#555'});}
+ c.push({columns:[{text:t.n.toUpperCase(),fontSize:13,bold:true,color:'#111'},{text:'No. '+d.no+'\nDate: '+fmtD(d.dt),alignment:'right',fontSize:10}],margin:[0,12,0,10]});
+ if(d.k==='voucher'){c.push({text:[{text:'Paid to: ',bold:true},d.to],margin:[0,0,0,3]});if(d.pur)c.push({text:[{text:'Purpose: ',bold:true},d.pur],margin:[0,0,0,3]});if(d.by)c.push({text:[{text:'Claimed by: ',bold:true},d.by],margin:[0,0,0,3]});}
+ else c.push({text:[{text:(d.k==='quote'?'Quotation for: ':'Customer: '),bold:true},d.to],margin:[0,0,0,3]});
+ c.push({table:{headerRows:1,widths:['*',40,70,80],body:body},layout:'lightHorizontalLines',margin:[0,10,0,6]});
+ c.push({text:words(d.tot),italics:true,fontSize:10,margin:[0,0,0,6]});
+ if(T[d.k].pm)c.push({text:'Paid by: '+d.pm,fontSize:10});
+ if(d.k==='quote'&&d.vt)c.push({text:'Valid till: '+fmtD(d.vt),fontSize:10});
+ if(d.nt)c.push({text:d.nt,fontSize:10,margin:[0,8,0,0]});
+ if(d.k==='voucher'){c.push({text:'Declaration: I confirm that I paid the amount above for the purpose stated, that no bill was given, and that I am attaching my payment proof.',fontSize:9.5,margin:[0,16,0,30]});
+  c.push({columns:[{text:'Signature of claimant',fontSize:9,margin:[0,0,0,0]},{text:'Approved by',fontSize:9,alignment:'right'}]});}
+ else c.push({text:'Signature',fontSize:9,alignment:'right',margin:[0,36,0,0]});
+ c.push({text:'This is not a GST tax invoice.',fontSize:8,color:'#777',margin:[0,18,0,0]});
+ if(!pro)c.push({text:'Made free with Samvid Bill Maker  |  samvidstudio.com/bill',alignment:'center',fontSize:8,color:'#888',margin:[0,14,0,0]});
+ var doc={pageSize:'A5',pageMargins:[32,30,32,40],content:c,defaultStyle:{fontSize:10.5},info:{title:t.n+' '+d.no,creator:'Samvid'}};
+ pdfMake.createPdf(JSON.parse(JSON.stringify(doc))).download((t.n.replace(/ /g,'_'))+'_'+d.no+'.pdf');}
+function go(d,after){var e=check(d);if(e){$('err').textContent=e[1];if(e[0])$(e[0]).focus();return;}save(d);after(d);}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();var d=data();go(d,function(d){(window.pdfMake?Promise.resolve():loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js').then(function(){return loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js');})).then(function(){pdf(d);$('no').value=nextNo(kind);}).catch(function(){$('err').textContent='Could not load the PDF maker. Check your internet and try again.';});});});
+$('share').onclick=function(){var d=data();go(d,function(d){var t=T[d.k];var s=t.n+' No. '+d.no+' ('+fmtD(d.dt)+')\n'+d.bn+'\n'+(d.k==='quote'?'For: ':d.k==='voucher'?'Paid to: ':'Customer: ')+d.to+'\n\n'+d.it.map(function(x){return x.d+'  '+x.q+' x '+inr(x.r)+' = '+inr(x.a);}).join('\n')+'\n\nTotal: '+inr(d.tot)+(T[d.k].pm?'\nPaid by: '+d.pm:'')+(d.nt?'\n'+d.nt:'')+'\n\nMade with Samvid Bill Maker: samvidstudio.com/bill';
+ if(navigator.share)navigator.share({text:s}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(s),'_blank');$('no').value=nextNo(kind);});};
+function hist(){var h=$('hist');if(!H.length){h.innerHTML='<div class="note">Your bills will show here, on this phone only.</div>';return;}
+ h.innerHTML=H.slice(0,10).map(function(x,i){return '<div class="hrow"><div class="tx"><b>'+esc(T[x.k].n)+' '+esc(x.no)+' · '+esc(x.to)+'</b><span>'+fmtD(x.dt)+' · '+inr(x.tot)+'</span></div><button type="button" data-i="'+i+'">Open</button></div>';}).join('');
+ h.querySelectorAll('button').forEach(function(b){b.onclick=function(){openBill(H[+b.dataset.i]);};});}
+function openBill(x){setKind(x.k);['no','dt','bn','bd','to','pur','by','vt','pm','nt'].forEach(function(k){if(x[k]!=null)$(k).value=x[k];});$('items').innerHTML='';(x.it.length?x.it:[null]).forEach(itemRow);calc();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){setKind(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k);};});
+$('addi').onclick=function(){itemRow();var l=$('items').lastChild;l.querySelector('.d').focus();};
+$('bn').value=from.bn||'';$('bd').value=from.bd||'';$('dt').value=today();itemRow();calc();setKind(kind);hist();
+if(window.svPro&&svPro.has('cash'))$('proBox').hidden=true;
+})();
+</script>
+</body>
+</html>
