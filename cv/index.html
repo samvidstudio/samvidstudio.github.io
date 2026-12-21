@@ -114,6 +114,25 @@ input[type=month]{color-scheme:dark}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.tpl:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
+
+.atsbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:6px 0 18px}
+.atsh{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.atsh b{font-size:17px}.atsh span{font-size:14px;color:var(--dim)}
+.atsres{margin-top:12px}
+.atsst{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-bottom:10px;background:var(--card2)}
+.atsst b{font-size:17px;display:block}.atsst span{font-size:13px;color:var(--dim)}
+.atsst .sc{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 15px Inter,sans-serif;background:var(--lime);color:#111311}
+.atsst.w .sc{background:#F5C451}.atsst.b .sc{background:#F87171}
+.ar{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:9px 10px;border-radius:10px;background:var(--card2);margin-top:6px}
+.ar i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.ar.ok i{background:var(--lime);color:#111311}.ar.w i{background:#F5C451;color:#111311}.ar.b i{background:#F87171;color:#111311}
+.ar b{display:block;font-size:14px}.ar span{color:var(--dim);font-size:13px}
+.ar .fx{margin-top:6px;font:600 13px Inter,sans-serif;color:#111311;background:var(--lime);border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+.atsraw{margin-top:12px}.atsraw summary{cursor:pointer;font-size:14px;color:var(--lime2)}
+.atsraw pre{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0C0E0C;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;margin-top:8px;color:#D6DAD2}
+.atsedu{margin-top:12px}.atsedu summary{cursor:pointer;font-size:14px;color:var(--lime2)}
+.atsedu div{font-size:14px;color:var(--dim);margin-top:8px;display:grid;gap:8px}.atsedu b{color:var(--ink)}
+.atsedu ul{padding-left:18px;display:grid;gap:3px}
+.phnote{font-size:13px;color:var(--dim);background:var(--card2);border-radius:10px;padding:8px 10px;margin-top:6px}
 .checks{display:grid;gap:8px;margin:14px 0 20px}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--card)}
 .ck i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
@@ -369,8 +388,16 @@ input[type=month]{color-scheme:dark}
 <p class="lead">Your words stay the same. Only the design changes.</p>
 <div class="tpls" id="tpls"></div>
 <div class="swatches" id="swatches"><span>Colour</span></div>
-<div class="f" id="photoF" style="margin-top:10px"><label for="photo">Photo <small>(optional, for Modern and Designer looks)</small></label><input id="photo" type="file" accept="image/*"><div class="phrow"><button type="button" class="x" id="adjPhoto" hidden>Adjust photo</button><button type="button" class="x" id="noPhoto">Remove photo</button></div><details class="phtip"><summary>Which photo should I use?</summary><div class="phg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E8EDF3" stroke="#a3e635" stroke-width="4"/><circle cx="60" cy="50" r="20" fill="#8A97A8"/><path d="M22 106c6-22 22-32 38-32s32 10 38 32" fill="#8A97A8"/></svg><ul><li><b>Face and shoulders</b>, looking at the camera, face in the middle.</li><li><b>Plain light background</b>, like a white or light grey wall.</li><li><b>Daylight on your face</b>. Stand facing a window, no shadows.</li><li><b>Neat clothes</b>, a recent photo, a natural smile.</li><li class="no"><b>Avoid</b> selfies from below, sunglasses, caps, filters, group photos and blurry or dark photos.</li></ul></div></details></div>
+<div class="f" id="photoF" style="margin-top:10px"><label for="photo">Photo <small>(optional, for Modern and Designer looks)</small></label><p class="phnote"><b>Good to know:</b> ATS software ignores photos, and employers in many countries (for example the US, UK and Canada) prefer a CV without one. In India a photo is still common, so we keep photo looks. For job portals and online applications, a look without a photo is safest.</p><input id="photo" type="file" accept="image/*"><div class="phrow"><button type="button" class="x" id="adjPhoto" hidden>Adjust photo</button><button type="button" class="x" id="noPhoto">Remove photo</button></div><details class="phtip"><summary>Which photo should I use?</summary><div class="phg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E8EDF3" stroke="#a3e635" stroke-width="4"/><circle cx="60" cy="50" r="20" fill="#8A97A8"/><path d="M22 106c6-22 22-32 38-32s32 10 38 32" fill="#8A97A8"/></svg><ul><li><b>Face and shoulders</b>, looking at the camera, face in the middle.</li><li><b>Plain light background</b>, like a white or light grey wall.</li><li><b>Daylight on your face</b>. Stand facing a window, no shadows.</li><li><b>Neat clothes</b>, a recent photo, a natural smile.</li><li class="no"><b>Avoid</b> selfies from below, sunglasses, caps, filters, group photos and blurry or dark photos.</li></ul></div></details></div>
 <div class="hint"><b>Tip</b><span>Applying online? Classic and Modern are both ATS friendly, which means job portals can read every word.</span></div>
+<div class="atsbox" id="atsBox"><div class="atsh"><b>ATS check</b><span>Test your CV the way job portals read it. Takes a few seconds.</span></div>
+<button type="button" class="btn sec" id="atsRun" style="width:100%">Run ATS check</button><div class="atsres" id="atsOut"></div>
+<details class="atsedu"><summary>What is an ATS friendly CV?</summary><div>
+<p>Most companies and job portals use an <b>ATS (Applicant Tracking System)</b>. It reads your CV as plain text, picks out your name, contact details, jobs, dates and skills, and matches them with the job. If it cannot read your CV correctly, a recruiter may never see it.</p>
+<p><b>An ATS friendly CV has:</b></p>
+<ul><li>Real text, not a picture or scan</li><li>One clear reading order, top to bottom</li><li>Standard headings: Summary, Experience, Education, Skills</li><li>Name, email and phone in the main text</li><li>Dates for every job</li><li>The skills and words used in the job post</li><li>1 or 2 pages, saved as PDF</li></ul>
+<p><b>About photos:</b> ATS ignores photos, and many employers abroad prefer no photo. In India photos are still common, so we offer photo looks too. Use a look without a photo for job portals.</p>
+<p><a href="ats-friendly-cv/" style="color:var(--lime)">Read the full ATS checklist</a></p></div></details></div>
 <h2 style="margin-top:10px">Final check</h2>
 <div class="checks" id="checks"></div>
 <button class="btn pri big-dl" id="dl">Download my CV (PDF)</button>
@@ -959,6 +986,40 @@ pdfMake.createPdf(safeDef()).download(fn);setTimeout(()=>$('thanks').classList.a
 b.disabled=false;b.textContent='Download my CV (PDF)';}
 catch(e){b.disabled=false;b.textContent='Could not create the PDF. Check your internet and tap again.';}});
 $('closeTh').addEventListener('click',()=>$('thanks').classList.remove('on'));
+/* ATS check: reads the real PDF text like a job portal does */
+const PHOTO_TPL=['modern','executive','midnight','slate','luxe'];
+function atsNorm(x){return (x||'').toLowerCase().replace(/[^a-z0-9@.+]+/g,' ').replace(/\s+/g,' ').trim()}
+async function atsCheck(){const out=$('atsOut'),btn=$('atsRun');btn.disabled=true;btn.textContent='Checking your CV...';out.innerHTML='';
+ try{await libs();const {doc}=await buildDoc();let raw='';
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();tc.items.forEach(it=>{raw+=it.str+(it.hasEOL?'\n':' ')});raw+='\n';}
+  const T=atsNorm(raw),R=[];const add=(st,t,d,fix)=>R.push([st,t,d,fix]);
+  add(T.length>150?'ok':'b','Real text, not a picture',T.length>150?'Job portals can read and copy every word.':'Almost no text could be read. Add your details first.');
+  const nm=atsNorm(S.name);add(nm&&T.includes(nm)?'ok':'b','Name found',nm?(T.includes(nm)?'Your name is read correctly.':'Your name could not be read clearly.'):'Add your full name.');
+  const em=atsNorm(S.email);add(em&&T.includes(em)?'ok':'b','Email found',em?(T.includes(em)?'Your email is read correctly.':'Your email could not be read. Check it for spaces.'):'Add your email address.');
+  const ph=(S.phone||'').replace(/\D/g,'').slice(-10),Td=raw.replace(/\D/g,'');add(ph.length>=10&&Td.includes(ph)?'ok':'b','Phone number found',ph.length>=10?(Td.includes(ph)?'Your phone number is read correctly.':'Your phone number could not be read.'):'Add a 10 digit phone number.');
+  const hasJobs=S.jobs.some(j=>j.t);const need=[['summary','Summary or Profile',/summary|profile|objective/],['skills','Skills',/skill/],['education','Education',/education|qualification/]];if(hasJobs)need.push(['experience','Experience',/experience|employment|work history/]);
+  const miss=need.filter(n=>!n[2].test(T)).map(n=>n[1]);add(miss.length?'w':'ok','Standard section headings',miss.length?'Missing: '+miss.join(', ')+'.':'Summary, Experience, Education and Skills are all found.');
+  let order=true;let last=-1;S.jobs.filter(j=>j.t&&j.pts.trim()).forEach(j=>{const ti=T.indexOf(atsNorm(j.t),last+1);const fp=atsNorm(j.pts.split('\n').find(x=>x.trim())||'').split(' ').slice(0,4).join(' ');const pi=fp?T.indexOf(fp,Math.max(ti,0)):ti;if(ti<0||pi<0||ti<last)order=false;last=Math.max(ti,0)});
+  const sw=atsNorm(S.summary).split(' ');if(sw.length>=12){const f5=sw.slice(0,5).join(' '),l5=sw.slice(-5).join(' ');const si=T.indexOf(f5),ei=T.indexOf(l5,Math.max(si,0));if(si<0||ei<0||ei-si>atsNorm(S.summary).length*1.25)order=false;}
+  add(order?'ok':'w','Clear reading order',order?'Each job is read with its own points, in the right order.':'Some parts are read in a mixed order, usually because of a side panel. Classic or Modern reads best on job portals.',order?null:['Switch to Classic','classic']);
+  add(isSide()?'w':'ok','Layout',isSide()?'Two column look. Most job portals read it well, but some older ATS software mixes the side panel with the main text. For online applications, Classic or Modern is safest.':'Single column. Every ATS reads it in the same order.',isSide()?['Switch to Classic','classic']:null);
+  const words=(S.summary+' '+S.jobs.map(j=>j.pts).join(' ')).split(/\s+/).map(atsNorm).filter(w=>w.length>3);const found=words.filter(w=>T.includes(w)).length;const pc=words.length?Math.round(found/words.length*100):100;
+  add(pc>=95?'ok':'w','Every word readable',pc+'% of your summary and job points are read correctly.');
+  const nd=S.jobs.filter(j=>j.t&&!(j.from&&(j.to||j.now))).length;add(nd?'w':'ok','Dates for every job',nd?nd+' job'+(nd>1?'s have':' has')+' no start or end date.':'Every job has dates.');
+  const sk=S.skills.filter(x=>T.includes(atsNorm(x))).length;add(sk>=5?'ok':'w','Skills found',sk+' skills are read. Aim for 5 to 10 skills from the job post.');
+  add(doc.numPages<=2?'ok':'w','Length',doc.numPages+(doc.numPages>1?' pages':' page')+(doc.numPages<=2?', just right.':'. Recruiters prefer 1 or 2 pages.'));
+  const photoOn=!!S.photo&&PHOTO_TPL.includes(S.tpl);add(photoOn?'w':'ok',photoOn?'Photo added':'No photo',photoOn?'ATS ignores photos, and many employers abroad prefer none. Fine for email, walk-in and jobs in India that ask for a photo. For job portals, remove it.':'Best for job portals and jobs abroad.',photoOn?['Remove photo','nophoto']:null);
+  const nOk=R.filter(r=>r[0]==='ok').length,nB=R.filter(r=>r[0]==='b').length,nW=R.length-nOk-nB,sc=Math.round(nOk/R.length*100);
+  const cls=nB?'b':(nW?'w':''),head=nB?'Fix these before you apply online':(nW?'Good. A few tips to make it even safer':'ATS ready. Job portals can read your CV');
+  out.innerHTML='<div class="atsst '+cls+'"><div class="sc">'+sc+'%</div><div><b>'+head+'</b><span>'+nOk+' of '+R.length+' global ATS checks passed on your real PDF.</span></div></div>'+
+   R.map(([st,t,d,fx])=>'<div class="ar '+st+'"><i>'+(st==='ok'?'&#10003;':'!')+'</i><div><b>'+esc(t)+'</b><span>'+esc(d)+'</span>'+(fx?'<br><button type="button" class="fx" data-fx="'+fx[1]+'">'+esc(fx[0])+'</button>':'')+'</div></div>').join('')+
+   '<details class="atsraw"><summary>See exactly what a job portal reads</summary><pre>'+esc(raw.trim().slice(0,2500))+'</pre></details>';
+ }catch(e){out.innerHTML='<div class="ar b"><i>!</i><div><b>Could not run the check</b><span>Check your internet and tap again.</span></div></div>';}
+ btn.disabled=false;btn.textContent='Run ATS check again';}
+$('atsRun').addEventListener('click',atsCheck);
+$('atsOut').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const f=b.dataset.fx;
+ if(f==='classic'){S.tpl='classic';}if(f==='nophoto'){$('noPhoto').click();setTimeout(atsCheck,300);return;}save();drawTpls();render();atsCheck();});
+
 $('share').addEventListener('click',async e=>{e.preventDefault();const u='https://samvidstudio.com/cv/';try{if(navigator.share){await navigator.share({title:'Free Smart CV maker',text:'Make a professional CV free in 10 minutes:',url:u});return;}await navigator.clipboard.writeText(u);$('shareT').textContent='Link copied';}catch(err){$('shareT').textContent=u;}});
 
 /* Mobile preview */
