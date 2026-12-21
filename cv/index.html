@@ -282,6 +282,58 @@ input[type=month]{color-scheme:dark}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Samvid Smart CV maker", "url": "https://samvidstudio.com/cv/", "description": "Free ATS friendly CV maker. Type your job title or upload your old CV and download a clean PDF in 10 minutes. No signup.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Works in any modern phone or computer browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "creator": {"@type": "Organization", "name": "Samvid", "url": "https://samvidstudio.com/"}}</script>
 <script src="/stats.js" defer></script>
+
+<style id="appfeel">
+/* App feel: v34 */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased}
+.top{padding:10px 16px}
+.stepbar{display:none}
+input,select,textarea{border-radius:12px;background:#191C19;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(163,230,53,.14);background:#1D211D}
+label{font-weight:600}
+.opt,.job,.tpl,.pathc,.atsbox,.allbox{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 24px -18px rgba(0,0,0,.7)}
+.opt{transition:border-color .25s,background .25s,transform .2s var(--ease)}
+.opt:active,.tpl:active,.pathc:active,.chip:active{transform:scale(.98)}
+.opt.on{box-shadow:0 0 0 1px var(--lime) inset,0 12px 28px -18px rgba(163,230,53,.45)}
+.tpl.on{box-shadow:0 12px 28px -16px rgba(163,230,53,.5)}
+.chip{transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
+.btn{transition:transform .15s var(--ease),box-shadow .2s,background .2s}
+.btn.pri{box-shadow:0 8px 22px -12px rgba(163,230,53,.8)}
+.btn:active{transform:scale(.97)}
+.step.on{animation:none}
+.step.fwd{animation:stepFwd .34s var(--ease) both}
+.step.back{animation:stepBack .34s var(--ease) both}
+@keyframes stepFwd{from{opacity:0;transform:translate3d(28px,0,0)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
+.savepill{margin-left:auto;font:600 12px Inter,sans-serif;color:var(--lime2);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
+.savepill.on{opacity:1;transform:none}
+.prevbtn{display:none}
+@media(max-width:899px){
+ .steps{display:none}
+ .stepbar{display:block;margin:2px 0 18px}
+ .stepbar .sbt{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim);margin-bottom:8px}
+ .stepbar .sbt b{color:var(--ink);font:800 15px 'Plus Jakarta Sans',sans-serif}
+ .stepbar .seg{display:flex;gap:5px}
+ .stepbar .seg button{flex:1;height:6px;border:0;border-radius:9px;background:rgba(255,255,255,.12);padding:0;position:relative;overflow:hidden;cursor:pointer}
+ .stepbar .seg button i{position:absolute;inset:0;background:var(--lime);border-radius:9px;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+ .stepbar .seg button.done i,.stepbar .seg button.on i{transform:scaleX(1)}
+ .stepbar .seg button.on i{background:linear-gradient(90deg,var(--lime),var(--lime2))}
+ .mob-prev{display:none!important}
+ .step.on .nav{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:25;margin:22px -16px 0;padding:14px 16px 12px;background:rgba(17,19,17,.97);box-shadow:0 -22px 22px -8px rgba(17,19,17,.97);border-top:1px solid rgba(255,255,255,.06);gap:8px}
+ .step.on .nav .btn.sec{background:var(--card2)}
+ body:not(.svapp) .step.on .nav{bottom:env(safe-area-inset-bottom)}
+ .step.on .nav .btn{padding:14px 16px}
+ .step.on .nav .btn.pri{flex:1}
+ .step.on .nav>span:empty{display:none}
+ .prevbtn{display:inline-flex;flex:none;width:52px;height:52px;padding:0!important;border-radius:14px;background:var(--card2);border:1px solid var(--line);color:var(--ink);align-items:center;justify-content:center}
+ .right.on{animation:sheetUp .38s var(--ease) both}
+ @keyframes sheetUp{from{transform:translate3d(0,40px,0);opacity:0}to{transform:none;opacity:1}}
+ .score span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.step.fwd,.step.back,.right.on{animation:none}}
+</style>
 </head>
 <body data-tab="cv">
 <header class="top">
@@ -295,7 +347,7 @@ input[type=month]{color-scheme:dark}
 <input id="cvf" type="file" accept=".json,application/json,.samvidcv" hidden>
 <div class="app">
 <main class="left">
-<nav class="steps" id="steps" aria-label="Steps"></nav>
+<div class="stepbar" id="stepbar"></div><nav class="steps" id="steps" aria-label="Steps"></nav>
 
 <!-- 0 Start -->
 <section class="step" data-s="0">
@@ -997,6 +1049,27 @@ b.disabled=false;b.textContent='Download my CV (PDF)';}
 catch(e){b.disabled=false;b.textContent='Could not create the PDF. Check your internet and tap again.';}});
 $('closeTh').addEventListener('click',()=>$('thanks').classList.remove('on'));
 
+
+/* App feel: smooth steps, sticky bar, saved pill, light haptics, faster typing */
+(function(){
+ const hap=()=>{try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
+ const sb=$('stepbar');
+ function drawBar(){sb.innerHTML='<div class="sbt"><b>'+esc(STEPS[cur])+'</b><span>Step '+(cur+1)+' of '+STEPS.length+'</span></div><div class="seg">'+STEPS.map((n,i)=>'<button type="button" aria-label="'+esc(n)+'" data-go="'+i+'" class="'+(i===cur?'on':i<cur?'done':'')+'"><i></i></button>').join('')+'</div>';}
+ sb.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){hap();go(+b.dataset.go);}});
+ const _go=go;go=function(i){const from=cur;_go(i);const st=document.querySelector('.step.on');if(st&&from!==cur){st.classList.remove('fwd','back');void st.offsetWidth;st.classList.add(cur>from?'fwd':'back');}drawBar();if(from!==cur)hap();};
+ drawBar();
+ // preview button inside every sticky bar
+ const eye='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ document.querySelectorAll('.step .nav').forEach(n=>{const b=document.createElement('button');b.type='button';b.className='btn prevbtn';b.setAttribute('aria-label','See my CV');b.innerHTML=eye;b.addEventListener('click',()=>{hap();$('openPrev').click();});n.insertBefore(b,n.querySelector('.btn.pri')||null);});
+ // saved pill
+ const top=document.querySelector('.top'),pill=document.createElement('span');pill.className='savepill';pill.textContent='Saved on your phone';top.insertBefore(pill,top.querySelector('.score'));let pt=0;
+ document.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(()=>{pill.classList.add('on');setTimeout(()=>pill.classList.remove('on'),1400)},500)});
+ // faster typing: draw the hidden preview only when needed
+ const _render=render;let rq=0,dirty=false;
+ render=function(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const hidden=innerWidth<900&&!$('right').classList.contains('on')&&cur!==6;if(hidden){dirty=true;try{score()}catch(e){}return;}dirty=false;_render();});};
+ $('openPrev').addEventListener('click',()=>{if(dirty){dirty=false;_render();}},true);
+ document.addEventListener('click',e=>{if(e.target.closest('.impb,.btn.pri,.opt,.tpl,.chip'))hap();});
+})();
 /* Auto improve and rephrase */
 let impUndo=null;
 const snap=()=>JSON.stringify({summary:S.summary,sumPick:S.sumPick,oldSum:S.oldSum,aSum:S.aSum,jobs:S.jobs,skills:S.skills,aSk:S.aSk,edus:S.edus,langs:S.langs,role:S.role});
