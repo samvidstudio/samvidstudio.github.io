@@ -47,7 +47,7 @@
     return d;
   }
   var _pm = window.pdfMake;
-  function wrap(v){ if (v && v.createPdf && !v.__svpro) { var o = v.createPdf; v.createPdf = function(d){ try { if (window.svAfterPdf) setTimeout(window.svAfterPdf, 600); } catch(e){} var a = [].slice.call(arguments); a[0] = decorate(d); return o.apply(v, a); }; v.__svpro = 1; } return v; }
+  function wrap(v){ if (v && v.createPdf && !v.__svpro) { var o = v.createPdf; v.createPdf = function(d){ var a = [].slice.call(arguments); a[0] = decorate(d); var r = o.apply(v, a); try { ['download','open','print'].forEach(function(m){ if (r && typeof r[m] === 'function') { var f = r[m]; r[m] = function(){ try { if (window.svAfterPdf) setTimeout(window.svAfterPdf, 600); } catch(e){} return f.apply(r, arguments); }; } }); } catch(e){} return r; }; v.__svpro = 1; } return v; }
   try { Object.defineProperty(window, 'pdfMake', { configurable: true, get: function(){ return _pm; }, set: function(v){ _pm = wrap(v); } }); if (_pm) wrap(_pm); } catch(e){}
 
   /* small Pro chip in the tool header, and no watermark on the CV preview */

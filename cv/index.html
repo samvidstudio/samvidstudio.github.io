@@ -284,6 +284,11 @@ input[type=month]{color-scheme:dark}
 <script src="/stats.js" defer></script>
 
 <style id="appfeel">
+@media (min-width:900px) and (max-width:1180px){.top .svtop a{padding:7px 6px!important;font-size:12.5px!important}.top{gap:8px}.score .meter{width:60px}}
+.top .ttl,.score>span{white-space:nowrap}
+@media (min-width:900px) and (max-width:1500px){.top .ttl,.score>span{display:none}.top .svtop{flex-wrap:nowrap!important}.top .svtop a{padding:8px 9px!important;font-size:13.5px!important;white-space:nowrap}}
+main.left textarea{overflow-y:hidden;resize:none;transition:height .15s}
+main.left{overflow-x:clip}
 .tpl .mini em.mp{display:block;flex:0 0 auto;font-style:normal}
 .phex{margin:0;text-align:center;flex:0 0 auto}.phex img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--lime);display:block}.phex figcaption{font-size:11px;color:var(--dim);margin-top:6px}
 /* App feel: v34 */
@@ -311,6 +316,7 @@ label{font-weight:600}
 @keyframes stepBack{from{opacity:0;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
 .savepill{margin-left:auto;font:600 12px Inter,sans-serif;color:var(--lime2);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
 .savepill.on{opacity:1;transform:none}
+@media (max-width:480px){.savepill{font-size:0;margin-left:auto;margin-right:8px}.savepill::before{content:'Saved';font-size:12px}}
 .prevbtn{display:none}
 @media(max-width:899px){
  .steps{display:none}
@@ -443,7 +449,7 @@ label{font-weight:600}
 </div>
 <label class="chk" style="margin:4px 0 14px;font-size:15px;color:var(--ink)"><input type="checkbox" id="decl"> Add a declaration at the end <small style="color:var(--dim)">(common in Indian CVs)</small></label>
 <div class="hint"><b>Tip</b><span>Date of birth, marital status and religion are not needed on a modern CV. Leave them out unless the employer asks.</span></div>
-<div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Check and download</button></div>
+<div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Final check</button></div>
 </section>
 
 <!-- 6 Finish -->
@@ -468,7 +474,7 @@ label{font-weight:600}
 <div class="bkrow"><button type="button" class="btn sec" id="bkSave">Save CV file (backup)</button><button type="button" class="btn sec" id="bkOpen">Open a CV file</button></div>
 <button class="btn sec" id="clBtn" type="button" style="width:100%;margin-top:10px">Write a cover letter for a job <span class="pchip">PRO</span></button>
 <p class="note" id="dlNote">A real text PDF that job portals can read. A small "Made with Samvid" line appears at the bottom.</p>
-<div class="nav"><button class="btn sec" data-prev>Back</button><span></span></div>
+<div class="nav"><button class="btn sec" data-prev>Back</button><button type="button" class="btn pri" id="dl2">Download PDF</button></div>
 </section>
 <p class="clr"><button type="button" id="clearAll">Clear my details from this device</button><span>Using a shared or cyber cafe computer? Tap this when you finish.</span></p>
 <p style="text-align:center;font-size:13px;margin:18px 0"><a href="ats-friendly-cv/" style="color:#A3E635">What is an ATS friendly CV? A simple checklist</a></p>
@@ -1059,7 +1065,10 @@ $('closeTh').addEventListener('click',()=>$('thanks').classList.remove('on'));
  const sb=$('stepbar');
  function drawBar(){sb.innerHTML='<div class="sbt"><b>'+esc(STEPS[cur])+'</b><span>Step '+(cur+1)+' of '+STEPS.length+'</span></div><div class="seg">'+STEPS.map((n,i)=>'<button type="button" aria-label="'+esc(n)+'" data-go="'+i+'" class="'+(i===cur?'on':i<cur?'done':'')+'"><i></i></button>').join('')+'</div>';}
  sb.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){hap();go(+b.dataset.go);}});
- const _go=go;go=function(i){const from=cur;_go(i);const st=document.querySelector('.step.on');if(st&&from!==cur){st.classList.remove('fwd','back');void st.offsetWidth;st.classList.add(cur>from?'fwd':'back');}drawBar();if(from!==cur)hap();};
+ const grow=t=>{if(!t.offsetParent)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,520)+'px';};const growAll=()=>document.querySelectorAll('main.left .step.on textarea').forEach(grow);
+ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('main.left textarea'))grow(e.target);});document.querySelector('main.left').addEventListener('click',()=>setTimeout(growAll,60));setTimeout(growAll,300);
+ let last=cur;const stepEls=[...document.querySelectorAll('.step')];
+ new MutationObserver(()=>{if(cur===last)return;const from=last;last=cur;const st=document.querySelector('.step.on');if(st){st.classList.remove('fwd','back');void st.offsetWidth;st.classList.add(cur>from?'fwd':'back');}drawBar();hap();growAll();}).observe(document.querySelector('main.left'),{subtree:true,attributes:true,attributeFilter:['class']});
  drawBar();
  // preview button inside every sticky bar
  const eye='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1073,6 +1082,7 @@ $('closeTh').addEventListener('click',()=>$('thanks').classList.remove('on'));
  $('openPrev').addEventListener('click',()=>{if(dirty){dirty=false;_render();}},true);
  document.addEventListener('click',e=>{if(e.target.closest('.impb,.btn.pri,.opt,.tpl,.chip'))hap();});
 })();
+document.getElementById('dl2').addEventListener('click',()=>document.getElementById('dl').click());
 /* Auto improve and rephrase */
 let impUndo=null;
 const snap=()=>JSON.stringify({summary:S.summary,sumPick:S.sumPick,oldSum:S.oldSum,aSum:S.aSum,jobs:S.jobs,skills:S.skills,aSk:S.aSk,edus:S.edus,langs:S.langs,role:S.role});
