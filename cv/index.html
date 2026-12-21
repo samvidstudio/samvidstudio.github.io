@@ -133,6 +133,16 @@ input[type=month]{color-scheme:dark}
 .atsedu div{font-size:14px;color:var(--dim);margin-top:8px;display:grid;gap:8px}.atsedu b{color:var(--ink)}
 .atsedu ul{padding-left:18px;display:grid;gap:3px}
 .phnote{font-size:13px;color:var(--dim);background:var(--card2);border-radius:10px;padding:8px 10px;margin-top:6px}
+
+.improw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.impb{display:inline-flex;align-items:center;gap:6px;font:700 14px Inter,sans-serif;color:#111311;background:var(--lime);border:0;border-radius:10px;padding:9px 13px;cursor:pointer}
+.impb.sec{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.impb svg{flex:none}
+.impmsg{font-size:13px;color:var(--lime2);margin:4px 0 8px;min-height:0}
+.impmsg button{background:none;border:0;color:var(--ink);text-decoration:underline;font:600 13px Inter,sans-serif;cursor:pointer;margin-left:6px}
+.allbox{background:linear-gradient(160deg,rgba(163,230,53,.12),var(--card));border:1px solid rgba(163,230,53,.35);border-radius:14px;padding:16px;margin:6px 0 14px}
+.allbox b.t{font-size:17px;display:block}.allbox span.d{font-size:14px;color:var(--dim)}
+.allbox ul{margin:10px 0 0 18px;font-size:14px;display:grid;gap:4px}
 .checks{display:grid;gap:8px;margin:14px 0 20px}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--card)}
 .ck i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
@@ -325,7 +335,7 @@ input[type=month]{color-scheme:dark}
 </div>
 <h2 style="margin-top:8px">Your skills</h2>
 <p class="lead" style="margin-bottom:6px">Picked for your job. Tap to add or remove. 5 to 8 is best.</p>
-<div class="chips" id="skillChips"></div>
+<div class="chips" id="skillChips"></div><div class="improw"><button type="button" class="impb sec" id="impSk"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg>Auto improve skills</button></div><div class="impmsg" id="impSkMsg"></div>
 <div class="f"><label for="skAdd">Add your own skill</label><input id="skAdd" placeholder="Type and press Enter"></div>
 <div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Next: summary</button></div>
 </section>
@@ -337,7 +347,7 @@ input[type=month]{color-scheme:dark}
 <div class="typing" id="typing"><span class="dots"><i></i><i></i><i></i></span>Writing options from your details</div>
 <div class="opts" id="sumOpts"></div>
 <div class="hint" id="origSum" style="display:none;flex-direction:column;gap:8px"><span><b>Your original:</b> <span id="origTxt"></span></span><button type="button" class="btn sec" id="useOrig" style="align-self:flex-start;padding:9px 14px;font-size:14px">Use my original</button></div>
-<div class="f"><label for="summary">Your summary</label><textarea id="summary" data-k="summary" rows="5"></textarea></div>
+<div class="f"><label for="summary">Your summary</label><textarea id="summary" data-k="summary" rows="5"></textarea></div><div class="improw"><button type="button" class="impb" id="impSum"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg>Auto improve</button><button type="button" class="impb sec" id="repSum">Rephrase</button></div><div class="impmsg" id="impSumMsg"></div>
 <div class="hint"><b>Tip</b><span>Recruiters read a summary in about 6 seconds. Keep it to 2 or 3 lines, and mention your strongest skill first.</span></div>
 <div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Add experience</button></div>
 </section>
@@ -390,7 +400,7 @@ input[type=month]{color-scheme:dark}
 <div class="swatches" id="swatches"><span>Colour</span></div>
 <div class="f" id="photoF" style="margin-top:10px"><label for="photo">Photo <small>(optional, for Modern and Designer looks)</small></label><p class="phnote"><b>Good to know:</b> ATS software ignores photos, and employers in many countries (for example the US, UK and Canada) prefer a CV without one. In India a photo is still common, so we keep photo looks. For job portals and online applications, a look without a photo is safest.</p><input id="photo" type="file" accept="image/*"><div class="phrow"><button type="button" class="x" id="adjPhoto" hidden>Adjust photo</button><button type="button" class="x" id="noPhoto">Remove photo</button></div><details class="phtip"><summary>Which photo should I use?</summary><div class="phg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E8EDF3" stroke="#a3e635" stroke-width="4"/><circle cx="60" cy="50" r="20" fill="#8A97A8"/><path d="M22 106c6-22 22-32 38-32s32 10 38 32" fill="#8A97A8"/></svg><ul><li><b>Face and shoulders</b>, looking at the camera, face in the middle.</li><li><b>Plain light background</b>, like a white or light grey wall.</li><li><b>Daylight on your face</b>. Stand facing a window, no shadows.</li><li><b>Neat clothes</b>, a recent photo, a natural smile.</li><li class="no"><b>Avoid</b> selfies from below, sunglasses, caps, filters, group photos and blurry or dark photos.</li></ul></div></details></div>
 <div class="hint"><b>Tip</b><span>Applying online? Classic and Modern are both ATS friendly, which means job portals can read every word.</span></div>
-<div class="atsbox" id="atsBox"><div class="atsh"><b>ATS check</b><span>Test your CV the way job portals read it. Takes a few seconds.</span></div>
+<div class="allbox" id="allBox"><b class="t">Improve my whole CV</b><span class="d">One tap. We tidy your summary, rewrite weak points with strong action words, fix capital letters and fill missing skills. You check and edit anything.</span><div class="improw"><button type="button" class="impb" id="impAll"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg>Improve my whole CV</button></div><div id="impAllOut"></div></div><div class="atsbox" id="atsBox"><div class="atsh"><b>ATS check</b><span>Test your CV the way job portals read it. Takes a few seconds.</span></div>
 <button type="button" class="btn sec" id="atsRun" style="width:100%">Run ATS check</button><div class="atsres" id="atsOut"></div>
 <details class="atsedu"><summary>What is an ATS friendly CV?</summary><div>
 <p>Most companies and job portals use an <b>ATS (Applicant Tracking System)</b>. It reads your CV as plain text, picks out your name, contact details, jobs, dates and skills, and matches them with the job. If it cannot read your CV correctly, a recruiter may never see it.</p>
@@ -582,7 +592,7 @@ $('jobs').innerHTML=S.jobs.map((j,i)=>'<div class="job" data-j="'+i+'"><div clas
 '<div class="f"><label>From</label><input type="month" data-jf="from" value="'+esc(j.from)+'"></div>'+
 '<div class="f"><label>To</label>'+(j.now?'<input value="Present" disabled>':'<input type="month" data-jf="to" value="'+esc(j.to)+'">')+'<label class="chk"><input type="checkbox" data-jf="now"'+(j.now?' checked':'')+'> I work here now</label></div>'+
 '<div class="f full"><label>What you did <small>(one point per line)</small></label><textarea data-jf="pts" rows="'+Math.max(4,j.pts.split('\n').length*2)+'" placeholder="Tap a suggestion below">'+esc(j.pts)+'</textarea></div></div>'+
-'<label>More points for '+esc(i===0&&R()?R().n:(j.t||'this role'))+'</label><div class="sugg">'+(i===0?pool:poolFor(j.t)).map(p=>'<button type="button" data-add="'+esc(p)+'"'+(j.pts.includes(p)?' class="used"':'')+'>'+esc(p)+'</button>').join('')+'</div></div>').join('');}
+'<div class="improw"><button type="button" class="impb" data-imp="'+i+'"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z\"/></svg>Auto improve points</button></div><div class="impmsg" id="impJ'+i+'"></div>'+'<label>More points for '+esc(i===0&&R()?R().n:(j.t||'this role'))+'</label><div class="sugg">'+(i===0?pool:poolFor(j.t)).map(p=>'<button type="button" data-add="'+esc(p)+'"'+(j.pts.includes(p)?' class="used"':'')+'>'+esc(p)+'</button>').join('')+'</div></div>').join('');}
 function poolFor(t){const r=matchRole(t);if(S.yrs==='0')return D.fresherBullets;return mix(r,r?r.ind:S.ind);}
 $('jobs').addEventListener('input',e=>{const f=e.target.dataset.jf;if(!f||f==='now')return;const i=+e.target.closest('.job').dataset.j,j=S.jobs[i];j[f]=e.target.value;if(i===0)S.aJob=false;if(i===0&&f==='c')S.comp=j.c;save();render();});
 $('jobs').addEventListener('change',e=>{const f=e.target.dataset.jf;if(f==='now'){const j=S.jobs[+e.target.closest('.job').dataset.j];j.now=e.target.checked;save();drawJobs();render();}if(f==='t')drawJobs();});
@@ -986,6 +996,39 @@ pdfMake.createPdf(safeDef()).download(fn);setTimeout(()=>$('thanks').classList.a
 b.disabled=false;b.textContent='Download my CV (PDF)';}
 catch(e){b.disabled=false;b.textContent='Could not create the PDF. Check your internet and tap again.';}});
 $('closeTh').addEventListener('click',()=>$('thanks').classList.remove('on'));
+
+/* Auto improve and rephrase */
+let impUndo=null;
+const snap=()=>JSON.stringify({summary:S.summary,sumPick:S.sumPick,oldSum:S.oldSum,aSum:S.aSum,jobs:S.jobs,skills:S.skills,aSk:S.aSk,edus:S.edus,langs:S.langs,role:S.role});
+function undoImp(){if(!impUndo)return;Object.assign(S,JSON.parse(impUndo));impUndo=null;save();refreshAll();}
+function refreshAll(){if($('summary'))$('summary').value=S.summary;drawSkills();drawJobs();if(typeof drawEdus==='function')drawEdus();buildSummaries(false);render();if(cur===6){drawChecks();}}
+const capWord=w=>w.replace(/[A-Za-z&]+/g,x=>CAP[x.toLowerCase()]||x);
+const tcap=x=>capWord(tc(String(x).trim().replace(/\s+/g,' ')));
+function tidySentence(x){x=x.trim().replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1');if(!x)return x;x=x.charAt(0).toUpperCase()+x.slice(1);return capWord(x);}
+function improveSummaryText(t){const o=t;let x=t.trim().replace(/\s+/g,' ');
+ const OBJ=/^(to |seeking|looking for|i am looking|i want|i wish|intend|a challenging|aspiring)|objective|challenging (environment|position|career|job)|growth of the (organi[sz]ation|company)|utili[sz]e my/i;
+ if(!x||x.length<60||OBJ.test(x))return {t:summaries()[0][1],note:x?'Replaced the objective with a professional summary. Your original is saved above.':'Wrote a professional summary for you.',old:x};
+ x=x.replace(/(^|[.!?]\s+)(i am|i'm)\s+(an?\s+)?/gi,'$1').replace(/(^|[.!?]\s+)i have\s+/gi,'$1').replace(/(^|[.!?]\s+)my\s+/gi,'$1').replace(/\bi\b/g,'I');
+ let parts=x.split(/(?<=[.!?])\s+/).map(tidySentence).filter(Boolean);if(parts.length>3)parts=parts.slice(0,3);
+ x=parts.map(p=>/[.!?]$/.test(p)?p:p+'.').join(' ');if(S.role.trim()){const rr=new RegExp(S.role.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');x=x.replace(rr,m=>m.charAt(0)===m.charAt(0).toUpperCase()?tcap(S.role):tcap(S.role));}return {t:x,note:x!==o?'Tidied your summary: removed "I am" and "my", fixed capital letters and kept it to 3 lines.':'Your summary already looks good.'};}
+function improveJob(i){const j=S.jobs[i];if(!j)return 0;let n=0;const seen=new Set();
+ let pts=j.pts.split('\n').filter(x=>x.trim()).map(x=>{const[y,ch]=strong(x);const z=tidySentence(y);if(ch||z!==x.trim())n++;return z;}).filter(y=>{const k=y.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
+ let added=0;if(pts.length<3){const pool=bulletPool().filter(b=>!seen.has(b.toLowerCase()));while(pts.length<3&&pool.length){pts.push(pool.shift());added++;}}
+ j.pts=pts.join('\n');if(j.t)j.t=tcap(j.t);return {n,added};}
+function improveSkills(){const before=S.skills.slice();let sk=[...new Set(S.skills.map(tcap))];let add=0;if(sk.length<8){const have=new Set(sk.map(x=>x.toLowerCase()));const more=skillPool().filter(x=>!have.has(x.toLowerCase())).slice(0,8-sk.length);add=more.length;sk=[...sk,...more];}
+ S.skills=sk.slice(0,12);S.aSk=false;const fixed=before.filter((x,k)=>sk[k]!==x).length;return {fixed,add};}
+function msg(id,text){const el=$(id);if(!el)return;el.innerHTML=esc(text)+(impUndo?'<button type="button" class="undo">Undo</button>':'');const u=el.querySelector('.undo');if(u)u.onclick=()=>{undoImp();el.textContent='Changes undone.';};}
+$('impSum').addEventListener('click',()=>{impUndo=snap();const r=improveSummaryText(S.summary);if(r.old){S.oldSum=r.old;}S.summary=r.t;S.aSum=false;save();$('summary').value=S.summary;buildSummaries(false);render();msg('impSumMsg',r.note);});
+$('repSum').addEventListener('click',()=>{impUndo=snap();const a=summaries();let k=(S.sumPick>=0?S.sumPick:-1);for(let n=0;n<a.length;n++){k=(k+1)%a.length;if(a[k][1]!==S.summary)break;}S.sumPick=k;S.summary=a[S.sumPick][1];S.aSum=false;save();$('summary').value=S.summary;buildSummaries(false);render();msg('impSumMsg','New version '+(S.sumPick+1)+' of '+a.length+'. Tap Rephrase again for another.');});
+$('impSk').addEventListener('click',()=>{impUndo=snap();const r=improveSkills();save();drawSkills();render();msg('impSkMsg',(r.fixed?'Fixed '+r.fixed+' skill name'+(r.fixed>1?'s':'')+'. ':'')+(r.add?'Added '+r.add+' skills recruiters look for. ':'')+(!r.fixed&&!r.add?'Your skills already look good.':'Tap any skill to remove it.'));});
+$('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-imp]');if(!b)return;const i=+b.dataset.imp;impUndo=snap();const r=improveJob(i);save();drawJobs();render();msg('impJ'+i,(r.n?'Rewrote '+r.n+' point'+(r.n>1?'s':'')+' with strong action words. ':'')+(r.added?'Added '+r.added+' suggested point'+(r.added>1?'s':'')+'. ':'')+(!r.n&&!r.added?'Your points already look strong. ':'')+'Replace any [number] with your real number.');});
+$('impAll').addEventListener('click',()=>{impUndo=snap();const L=[];const s1=improveSummaryText(S.summary);if(s1.old)S.oldSum=s1.old;if(s1.t!==S.summary){S.summary=s1.t;S.aSum=false;L.push(s1.note.replace('Your original is saved above.','Your original is saved in the Summary step.'));}
+ let pn=0,pa=0;S.jobs.forEach((j,i)=>{if(!j.t&&!j.pts.trim())return;const r=improveJob(i);pn+=r.n;pa+=r.added;});if(pn)L.push('Rewrote '+pn+' job point'+(pn>1?'s':'')+' to start with strong action words');if(pa)L.push('Added '+pa+' suggested point'+(pa>1?'s':'')+' so every job has at least 3');
+ const k=improveSkills();if(k.fixed)L.push('Fixed '+k.fixed+' skill name'+(k.fixed>1?'s':''));if(k.add)L.push('Added '+k.add+' skills recruiters look for');
+ const DG={bhm:'BHM',bba:'BBA',mba:'MBA',bca:'BCA',mca:'MCA',bcom:'B.Com','b.com':'B.Com',mcom:'M.Com','m.com':'M.Com',bsc:'B.Sc','b.sc':'B.Sc',msc:'M.Sc','m.sc':'M.Sc',btech:'B.Tech','b.tech':'B.Tech',mtech:'M.Tech','m.tech':'M.Tech',ba:'BA',ma:'MA',phd:'PhD',bed:'B.Ed','b.ed':'B.Ed',llb:'LLB',mbbs:'MBBS',bds:'BDS',bpharm:'B.Pharm',dhm:'DHM',iti:'ITI'};S.edus.forEach(d=>{if(d.d){const k=d.d.trim().toLowerCase().replace(/\s+/g,'');d.d=DG[k]||d.d.trim().split(/\s+/).map(w=>DG[w.toLowerCase()]||tcap(w)).join(' ');}if(d.s)d.s=tcap(d.s);});S.langs=S.langs.map(tcap);
+ save();refreshAll();
+ $('impAllOut').innerHTML=L.length?'<ul>'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="impmsg" style="margin-top:8px">Please check each step and edit anything you like. <button type="button" class="undo" id="undoAll">Undo all</button></div>':'<div class="impmsg">Your CV already looks strong. Nothing to change.</div>';
+ const u=$('undoAll');if(u)u.onclick=()=>{undoImp();$('impAllOut').innerHTML='<div class="impmsg">All changes undone.</div>';};});
 /* ATS check: reads the real PDF text like a job portal does */
 const PHOTO_TPL=['modern','executive','midnight','slate','luxe'];
 function atsNorm(x){return (x||'').toLowerCase().replace(/[^a-z0-9@.+]+/g,' ').replace(/\s+/g,' ').trim()}
