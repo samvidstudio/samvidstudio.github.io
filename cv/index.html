@@ -625,7 +625,7 @@ function photoUi(){$('adjPhoto').hidden=!S.photoO;$('noPhoto').hidden=!S.photo;}
 
 /* Summaries */
 function yrsText(){const y=+S.yrs;if(y===0)return '';if(y<1)return 'under 1 year';if(y===10)return '10+ years';if(y===15)return '15+ years';return y+(y===1?' year':' years');}
-const CAP={opera:'Opera',pms:'PMS',crm:'CRM',gst:'GST',tds:'TDS',emr:'EMR',bls:'BLS',sql:'SQL',api:'API',apis:'APIs',rest:'REST',aws:'AWS',html:'HTML',css:'CSS',react:'React',python:'Python',javascript:'JavaScript',typescript:'TypeScript',java:'Java',git:'Git',tally:'Tally',prime:'Prime',excel:'Excel',ms:'MS',google:'Google',workspace:'Workspace',mis:'MIS',it:'IT',qa:'QA',agile:'Agile','f&b':'F&B',icu:'ICU',english:'English',hindi:'Hindi',indian:'Indian',continental:'Continental',haccp:'HACCP',fssai:'FSSAI',cbse:'CBSE',lms:'LMS',hrms:'HRMS',pf:'PF',esi:'ESI',erp:'ERP',sap:'SAP',kyc:'KYC',pos:'POS',lis:'LIS',jira:'Jira',selenium:'Selenium',postman:'Postman',jest:'Jest',docker:'Docker',windows:'Windows',office:'Office',powerpoint:'PowerPoint',figma:'Figma',ayurvedic:'Ayurvedic',linkedin:'LinkedIn',lan:'LAN',wpm:'WPM',pandas:'pandas',power:'Power',bi:'BI','node.js':'Node.js',ui:'UI',ux:'UX'};
+const CAP={vip:'VIP',vips:'VIPs',opera:'Opera',pms:'PMS',crm:'CRM',gst:'GST',tds:'TDS',emr:'EMR',bls:'BLS',sql:'SQL',api:'API',apis:'APIs',rest:'REST',aws:'AWS',html:'HTML',css:'CSS',react:'React',python:'Python',javascript:'JavaScript',typescript:'TypeScript',java:'Java',git:'Git',tally:'Tally',excel:'Excel',ms:'MS',google:'Google',mis:'MIS',it:'IT',qa:'QA',agile:'Agile','f&b':'F&B',icu:'ICU',english:'English',hindi:'Hindi',indian:'Indian',continental:'Continental',haccp:'HACCP',fssai:'FSSAI',cbse:'CBSE',lms:'LMS',hrms:'HRMS',pf:'PF',esi:'ESI',erp:'ERP',sap:'SAP',kyc:'KYC',pos:'POS',lis:'LIS',jira:'Jira',selenium:'Selenium',postman:'Postman',jest:'Jest',docker:'Docker',windows:'Windows',powerpoint:'PowerPoint',figma:'Figma',ayurvedic:'Ayurvedic',linkedin:'LinkedIn',lan:'LAN',wpm:'WPM',pandas:'pandas',bi:'BI','node.js':'Node.js',ui:'UI',ux:'UX'};
 function sk(i){const pl=skillPool().map(y=>y.toLowerCase());const s=S.skills.length?[...S.skills.filter(x=>pl.includes(x.toLowerCase())),...S.skills.filter(x=>!pl.includes(x.toLowerCase()))]:skillPool();return (s[i]||s[0]||'').toLowerCase().replace(/[a-z&.]+/g,w=>CAP[w]||w);}
 function summaries(){const r=R(),role=S.role.trim()||(r?r.n:'professional'),area=D.area[S.ind],t=D.traits[S.ind],y=yrsText(),Rl=role.charAt(0).toUpperCase()+role.slice(1);
 if(S.yrs==='0')return[
@@ -727,7 +727,7 @@ const head=rows.slice(0,hEnd),body=rows.slice(hEnd),L=[],Rt=[],HL=[],HR=[];
 head.forEach(r=>r.segs.forEach(sg=>(sg.x<gx?HL:HR).push(sg.t)));
 body.forEach(r=>{const l=r.segs.filter(sg=>sg.x<gx).map(x=>x.t),rr=r.segs.filter(sg=>sg.x>=gx).map(x=>x.t);if(l.length)L.push(l.join(' '));if(rr.length)Rt.push(rr.join(' '));});
 return [...HL,...HR,...L,...Rt].join('\n')+'\n';}
-const GER={handling:'Handled',managing:'Managed',maintaining:'Maintained',coordinating:'Coordinated',preparing:'Prepared',supporting:'Supported',assisting:'Assisted',ensuring:'Ensured',achieving:'Achieved',training:'Trained',leading:'Led',developing:'Developed',creating:'Created',organising:'Organised',organizing:'Organised',monitoring:'Monitored',processing:'Processed',conducting:'Conducted',generating:'Generated',building:'Built',selling:'Sold',serving:'Served',attending:'Attended',checking:'Checked',updating:'Updated',resolving:'Resolved',planning:'Planned',tracking:'Tracked',collecting:'Collected',dealing:'Dealt',supervising:'Supervised',reporting:'Reported',delivering:'Delivered',designing:'Designed',implementing:'Implemented',analysing:'Analysed',analyzing:'Analysed',welcoming:'Welcomed',greeting:'Greeted',booking:'Booked',teaching:'Taught',guiding:'Guided',providing:'Provided',arranging:'Arranged',performing:'Performed',operating:'Operated',reviewing:'Reviewed',negotiating:'Negotiated',scheduling:'Scheduled',recording:'Recorded',meeting:'Met',answering:'Answered',taking:'Took',working:'Worked',helping:'Helped',calling:'Called',following:'Followed',making:'Made',giving:'Gave',using:'Used',explaining:'Explained',informing:'Informed',receiving:'Received',sending:'Sent',keeping:'Kept',solving:'Solved',cleaning:'Cleaned',cooking:'Cooked',driving:'Drove',packing:'Packed',billing:'Billed',counting:'Counted',visiting:'Visited',promoting:'Promoted',marketing:'Marketed',writing:'Wrote',testing:'Tested',coding:'Coded',installing:'Installed',repairing:'Repaired',inspecting:'Inspected',instructing:'Instructed',motivating:'Motivated',mentoring:'Mentored',interacting:'Interacted',communicating:'Communicated',establishing:'Established',improving:'Improved',increasing:'Increased',reducing:'Reduced'};
+const GER={doing:'Managed',welcoming:'Welcomed',greeting:'Greeted',taking:'Took',giving:'Gave',helping:'Helped',handling:'Handled',managing:'Managed',maintaining:'Maintained',coordinating:'Coordinated',preparing:'Prepared',supporting:'Supported',assisting:'Assisted',ensuring:'Ensured',achieving:'Achieved',training:'Trained',leading:'Led',developing:'Developed',creating:'Created',organising:'Organised',organizing:'Organised',monitoring:'Monitored',processing:'Processed',conducting:'Conducted',generating:'Generated',building:'Built',selling:'Sold',serving:'Served',attending:'Attended',checking:'Checked',updating:'Updated',resolving:'Resolved',planning:'Planned',tracking:'Tracked',collecting:'Collected',dealing:'Dealt',supervising:'Supervised',reporting:'Reported',delivering:'Delivered',designing:'Designed',implementing:'Implemented',analysing:'Analysed',analyzing:'Analysed',welcoming:'Welcomed',greeting:'Greeted',booking:'Booked',teaching:'Taught',guiding:'Guided',providing:'Provided',arranging:'Arranged',performing:'Performed',operating:'Operated',reviewing:'Reviewed',negotiating:'Negotiated',scheduling:'Scheduled',recording:'Recorded',meeting:'Met',answering:'Answered',taking:'Took',working:'Worked',helping:'Helped',calling:'Called',following:'Followed',making:'Made',giving:'Gave',using:'Used',explaining:'Explained',informing:'Informed',receiving:'Received',sending:'Sent',keeping:'Kept',solving:'Solved',cleaning:'Cleaned',cooking:'Cooked',driving:'Drove',packing:'Packed',billing:'Billed',counting:'Counted',visiting:'Visited',promoting:'Promoted',marketing:'Marketed',writing:'Wrote',testing:'Tested',coding:'Coded',installing:'Installed',repairing:'Repaired',inspecting:'Inspected',instructing:'Instructed',motivating:'Motivated',mentoring:'Mentored',interacting:'Interacted',communicating:'Communicated',establishing:'Established',improving:'Improved',increasing:'Increased',reducing:'Reduced'};
 function strong(p){let x=String(p).trim().replace(/\s+/g,' '),ch=false;const o=x;
 x=x.replace(/^(i\s+(was|am)\s+|was\s+|am\s+)/i,'');
 x=x.replace(/^(duties|job duties|key duties|roles?( and responsibilities)?)\s*(include[ds]?|were|are)?\s*:?\s*/i,'');
@@ -868,7 +868,7 @@ if(k==='extra')mn+='<div>'+v.map(esc).join('<br>')+'</div>';
 if(k==='decl')mn+='<div>'+esc(v[0])+'</div><div style="margin-top:10px;white-space:pre">'+esc(v[1])+'</div>';});
 p.className='paper side t-'+S.tpl;p.innerHTML='<aside class="sb">'+sb+'</aside><div class="mn">'+mn+'</div><div class="wm"><img src="../logo.png" alt="">Made with Samvid  ·  samvidstudio.com</div>';}
 
-function docSide(){const m=model(),ac=S.acc,K=sideKeys(m),sec=Object.assign({contact:m.contact},m.sec),sp=CMP?0.84:spf(m),fz=CMP?9.4:(sp>1.2?10.6:10),gp=x=>x*sp,W=190,MW=595-W-26-30;
+function docSide(){const m=model(),ac=S.acc,K=sideKeys(m),sec=Object.assign({contact:m.contact},m.sec),sp=CMP?0.84:Math.min(2.4,spf(m)*SPX),fz=CMP?9.4:(sp>1.2?10.6:10),gp=x=>x*sp,W=190,MW=595-W-26-30;
 const sbHead=t=>{const a=[{text:S.tpl==='slate'?t:t.toUpperCase(),bold:S.tpl!=='slate',fontSize:S.tpl==='slate'?13:10,color:'#ffffff',margin:[0,14,0,S.tpl==='midnight'?3:5]}];
 if(S.tpl==='midnight')a.push({canvas:[{type:'line',x1:0,y1:0,x2:W-44,y2:0,lineWidth:.6,lineColor:'#ffffff'}],margin:[0,0,0,6]});return a;};
 const sbItems=[{image:picData(),width:108,alignment:'center',margin:[0,0,0,6]}];
@@ -894,7 +894,7 @@ const light='#8A96A8';
 return{pageSize:'A4',pageMargins:[0,34,0,44],
 background:(pg,size)=>({canvas:[{type:'rect',x:0,y:0,w:W,h:size.height,color:ac}].concat(S.tpl==='slate'?[{type:'rect',x:0,y:0,w:9,h:size.height,color:light}]:[])}),
 content:[{columns:[{width:W,stack:sbItems,margin:[S.tpl==='slate'?30:24,0,20,0]},{width:'*',stack:mi,margin:[26,4,30,0]}],columnGap:0}],
-defaultStyle:{font:'Roboto',lineHeight:1.25*(1+(sp-1)*0.55),color:'#1d1d1f'},
+defaultStyle:{font:'Roboto',lineHeight:Math.min(1.5,Math.max(1.12,1.25*(1+(sp-1)*0.55))),color:'#1d1d1f'},
 info:{title:(m.name+' CV'),author:m.name,creator:'Samvid Smart CV maker, samvidstudio.com'},
 footer:()=>wmark(W)};}
 
@@ -964,13 +964,21 @@ function score(){const c=checks(),n=c.filter(x=>x[0]).length,p=Math.round(n/c.le
 function drawChecks(){$('checks').innerHTML=checks().map(([ok,t])=>'<div class="ck '+(ok?'ok':'no')+'"><i>'+(ok?'&#10003;':'!')+'</i><span>'+(ok?'':'Missing: ')+esc(t)+'</span></div>').join('');}
 
 /* Exact PDF preview */
-let CMP=false;
+let CMP=false,SPX=1;
 const safeDef=()=>{const d=isSide()?docSide():docDef();d.content=JSON.parse(JSON.stringify(d.content));return d;};
 async function buildDoc(){const make=()=>new Promise(res=>pdfMake.createPdf(safeDef()).getBuffer(res));
-CMP=false;let buf=await make();let doc=await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;
-if(doc.numPages>1){const pg=await doc.getPage(doc.numPages);const H=pg.getViewport({scale:1}).height;const tc=await pg.getTextContent();
-let low=H;tc.items.forEach(it=>{if(!it.str.trim()||/samvid/i.test(it.str)||it.transform[5]<50)return;low=Math.min(low,it.transform[5]);});const fill=(H-low)/H;
-if(fill<0.4){CMP=true;const b2=await make();const d2=await pdfjsLib.getDocument({data:new Uint8Array(b2)}).promise;if(d2.numPages<doc.numPages){buf=b2;doc=d2;}else CMP=false;}}
+const load=b=>pdfjsLib.getDocument({data:new Uint8Array(b)}).promise;
+const fillOf=async(d,n)=>{const pg=await d.getPage(n);const H=pg.getViewport({scale:1}).height;const tc=await pg.getTextContent();
+let low=H;tc.items.forEach(it=>{if(!it.str.trim()||/samvid/i.test(it.str)||it.transform[5]<50)return;low=Math.min(low,it.transform[5]);});return (H-low)/H;};
+CMP=false;SPX=1;let buf=await make();let doc=await load(buf);
+if(doc.numPages>1){const fill=await fillOf(doc,doc.numPages);
+if(fill<0.4){/* Just over one page: find the most generous spacing that still fits on one page */
+let lo=0.55,hi=1,best=null;for(let i=0;i<6;i++){const mid=(lo+hi)/2;SPX=mid;const b2=await make();const d2=await load(b2);
+if(d2.numPages<doc.numPages){best={b2,d2,mid};lo=mid;}else hi=mid;}
+if(best){SPX=best.mid;buf=best.b2;doc=best.d2;}else{SPX=1;CMP=true;const b2=await make();const d2=await load(b2);if(d2.numPages<doc.numPages){buf=b2;doc=d2;}else CMP=false;}}}
+else{/* Short CV: spread it out so the page looks full, never spilling onto a second page */
+let f=await fillOf(doc,1);for(let i=0;i<4&&f<0.9;i++){const prev=SPX;SPX=Math.min(2.2,SPX*(1+(0.93-f)*1.35));if(SPX<=prev+0.005)break;
+const b2=await make();const d2=await load(b2);if(d2.numPages>1){SPX=prev;break;}const f2=await fillOf(d2,1);if(f2>0.965){SPX=prev;break;}buf=b2;doc=d2;f=f2;}}
 return{buf,doc};}
 let pdfT=null,pdfBusy=false,pdfAgain=false;S.pages=S.pages||1;
 async function libs(){{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js');}
@@ -1026,7 +1034,7 @@ fetch('../logo.png').then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new Fi
 function wmark(left){const t={text:'Made with Samvid  ·  samvidstudio.com',fontSize:7,color:'#9a9a9a',width:'auto',margin:[0,1.2,0,0]};
 const mid=logoData?{width:'auto',columns:[{width:12,stack:[{image:logoData,width:9,height:9}]},t],columnGap:0}:{width:'auto',columns:[t]};
 return{columns:[left?{width:left,text:''}:{width:'*',text:''},...(left?[{width:'*',text:''}]:[]),mid,{width:'*',text:''}],columnGap:0,margin:[0,18,0,0]};}
-function docDef(){const m=model(),ac=S.tpl==='classic'?'#1d1d1f':S.acc,c=[],sp=CMP?0.84:spf(m),fz=CMP?9.4:(sp>1.2?10.8:10),gp=x=>x*sp;
+function docDef(){const m=model(),ac=S.tpl==='classic'?'#1d1d1f':S.acc,c=[],sp=CMP?0.84:Math.min(2.4,spf(m)*SPX),fz=CMP?9.4:(sp>1.2?10.8:10),gp=x=>x*sp;
 const H=t=>({stack:[{text:t.toUpperCase(),fontSize:fz+0.3,bold:true,color:ac,margin:[0,gp(13),0,gp(3)]},S.tpl==='modern'?{text:''}:{canvas:[{type:'line',x1:0,y1:0,x2:515,y2:0,lineWidth:S.tpl==='classic'?1:(S.tpl==='luxe'?1.2:.5),lineColor:S.tpl==='classic'?'#1d1d1f':(S.tpl==='luxe'?'#C0773F':'#cccccc')}],margin:[0,0,0,5]}]});
 const contact=m.contact.join('  |  ');
 if(S.tpl==='classic'){c.push({text:m.name,fontSize:22,bold:true,alignment:'center'});if(m.role)c.push({text:m.role,fontSize:11.5,color:'#444444',alignment:'center',margin:[0,2,0,0]});c.push({text:contact,fontSize:9,color:'#555555',alignment:'center',margin:[0,5,0,4]});}
@@ -1047,7 +1055,7 @@ if(k==='jobs'){const items=[];let curI=null;c.forEach((x,i)=>{if(i===0)return;if
 if(items.length){items[0].stack.unshift(c[0]);items.forEach(x=>main.push(x));}else main.push({stack:c,unbreakable:true});}
 else main.push({stack:c,unbreakable:true});});
 const c2=main;
-return{pageSize:'A4',pageMargins:[40,40,40,46],content:c2,defaultStyle:{font:'Roboto',lineHeight:1.25*(1+(sp-1)*0.55),color:'#1d1d1f'},
+return{pageSize:'A4',pageMargins:[40,40,40,46],content:c2,defaultStyle:{font:'Roboto',lineHeight:Math.min(1.5,Math.max(1.12,1.25*(1+(sp-1)*0.55))),color:'#1d1d1f'},
 info:{title:(m.name+' CV'),author:m.name,creator:'Samvid Smart CV maker, samvidstudio.com'},
 footer:()=>wmark(0)};}
 $('dl').addEventListener('click',async()=>{const b=$('dl');b.disabled=true;b.textContent='Preparing your PDF...';
@@ -1088,7 +1096,8 @@ let impUndo=null;
 const snap=()=>JSON.stringify({summary:S.summary,sumPick:S.sumPick,oldSum:S.oldSum,aSum:S.aSum,jobs:S.jobs,skills:S.skills,aSk:S.aSk,edus:S.edus,langs:S.langs,role:S.role});
 function undoImp(){if(!impUndo)return;Object.assign(S,JSON.parse(impUndo));impUndo=null;save();refreshAll();}
 function refreshAll(){if($('summary'))$('summary').value=S.summary;drawSkills();drawJobs();if(typeof drawEdus==='function')drawEdus();buildSummaries(false);render();if(cur===6){drawChecks();}}
-const capWord=w=>w.replace(/[A-Za-z&]+/g,x=>CAP[x.toLowerCase()]||x);
+const PHR=[[/\bms office\b/gi,'MS Office'],[/\bpower bi\b/gi,'Power BI'],[/\btally prime\b/gi,'Tally Prime'],[/\bgoogle workspace\b/gi,'Google Workspace'],[/\bms word\b/gi,'MS Word'],[/\bms excel\b/gi,'MS Excel']];
+const capWord=w=>{let x=w.replace(/[A-Za-z&]+/g,x=>CAP[x.toLowerCase()]||x);PHR.forEach(([r,t])=>{x=x.replace(r,t)});return x;};
 const tcap=x=>capWord(tc(String(x).trim().replace(/\s+/g,' ')));
 function tidySentence(x){x=x.trim().replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1');if(!x)return x;x=x.charAt(0).toUpperCase()+x.slice(1);return capWord(x);}
 function improveSummaryText(t){const o=t;let x=t.trim().replace(/\s+/g,' ');
@@ -1099,7 +1108,12 @@ function improveSummaryText(t){const o=t;let x=t.trim().replace(/\s+/g,' ');
  x=parts.map(p=>/[.!?]$/.test(p)?p:p+'.').join(' ');if(S.role.trim()){const rr=new RegExp(S.role.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');x=x.replace(rr,m=>m.charAt(0)===m.charAt(0).toUpperCase()?tcap(S.role):tcap(S.role));}return {t:x,note:x!==o?'Tidied your summary: removed "I am" and "my", fixed capital letters and kept it to 3 lines.':'Your summary already looks good.'};}
 function improveJob(i){const j=S.jobs[i];if(!j)return 0;let n=0;const seen=new Set();
  let pts=j.pts.split('\n').filter(x=>x.trim()).map(x=>{const[y,ch]=strong(x);const z=tidySentence(y);if(ch||z!==x.trim())n++;return z;}).filter(y=>{const k=y.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
- let added=0;if(pts.length<3){const pool=bulletPool().filter(b=>!seen.has(b.toLowerCase()));while(pts.length<3&&pool.length){pts.push(pool.shift());added++;}}
+ let added=0;/* Suggested points only for the latest job (they fit the job title you chose), never repeated across jobs, never near copies */
+ if(i===0&&pts.length<3){const used=new Set();S.jobs.forEach((o,k)=>{if(k!==i)o.pts.split('\n').forEach(x=>used.add(x.trim().toLowerCase()));});
+  const words=x=>new Set(x.toLowerCase().replace(/\[[^\]]*\]/g,'').match(/[a-z]{4,}/g)||[]);
+  const near=b=>{const B=words(b);return pts.some(x=>{const A=words(x);let c=0;A.forEach(w=>{if(B.has(w))c++;});return c>=Math.min(3,Math.min(A.size,B.size));});};
+  const pool=bulletPool().filter(b=>!seen.has(b.toLowerCase())&&!used.has(b.toLowerCase()));
+  while(pts.length<3&&pool.length){const b=pool.shift();if(near(b))continue;pts.push(b);added++;}}
  j.pts=pts.join('\n');if(j.t)j.t=tcap(j.t);return {n,added};}
 function improveSkills(){const before=S.skills.slice();let sk=[...new Set(S.skills.map(tcap))];let add=0;if(sk.length<8){const have=new Set(sk.map(x=>x.toLowerCase()));const more=skillPool().filter(x=>!have.has(x.toLowerCase())).slice(0,8-sk.length);add=more.length;sk=[...sk,...more];}
  S.skills=sk.slice(0,12);S.aSk=false;const fixed=before.filter((x,k)=>sk[k]!==x).length;return {fixed,add};}
