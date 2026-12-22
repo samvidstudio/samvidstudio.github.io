@@ -114,6 +114,35 @@ input[type=month]{color-scheme:dark}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.tpl:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
+
+.atsbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:6px 0 18px}
+.atsh{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.atsh b{font-size:17px}.atsh span{font-size:14px;color:var(--dim)}
+.atsres{margin-top:12px}
+.atsst{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-bottom:10px;background:var(--card2)}
+.atsst b{font-size:17px;display:block}.atsst span{font-size:13px;color:var(--dim)}
+.atsst .sc{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 15px Inter,sans-serif;background:var(--lime);color:#111311}
+.atsst.w .sc{background:#F5C451}.atsst.b .sc{background:#F87171}
+.ar{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:9px 10px;border-radius:10px;background:var(--card2);margin-top:6px}
+.ar i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.ar.ok i{background:var(--lime);color:#111311}.ar.w i{background:#F5C451;color:#111311}.ar.b i{background:#F87171;color:#111311}
+.ar b{display:block;font-size:14px}.ar span{color:var(--dim);font-size:13px}
+.ar .fx{margin-top:6px;font:600 13px Inter,sans-serif;color:#111311;background:var(--lime);border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+.atsraw{margin-top:12px}.atsraw summary{cursor:pointer;font-size:14px;color:var(--lime2)}
+.atsraw pre{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0C0E0C;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;margin-top:8px;color:#D6DAD2}
+.atsedu{margin-top:12px}.atsedu summary{cursor:pointer;font-size:14px;color:var(--lime2)}
+.atsedu div{font-size:14px;color:var(--dim);margin-top:8px;display:grid;gap:8px}.atsedu b{color:var(--ink)}
+.atsedu ul{padding-left:18px;display:grid;gap:3px}
+.phnote{font-size:13px;color:var(--dim);background:var(--card2);border-radius:10px;padding:8px 10px;margin-top:6px}
+
+.improw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.impb{display:inline-flex;align-items:center;gap:6px;font:700 14px Inter,sans-serif;color:#111311;background:var(--lime);border:0;border-radius:10px;padding:9px 13px;cursor:pointer}
+.impb.sec{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.impb svg{flex:none}
+.impmsg{font-size:13px;color:var(--lime2);margin:4px 0 8px;min-height:0}
+.impmsg button{background:none;border:0;color:var(--ink);text-decoration:underline;font:600 13px Inter,sans-serif;cursor:pointer;margin-left:6px}
+.allbox{background:linear-gradient(160deg,rgba(163,230,53,.12),var(--card));border:1px solid rgba(163,230,53,.35);border-radius:14px;padding:16px;margin:6px 0 14px}
+.allbox b.t{font-size:17px;display:block}.allbox span.d{font-size:14px;color:var(--dim)}
+.allbox ul{margin:10px 0 0 18px;font-size:14px;display:grid;gap:4px}
 .checks{display:grid;gap:8px;margin:14px 0 20px}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--card)}
 .ck i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
@@ -253,6 +282,66 @@ input[type=month]{color-scheme:dark}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Samvid Smart CV maker", "url": "https://samvidstudio.com/cv/", "description": "Free ATS friendly CV maker. Type your job title or upload your old CV and download a clean PDF in 10 minutes. No signup.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Works in any modern phone or computer browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "creator": {"@type": "Organization", "name": "Samvid", "url": "https://samvidstudio.com/"}}</script>
 <script src="/stats.js" defer></script>
+
+<style id="appfeel">
+@media (min-width:900px) and (max-width:1180px){.top .svtop a{padding:7px 6px!important;font-size:12.5px!important}.top{gap:8px}.score .meter{width:60px}}
+.top .ttl,.score>span{white-space:nowrap}
+@media (min-width:900px) and (max-width:1500px){.top .ttl,.score>span{display:none}.top .svtop{flex-wrap:nowrap!important}.top .svtop a{padding:8px 9px!important;font-size:13.5px!important;white-space:nowrap}}
+main.left textarea{overflow-y:hidden;resize:none;transition:height .15s}
+main.left{overflow-x:clip}
+.tpl .mini em.mp{display:block;flex:0 0 auto;font-style:normal}
+.phex{margin:0;text-align:center;flex:0 0 auto}.phex img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--lime);display:block}.phex figcaption{font-size:11px;color:var(--dim);margin-top:6px}
+/* App feel: v34 */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased}
+.top{padding:10px 16px}
+.stepbar{display:none}
+input,select,textarea{border-radius:12px;background:#191C19;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(163,230,53,.14);background:#1D211D}
+label{font-weight:600}
+.opt,.job,.tpl,.pathc,.atsbox,.allbox{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 24px -18px rgba(0,0,0,.7)}
+.opt{transition:border-color .25s,background .25s,transform .2s var(--ease)}
+.opt:active,.tpl:active,.pathc:active,.chip:active{transform:scale(.98)}
+.opt.on{box-shadow:0 0 0 1px var(--lime) inset,0 12px 28px -18px rgba(163,230,53,.45)}
+.tpl.on{box-shadow:0 12px 28px -16px rgba(163,230,53,.5)}
+.chip{transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
+.btn{transition:transform .15s var(--ease),box-shadow .2s,background .2s}
+.btn.pri{box-shadow:0 8px 22px -12px rgba(163,230,53,.8)}
+.btn:active{transform:scale(.97)}
+.step.on{animation:none}
+.step.fwd{animation:stepFwd .34s var(--ease) both}
+.step.back{animation:stepBack .34s var(--ease) both}
+@keyframes stepFwd{from{opacity:0;transform:translate3d(28px,0,0)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
+.savepill{margin-left:auto;font:600 12px Inter,sans-serif;color:var(--lime2);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
+.savepill.on{opacity:1;transform:none}
+@media (max-width:480px){.savepill{font-size:0;margin-left:auto;margin-right:8px}.savepill::before{content:'Saved';font-size:12px}}
+.prevbtn{display:none}
+@media(max-width:899px){
+ .steps{display:none}
+ .stepbar{display:block;margin:2px 0 18px}
+ .stepbar .sbt{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim);margin-bottom:8px}
+ .stepbar .sbt b{color:var(--ink);font:800 15px 'Plus Jakarta Sans',sans-serif}
+ .stepbar .seg{display:flex;gap:5px}
+ .stepbar .seg button{flex:1;height:6px;border:0;border-radius:9px;background:rgba(255,255,255,.12);padding:0;position:relative;overflow:hidden;cursor:pointer}
+ .stepbar .seg button i{position:absolute;inset:0;background:var(--lime);border-radius:9px;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+ .stepbar .seg button.done i,.stepbar .seg button.on i{transform:scaleX(1)}
+ .stepbar .seg button.on i{background:linear-gradient(90deg,var(--lime),var(--lime2))}
+ .mob-prev{display:none!important}
+ .step.on .nav{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:25;margin:22px -16px 0;padding:14px 16px 12px;background:rgba(17,19,17,.97);box-shadow:0 -22px 22px -8px rgba(17,19,17,.97);border-top:1px solid rgba(255,255,255,.06);gap:8px}
+ .step.on .nav .btn.sec{background:var(--card2)}
+ body:not(.svapp) .step.on .nav{bottom:env(safe-area-inset-bottom)}
+ .step.on .nav .btn{padding:14px 16px}
+ .step.on .nav .btn.pri{flex:1}
+ .step.on .nav>span:empty{display:none}
+ .prevbtn{display:inline-flex;flex:none;width:52px;height:52px;padding:0!important;border-radius:14px;background:var(--card2);border:1px solid var(--line);color:var(--ink);align-items:center;justify-content:center}
+ .right.on{animation:sheetUp .38s var(--ease) both}
+ @keyframes sheetUp{from{transform:translate3d(0,40px,0);opacity:0}to{transform:none;opacity:1}}
+ .score span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.step.fwd,.step.back,.right.on{animation:none}}
+</style>
 </head>
 <body data-tab="cv">
 <header class="top">
@@ -266,7 +355,7 @@ input[type=month]{color-scheme:dark}
 <input id="cvf" type="file" accept=".json,application/json,.samvidcv" hidden>
 <div class="app">
 <main class="left">
-<nav class="steps" id="steps" aria-label="Steps"></nav>
+<div class="stepbar" id="stepbar"></div><nav class="steps" id="steps" aria-label="Steps"></nav>
 
 <!-- 0 Start -->
 <section class="step" data-s="0">
@@ -306,7 +395,7 @@ input[type=month]{color-scheme:dark}
 </div>
 <h2 style="margin-top:8px">Your skills</h2>
 <p class="lead" style="margin-bottom:6px">Picked for your job. Tap to add or remove. 5 to 8 is best.</p>
-<div class="chips" id="skillChips"></div>
+<div class="chips" id="skillChips"></div><div class="improw"><button type="button" class="impb sec" id="impSk"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg>Auto improve skills</button></div><div class="impmsg" id="impSkMsg"></div>
 <div class="f"><label for="skAdd">Add your own skill</label><input id="skAdd" placeholder="Type and press Enter"></div>
 <div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Next: summary</button></div>
 </section>
@@ -318,7 +407,7 @@ input[type=month]{color-scheme:dark}
 <div class="typing" id="typing"><span class="dots"><i></i><i></i><i></i></span>Writing options from your details</div>
 <div class="opts" id="sumOpts"></div>
 <div class="hint" id="origSum" style="display:none;flex-direction:column;gap:8px"><span><b>Your original:</b> <span id="origTxt"></span></span><button type="button" class="btn sec" id="useOrig" style="align-self:flex-start;padding:9px 14px;font-size:14px">Use my original</button></div>
-<div class="f"><label for="summary">Your summary</label><textarea id="summary" data-k="summary" rows="5"></textarea></div>
+<div class="f"><label for="summary">Your summary</label><textarea id="summary" data-k="summary" rows="5"></textarea></div><div class="improw"><button type="button" class="impb" id="impSum"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg>Auto improve</button><button type="button" class="impb sec" id="repSum">Rephrase</button></div><div class="impmsg" id="impSumMsg"></div>
 <div class="hint"><b>Tip</b><span>Recruiters read a summary in about 6 seconds. Keep it to 2 or 3 lines, and mention your strongest skill first.</span></div>
 <div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Add experience</button></div>
 </section>
@@ -360,7 +449,7 @@ input[type=month]{color-scheme:dark}
 </div>
 <label class="chk" style="margin:4px 0 14px;font-size:15px;color:var(--ink)"><input type="checkbox" id="decl"> Add a declaration at the end <small style="color:var(--dim)">(common in Indian CVs)</small></label>
 <div class="hint"><b>Tip</b><span>Date of birth, marital status and religion are not needed on a modern CV. Leave them out unless the employer asks.</span></div>
-<div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Check and download</button></div>
+<div class="nav"><button class="btn sec" data-prev>Back</button><button class="btn pri" data-next>Final check</button></div>
 </section>
 
 <!-- 6 Finish -->
@@ -369,15 +458,23 @@ input[type=month]{color-scheme:dark}
 <p class="lead">Your words stay the same. Only the design changes.</p>
 <div class="tpls" id="tpls"></div>
 <div class="swatches" id="swatches"><span>Colour</span></div>
-<div class="f" id="photoF" style="margin-top:10px"><label for="photo">Photo <small>(optional, for Modern and Designer looks)</small></label><input id="photo" type="file" accept="image/*"><div class="phrow"><button type="button" class="x" id="adjPhoto" hidden>Adjust photo</button><button type="button" class="x" id="noPhoto">Remove photo</button></div><details class="phtip"><summary>Which photo should I use?</summary><div class="phg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E8EDF3" stroke="#a3e635" stroke-width="4"/><circle cx="60" cy="50" r="20" fill="#8A97A8"/><path d="M22 106c6-22 22-32 38-32s32 10 38 32" fill="#8A97A8"/></svg><ul><li><b>Face and shoulders</b>, looking at the camera, face in the middle.</li><li><b>Plain light background</b>, like a white or light grey wall.</li><li><b>Daylight on your face</b>. Stand facing a window, no shadows.</li><li><b>Neat clothes</b>, a recent photo, a natural smile.</li><li class="no"><b>Avoid</b> selfies from below, sunglasses, caps, filters, group photos and blurry or dark photos.</li></ul></div></details></div>
+<div class="f" id="photoF" style="margin-top:10px"><label for="photo">Photo <small>(optional, for Modern and Designer looks)</small></label><p class="phnote"><b>Good to know:</b> ATS software ignores photos, and employers in many countries (for example the US, UK and Canada) prefer a CV without one. In India a photo is still common, so we keep photo looks. For job portals and online applications, a look without a photo is safest.</p><input id="photo" type="file" accept="image/*"><div class="phrow"><button type="button" class="x" id="adjPhoto" hidden>Adjust photo</button><button type="button" class="x" id="noPhoto">Remove photo</button></div><details class="phtip"><summary>Which photo should I use?</summary><div class="phg"><figure class="phex"><img src="example-photo.jpg" alt="Example of a good CV photo: face and shoulders, plain light background" width="120" height="120" loading="lazy"><figcaption>Example photo</figcaption></figure><ul><li><b>Face and shoulders</b>, looking at the camera, face in the middle.</li><li><b>Plain light background</b>, like a white or light grey wall.</li><li><b>Daylight on your face</b>. Stand facing a window, no shadows.</li><li><b>Neat clothes</b>, a recent photo, a natural smile.</li><li class="no"><b>Avoid</b> selfies from below, sunglasses, caps, filters, group photos and blurry or dark photos.</li></ul></div></details></div>
 <div class="hint"><b>Tip</b><span>Applying online? Classic and Modern are both ATS friendly, which means job portals can read every word.</span></div>
+<div class="allbox" id="allBox"><b class="t">Improve my whole CV</b><span class="d">One tap. We tidy your summary, rewrite weak points with strong action words, fix capital letters and fill missing skills. You check and edit anything.</span><div class="improw"><button type="button" class="impb" id="impAll"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg>Improve my whole CV</button></div><div id="impAllOut"></div></div><div class="atsbox" id="atsBox"><div class="atsh"><b>ATS check</b><span>Test your CV the way job portals read it. Takes a few seconds.</span></div>
+<button type="button" class="btn sec" id="atsRun" style="width:100%">Run ATS check</button><div class="atsres" id="atsOut"></div>
+<details class="atsedu"><summary>What is an ATS friendly CV?</summary><div>
+<p>Most companies and job portals use an <b>ATS (Applicant Tracking System)</b>. It reads your CV as plain text, picks out your name, contact details, jobs, dates and skills, and matches them with the job. If it cannot read your CV correctly, a recruiter may never see it.</p>
+<p><b>An ATS friendly CV has:</b></p>
+<ul><li>Real text, not a picture or scan</li><li>One clear reading order, top to bottom</li><li>Standard headings: Summary, Experience, Education, Skills</li><li>Name, email and phone in the main text</li><li>Dates for every job</li><li>The skills and words used in the job post</li><li>1 or 2 pages, saved as PDF</li></ul>
+<p><b>About photos:</b> ATS ignores photos, and many employers abroad prefer no photo. In India photos are still common, so we offer photo looks too. Use a look without a photo for job portals.</p>
+<p><a href="ats-friendly-cv/" style="color:var(--lime)">Read the full ATS checklist</a></p></div></details></div>
 <h2 style="margin-top:10px">Final check</h2>
 <div class="checks" id="checks"></div>
 <button class="btn pri big-dl" id="dl">Download my CV (PDF)</button>
 <div class="bkrow"><button type="button" class="btn sec" id="bkSave">Save CV file (backup)</button><button type="button" class="btn sec" id="bkOpen">Open a CV file</button></div>
 <button class="btn sec" id="clBtn" type="button" style="width:100%;margin-top:10px">Write a cover letter for a job <span class="pchip">PRO</span></button>
 <p class="note" id="dlNote">A real text PDF that job portals can read. A small "Made with Samvid" line appears at the bottom.</p>
-<div class="nav"><button class="btn sec" data-prev>Back</button><span></span></div>
+<div class="nav"><button class="btn sec" data-prev>Back</button><button type="button" class="btn pri" id="dl2">Download PDF</button></div>
 </section>
 <p class="clr"><button type="button" id="clearAll">Clear my details from this device</button><span>Using a shared or cyber cafe computer? Tap this when you finish.</span></p>
 <p style="text-align:center;font-size:13px;margin:18px 0"><a href="ats-friendly-cv/" style="color:#A3E635">What is an ATS friendly CV? A simple checklist</a></p>
@@ -456,11 +553,12 @@ stepsEl.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)
 document.addEventListener('click',e=>{if(e.target.closest('[data-next]'))go(cur+1);if(e.target.closest('[data-prev]'))go(cur-1);});
 
 /* Templates */
-function mini(k){if(SIDE[k])return miniSide(k);if(k==='luxe'){const c=S.tpl==='luxe'?S.acc:'#1E2D4F';return '<div class="mini" style="padding:0"><div style="background:'+c+';height:26%;border-bottom:3px solid #C0773F;display:flex;align-items:center;gap:6px;padding:0 8px"><span style="width:20px;height:20px;border-radius:50%;background:#ddd;border:2px solid #C0773F"></span><i style="width:50%;height:5px;background:#fff"></i></div><div style="padding:8px;display:flex;flex-direction:column;gap:5px"><i style="width:45%;background:'+c+'"></i><i style="height:1.5px;background:#C0773F"></i><i></i><i style="width:80%"></i><i style="width:45%;background:'+c+'"></i><i style="height:1.5px;background:#C0773F"></i><i style="width:70%"></i></div></div>';}const c={classic:'#1d1d1f',modern:S.acc,fresher:S.acc}[k];
+const miniPic=()=>S.photoC||S.photo||'example-photo.jpg';
+function mini(k){if(SIDE[k])return miniSide(k);if(k==='luxe'){const c=S.tpl==='luxe'?S.acc:'#1E2D4F';return '<div class="mini" style="padding:0"><div style="background:'+c+';height:26%;border-bottom:3px solid #C0773F;display:flex;align-items:center;gap:6px;padding:0 8px"><em class="mp" style="width:22px;height:22px;border-radius:50%;background:#ddd url('+miniPic()+') center/cover;border:2px solid #C0773F"></em><i style="width:50%;height:5px;background:#fff"></i></div><div style="padding:8px;display:flex;flex-direction:column;gap:5px"><i style="width:45%;background:'+c+'"></i><i style="height:1.5px;background:#C0773F"></i><i></i><i style="width:80%"></i><i style="width:45%;background:'+c+'"></i><i style="height:1.5px;background:#C0773F"></i><i style="width:70%"></i></div></div>';}const c={classic:'#1d1d1f',modern:S.acc,fresher:S.acc}[k];
 if(k==='fresher')return '<div class="mini" style="padding:0"><div style="background:'+c+';height:22%"></div><div style="padding:8px;display:flex;flex-direction:column;gap:5px"><i style="width:60%;background:'+c+'"></i><i></i><i style="width:80%"></i><i style="width:50%;background:'+c+'"></i><i></i><i style="width:70%"></i></div></div>';
 if(k==='modern')return '<div class="mini"><div style="display:flex;gap:6px;align-items:center;border-bottom:2px solid '+c+';padding-bottom:6px"><span style="width:18px;height:18px;border-radius:50%;background:#ddd"></span><i style="width:55%;height:6px;background:'+c+'"></i></div><i style="width:40%;background:'+c+'"></i><i></i><i style="width:85%"></i><i style="width:40%;background:'+c+'"></i><i></i><i style="width:75%"></i></div>';
 return '<div class="mini"><i style="width:60%;height:6px;margin:0 auto;background:#333"></i><i style="width:80%;margin:0 auto"></i><i style="background:#333;height:2px;margin-top:6px"></i><i></i><i style="width:85%"></i><i style="background:#333;height:2px;margin-top:6px"></i><i></i><i style="width:70%"></i></div>';}
-function miniSide(k){const c=S.tpl===k?S.acc:SIDE[k];return '<div class="mini" style="padding:0;flex-direction:row;gap:0"><div style="width:36%;background:'+c+';padding:8px 6px;display:flex;flex-direction:column;gap:5px;align-items:center'+(k==='slate'?';border-left:4px solid #8A96A8':'')+'"><span style="width:22px;height:22px;border-radius:50%;background:#ddd;border:2px solid #fff"></span><i style="width:80%;background:rgba(255,255,255,.6)"></i><i style="width:70%;background:rgba(255,255,255,.4)"></i><i style="width:80%;background:rgba(255,255,255,.4)"></i></div><div style="flex:1;padding:8px;display:flex;flex-direction:column;gap:5px"><i style="width:80%;height:6px;background:'+(k==='executive'?c:'#222')+'"></i><i style="width:50%"></i><i style="width:40%;background:'+(k==='midnight'?'#C9A86A':'#999')+'"></i><i></i><i style="width:85%"></i><i></i></div></div>';}
+function miniSide(k){const c=S.tpl===k?S.acc:SIDE[k];return '<div class="mini" style="padding:0;flex-direction:row;gap:0"><div style="width:36%;background:'+c+';padding:8px 6px;display:flex;flex-direction:column;gap:5px;align-items:center'+(k==='slate'?';border-left:4px solid #8A96A8':'')+'"><em class="mp" style="width:30px;height:30px;border-radius:50%;background:#ddd url('+miniPic()+') center/cover;border:2px solid #fff"></em><i style="width:80%;background:rgba(255,255,255,.6)"></i><i style="width:70%;background:rgba(255,255,255,.4)"></i><i style="width:80%;background:rgba(255,255,255,.4)"></i></div><div style="flex:1;padding:8px;display:flex;flex-direction:column;gap:5px"><i style="width:80%;height:6px;background:'+(k==='executive'?c:'#222')+'"></i><i style="width:50%"></i><i style="width:40%;background:'+(k==='midnight'?'#C9A86A':'#999')+'"></i><i></i><i style="width:85%"></i><i></i></div></div>';}
 function drawTpls(){$('tpls').innerHTML=TPL.map(([k,n,d,t])=>'<button type="button" class="tpl'+(S.tpl===k?' on':'')+'" data-t="'+k+'">'+mini(k)+'<b>'+n+'</b><span>'+d+'</span><div class="tag">'+t+'</div></button>').join('');
 $('swatches').innerHTML='<span>Colour</span>'+ACC.map(c=>'<button type="button" class="sw'+(S.acc===c?' on':'')+'" style="background:'+c+'" data-c="'+c+'" aria-label="Colour '+c+'"></button>').join('');
 $('swatches').style.display=S.tpl==='classic'?'none':'flex';document.querySelectorAll('#tpls .tpl').forEach((b,i)=>{if(i===3)b.insertAdjacentHTML('beforebegin','<div style="grid-column:1/-1;font-size:13px;font-weight:700;color:var(--lime2);margin-top:6px">Designer, with photo. Best for sharing directly with an employer</div>');if(i===0)b.insertAdjacentHTML('beforebegin','<div style="grid-column:1/-1;font-size:13px;font-weight:700;color:var(--lime2)">ATS friendly. Best for job portals</div>');});$('photoF').style.display=(S.tpl==='modern'||S.tpl==='luxe'||isSide())?'flex':'none';}
@@ -555,7 +653,7 @@ $('jobs').innerHTML=S.jobs.map((j,i)=>'<div class="job" data-j="'+i+'"><div clas
 '<div class="f"><label>From</label><input type="month" data-jf="from" value="'+esc(j.from)+'"></div>'+
 '<div class="f"><label>To</label>'+(j.now?'<input value="Present" disabled>':'<input type="month" data-jf="to" value="'+esc(j.to)+'">')+'<label class="chk"><input type="checkbox" data-jf="now"'+(j.now?' checked':'')+'> I work here now</label></div>'+
 '<div class="f full"><label>What you did <small>(one point per line)</small></label><textarea data-jf="pts" rows="'+Math.max(4,j.pts.split('\n').length*2)+'" placeholder="Tap a suggestion below">'+esc(j.pts)+'</textarea></div></div>'+
-'<label>More points for '+esc(i===0&&R()?R().n:(j.t||'this role'))+'</label><div class="sugg">'+(i===0?pool:poolFor(j.t)).map(p=>'<button type="button" data-add="'+esc(p)+'"'+(j.pts.includes(p)?' class="used"':'')+'>'+esc(p)+'</button>').join('')+'</div></div>').join('');}
+'<div class="improw"><button type="button" class="impb" data-imp="'+i+'"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z\"/></svg>Auto improve points</button></div><div class="impmsg" id="impJ'+i+'"></div>'+'<label>More points for '+esc(i===0&&R()?R().n:(j.t||'this role'))+'</label><div class="sugg">'+(i===0?pool:poolFor(j.t)).map(p=>'<button type="button" data-add="'+esc(p)+'"'+(j.pts.includes(p)?' class="used"':'')+'>'+esc(p)+'</button>').join('')+'</div></div>').join('');}
 function poolFor(t){const r=matchRole(t);if(S.yrs==='0')return D.fresherBullets;return mix(r,r?r.ind:S.ind);}
 $('jobs').addEventListener('input',e=>{const f=e.target.dataset.jf;if(!f||f==='now')return;const i=+e.target.closest('.job').dataset.j,j=S.jobs[i];j[f]=e.target.value;if(i===0)S.aJob=false;if(i===0&&f==='c')S.comp=j.c;save();render();});
 $('jobs').addEventListener('change',e=>{const f=e.target.dataset.jf;if(f==='now'){const j=S.jobs[+e.target.closest('.job').dataset.j];j.now=e.target.checked;save();drawJobs();render();}if(f==='t')drawJobs();});
@@ -959,6 +1057,98 @@ pdfMake.createPdf(safeDef()).download(fn);setTimeout(()=>$('thanks').classList.a
 b.disabled=false;b.textContent='Download my CV (PDF)';}
 catch(e){b.disabled=false;b.textContent='Could not create the PDF. Check your internet and tap again.';}});
 $('closeTh').addEventListener('click',()=>$('thanks').classList.remove('on'));
+
+
+/* App feel: smooth steps, sticky bar, saved pill, light haptics, faster typing */
+(function(){
+ const hap=()=>{try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
+ const sb=$('stepbar');
+ function drawBar(){sb.innerHTML='<div class="sbt"><b>'+esc(STEPS[cur])+'</b><span>Step '+(cur+1)+' of '+STEPS.length+'</span></div><div class="seg">'+STEPS.map((n,i)=>'<button type="button" aria-label="'+esc(n)+'" data-go="'+i+'" class="'+(i===cur?'on':i<cur?'done':'')+'"><i></i></button>').join('')+'</div>';}
+ sb.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){hap();go(+b.dataset.go);}});
+ const grow=t=>{if(!t.offsetParent)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,520)+'px';};const growAll=()=>document.querySelectorAll('main.left .step.on textarea').forEach(grow);
+ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('main.left textarea'))grow(e.target);});document.querySelector('main.left').addEventListener('click',()=>setTimeout(growAll,60));setTimeout(growAll,300);
+ let last=cur;const stepEls=[...document.querySelectorAll('.step')];
+ new MutationObserver(()=>{if(cur===last)return;const from=last;last=cur;const st=document.querySelector('.step.on');if(st){st.classList.remove('fwd','back');void st.offsetWidth;st.classList.add(cur>from?'fwd':'back');}drawBar();hap();growAll();}).observe(document.querySelector('main.left'),{subtree:true,attributes:true,attributeFilter:['class']});
+ drawBar();
+ // preview button inside every sticky bar
+ const eye='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ document.querySelectorAll('.step .nav').forEach(n=>{const b=document.createElement('button');b.type='button';b.className='btn prevbtn';b.setAttribute('aria-label','See my CV');b.innerHTML=eye;b.addEventListener('click',()=>{hap();$('openPrev').click();});n.insertBefore(b,n.querySelector('.btn.pri')||null);});
+ // saved pill
+ const top=document.querySelector('.top'),pill=document.createElement('span');pill.className='savepill';pill.textContent='Saved on your phone';top.insertBefore(pill,top.querySelector('.score'));let pt=0;
+ document.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(()=>{pill.classList.add('on');setTimeout(()=>pill.classList.remove('on'),1400)},500)});
+ // faster typing: draw the hidden preview only when needed
+ const _render=render;let rq=0,dirty=false;
+ render=function(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const hidden=innerWidth<900&&!$('right').classList.contains('on')&&cur!==6;if(hidden){dirty=true;try{score()}catch(e){}return;}dirty=false;_render();});};
+ $('openPrev').addEventListener('click',()=>{if(dirty){dirty=false;_render();}},true);
+ document.addEventListener('click',e=>{if(e.target.closest('.impb,.btn.pri,.opt,.tpl,.chip'))hap();});
+})();
+document.getElementById('dl2').addEventListener('click',()=>document.getElementById('dl').click());
+/* Auto improve and rephrase */
+let impUndo=null;
+const snap=()=>JSON.stringify({summary:S.summary,sumPick:S.sumPick,oldSum:S.oldSum,aSum:S.aSum,jobs:S.jobs,skills:S.skills,aSk:S.aSk,edus:S.edus,langs:S.langs,role:S.role});
+function undoImp(){if(!impUndo)return;Object.assign(S,JSON.parse(impUndo));impUndo=null;save();refreshAll();}
+function refreshAll(){if($('summary'))$('summary').value=S.summary;drawSkills();drawJobs();if(typeof drawEdus==='function')drawEdus();buildSummaries(false);render();if(cur===6){drawChecks();}}
+const capWord=w=>w.replace(/[A-Za-z&]+/g,x=>CAP[x.toLowerCase()]||x);
+const tcap=x=>capWord(tc(String(x).trim().replace(/\s+/g,' ')));
+function tidySentence(x){x=x.trim().replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1');if(!x)return x;x=x.charAt(0).toUpperCase()+x.slice(1);return capWord(x);}
+function improveSummaryText(t){const o=t;let x=t.trim().replace(/\s+/g,' ');
+ const OBJ=/^(to |seeking|looking for|i am looking|i want|i wish|intend|a challenging|aspiring)|objective|challenging (environment|position|career|job)|growth of the (organi[sz]ation|company)|utili[sz]e my/i;
+ if(!x||x.length<60||OBJ.test(x))return {t:summaries()[0][1],note:x?'Replaced the objective with a professional summary. Your original is saved above.':'Wrote a professional summary for you.',old:x};
+ x=x.replace(/(^|[.!?]\s+)(i am|i'm)\s+(an?\s+)?/gi,'$1').replace(/(^|[.!?]\s+)i have\s+/gi,'$1').replace(/(^|[.!?]\s+)my\s+/gi,'$1').replace(/\bi\b/g,'I');
+ let parts=x.split(/(?<=[.!?])\s+/).map(tidySentence).filter(Boolean);if(parts.length>3)parts=parts.slice(0,3);
+ x=parts.map(p=>/[.!?]$/.test(p)?p:p+'.').join(' ');if(S.role.trim()){const rr=new RegExp(S.role.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');x=x.replace(rr,m=>m.charAt(0)===m.charAt(0).toUpperCase()?tcap(S.role):tcap(S.role));}return {t:x,note:x!==o?'Tidied your summary: removed "I am" and "my", fixed capital letters and kept it to 3 lines.':'Your summary already looks good.'};}
+function improveJob(i){const j=S.jobs[i];if(!j)return 0;let n=0;const seen=new Set();
+ let pts=j.pts.split('\n').filter(x=>x.trim()).map(x=>{const[y,ch]=strong(x);const z=tidySentence(y);if(ch||z!==x.trim())n++;return z;}).filter(y=>{const k=y.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
+ let added=0;if(pts.length<3){const pool=bulletPool().filter(b=>!seen.has(b.toLowerCase()));while(pts.length<3&&pool.length){pts.push(pool.shift());added++;}}
+ j.pts=pts.join('\n');if(j.t)j.t=tcap(j.t);return {n,added};}
+function improveSkills(){const before=S.skills.slice();let sk=[...new Set(S.skills.map(tcap))];let add=0;if(sk.length<8){const have=new Set(sk.map(x=>x.toLowerCase()));const more=skillPool().filter(x=>!have.has(x.toLowerCase())).slice(0,8-sk.length);add=more.length;sk=[...sk,...more];}
+ S.skills=sk.slice(0,12);S.aSk=false;const fixed=before.filter((x,k)=>sk[k]!==x).length;return {fixed,add};}
+function msg(id,text){const el=$(id);if(!el)return;el.innerHTML=esc(text)+(impUndo?'<button type="button" class="undo">Undo</button>':'');const u=el.querySelector('.undo');if(u)u.onclick=()=>{undoImp();el.textContent='Changes undone.';};}
+$('impSum').addEventListener('click',()=>{impUndo=snap();const r=improveSummaryText(S.summary);if(r.old){S.oldSum=r.old;}S.summary=r.t;S.aSum=false;save();$('summary').value=S.summary;buildSummaries(false);render();msg('impSumMsg',r.note);});
+$('repSum').addEventListener('click',()=>{impUndo=snap();const a=summaries();let k=(S.sumPick>=0?S.sumPick:-1);for(let n=0;n<a.length;n++){k=(k+1)%a.length;if(a[k][1]!==S.summary)break;}S.sumPick=k;S.summary=a[S.sumPick][1];S.aSum=false;save();$('summary').value=S.summary;buildSummaries(false);render();msg('impSumMsg','New version '+(S.sumPick+1)+' of '+a.length+'. Tap Rephrase again for another.');});
+$('impSk').addEventListener('click',()=>{impUndo=snap();const r=improveSkills();save();drawSkills();render();msg('impSkMsg',(r.fixed?'Fixed '+r.fixed+' skill name'+(r.fixed>1?'s':'')+'. ':'')+(r.add?'Added '+r.add+' skills recruiters look for. ':'')+(!r.fixed&&!r.add?'Your skills already look good.':'Tap any skill to remove it.'));});
+$('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-imp]');if(!b)return;const i=+b.dataset.imp;impUndo=snap();const r=improveJob(i);save();drawJobs();render();msg('impJ'+i,(r.n?'Rewrote '+r.n+' point'+(r.n>1?'s':'')+' with strong action words. ':'')+(r.added?'Added '+r.added+' suggested point'+(r.added>1?'s':'')+'. ':'')+(!r.n&&!r.added?'Your points already look strong. ':'')+'Replace any [number] with your real number.');});
+$('impAll').addEventListener('click',()=>{impUndo=snap();const L=[];const s1=improveSummaryText(S.summary);if(s1.old)S.oldSum=s1.old;if(s1.t!==S.summary){S.summary=s1.t;S.aSum=false;L.push(s1.note.replace('Your original is saved above.','Your original is saved in the Summary step.'));}
+ let pn=0,pa=0;S.jobs.forEach((j,i)=>{if(!j.t&&!j.pts.trim())return;const r=improveJob(i);pn+=r.n;pa+=r.added;});if(pn)L.push('Rewrote '+pn+' job point'+(pn>1?'s':'')+' to start with strong action words');if(pa)L.push('Added '+pa+' suggested point'+(pa>1?'s':'')+' so every job has at least 3');
+ const k=improveSkills();if(k.fixed)L.push('Fixed '+k.fixed+' skill name'+(k.fixed>1?'s':''));if(k.add)L.push('Added '+k.add+' skills recruiters look for');
+ const DG={bhm:'BHM',bba:'BBA',mba:'MBA',bca:'BCA',mca:'MCA',bcom:'B.Com','b.com':'B.Com',mcom:'M.Com','m.com':'M.Com',bsc:'B.Sc','b.sc':'B.Sc',msc:'M.Sc','m.sc':'M.Sc',btech:'B.Tech','b.tech':'B.Tech',mtech:'M.Tech','m.tech':'M.Tech',ba:'BA',ma:'MA',phd:'PhD',bed:'B.Ed','b.ed':'B.Ed',llb:'LLB',mbbs:'MBBS',bds:'BDS',bpharm:'B.Pharm',dhm:'DHM',iti:'ITI'};S.edus.forEach(d=>{if(d.d){const k=d.d.trim().toLowerCase().replace(/\s+/g,'');d.d=DG[k]||d.d.trim().split(/\s+/).map(w=>DG[w.toLowerCase()]||tcap(w)).join(' ');}if(d.s)d.s=tcap(d.s);});S.langs=S.langs.map(tcap);
+ save();refreshAll();
+ $('impAllOut').innerHTML=L.length?'<ul>'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="impmsg" style="margin-top:8px">Please check each step and edit anything you like. <button type="button" class="undo" id="undoAll">Undo all</button></div>':'<div class="impmsg">Your CV already looks strong. Nothing to change.</div>';
+ const u=$('undoAll');if(u)u.onclick=()=>{undoImp();$('impAllOut').innerHTML='<div class="impmsg">All changes undone.</div>';};});
+/* ATS check: reads the real PDF text like a job portal does */
+const PHOTO_TPL=['modern','executive','midnight','slate','luxe'];
+function atsNorm(x){return (x||'').toLowerCase().replace(/[^a-z0-9@.+]+/g,' ').replace(/\s+/g,' ').trim()}
+async function atsCheck(){const out=$('atsOut'),btn=$('atsRun');btn.disabled=true;btn.textContent='Checking your CV...';out.innerHTML='';
+ try{await libs();const {doc}=await buildDoc();let raw='';
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();tc.items.forEach(it=>{raw+=it.str+(it.hasEOL?'\n':' ')});raw+='\n';}
+  const T=atsNorm(raw),R=[];const add=(st,t,d,fix)=>R.push([st,t,d,fix]);
+  add(T.length>150?'ok':'b','Real text, not a picture',T.length>150?'Job portals can read and copy every word.':'Almost no text could be read. Add your details first.');
+  const nm=atsNorm(S.name);add(nm&&T.includes(nm)?'ok':'b','Name found',nm?(T.includes(nm)?'Your name is read correctly.':'Your name could not be read clearly.'):'Add your full name.');
+  const em=atsNorm(S.email);add(em&&T.includes(em)?'ok':'b','Email found',em?(T.includes(em)?'Your email is read correctly.':'Your email could not be read. Check it for spaces.'):'Add your email address.');
+  const ph=(S.phone||'').replace(/\D/g,'').slice(-10),Td=raw.replace(/\D/g,'');add(ph.length>=10&&Td.includes(ph)?'ok':'b','Phone number found',ph.length>=10?(Td.includes(ph)?'Your phone number is read correctly.':'Your phone number could not be read.'):'Add a 10 digit phone number.');
+  const hasJobs=S.jobs.some(j=>j.t);const need=[['summary','Summary or Profile',/summary|profile|objective/],['skills','Skills',/skill/],['education','Education',/education|qualification/]];if(hasJobs)need.push(['experience','Experience',/experience|employment|work history/]);
+  const miss=need.filter(n=>!n[2].test(T)).map(n=>n[1]);add(miss.length?'w':'ok','Standard section headings',miss.length?'Missing: '+miss.join(', ')+'.':'Summary, Experience, Education and Skills are all found.');
+  let order=true;let last=-1;S.jobs.filter(j=>j.t&&j.pts.trim()).forEach(j=>{const ti=T.indexOf(atsNorm(j.t),last+1);const fp=atsNorm(j.pts.split('\n').find(x=>x.trim())||'').split(' ').slice(0,4).join(' ');const pi=fp?T.indexOf(fp,Math.max(ti,0)):ti;if(ti<0||pi<0||ti<last)order=false;last=Math.max(ti,0)});
+  const sw=atsNorm(S.summary).split(' ');if(sw.length>=12){const f5=sw.slice(0,5).join(' '),l5=sw.slice(-5).join(' ');const si=T.indexOf(f5),ei=T.indexOf(l5,Math.max(si,0));if(si<0||ei<0||ei-si>atsNorm(S.summary).length*1.25)order=false;}
+  add(order?'ok':'w','Clear reading order',order?'Each job is read with its own points, in the right order.':'Some parts are read in a mixed order, usually because of a side panel. Classic or Modern reads best on job portals.',order?null:['Switch to Classic','classic']);
+  add(isSide()?'w':'ok','Layout',isSide()?'Two column look. Most job portals read it well, but some older ATS software mixes the side panel with the main text. For online applications, Classic or Modern is safest.':'Single column. Every ATS reads it in the same order.',isSide()?['Switch to Classic','classic']:null);
+  const words=(S.summary+' '+S.jobs.map(j=>j.pts).join(' ')).split(/\s+/).map(atsNorm).filter(w=>w.length>3);const found=words.filter(w=>T.includes(w)).length;const pc=words.length?Math.round(found/words.length*100):100;
+  add(pc>=95?'ok':'w','Every word readable',pc+'% of your summary and job points are read correctly.');
+  const nd=S.jobs.filter(j=>j.t&&!(j.from&&(j.to||j.now))).length;add(nd?'w':'ok','Dates for every job',nd?nd+' job'+(nd>1?'s have':' has')+' no start or end date.':'Every job has dates.');
+  const sk=S.skills.filter(x=>T.includes(atsNorm(x))).length;add(sk>=5?'ok':'w','Skills found',sk+' skills are read. Aim for 5 to 10 skills from the job post.');
+  add(doc.numPages<=2?'ok':'w','Length',doc.numPages+(doc.numPages>1?' pages':' page')+(doc.numPages<=2?', just right.':'. Recruiters prefer 1 or 2 pages.'));
+  const photoOn=!!S.photo&&PHOTO_TPL.includes(S.tpl);add(photoOn?'w':'ok',photoOn?'Photo added':'No photo',photoOn?'ATS ignores photos, and many employers abroad prefer none. Fine for email, walk-in and jobs in India that ask for a photo. For job portals, remove it.':'Best for job portals and jobs abroad.',photoOn?['Remove photo','nophoto']:null);
+  const nOk=R.filter(r=>r[0]==='ok').length,nB=R.filter(r=>r[0]==='b').length,nW=R.length-nOk-nB,sc=Math.round(nOk/R.length*100);
+  const cls=nB?'b':(nW?'w':''),head=nB?'Fix these before you apply online':(nW?'Good. A few tips to make it even safer':'ATS ready. Job portals can read your CV');
+  out.innerHTML='<div class="atsst '+cls+'"><div class="sc">'+sc+'%</div><div><b>'+head+'</b><span>'+nOk+' of '+R.length+' global ATS checks passed on your real PDF.</span></div></div>'+
+   R.map(([st,t,d,fx])=>'<div class="ar '+st+'"><i>'+(st==='ok'?'&#10003;':'!')+'</i><div><b>'+esc(t)+'</b><span>'+esc(d)+'</span>'+(fx?'<br><button type="button" class="fx" data-fx="'+fx[1]+'">'+esc(fx[0])+'</button>':'')+'</div></div>').join('')+
+   '<details class="atsraw"><summary>See exactly what a job portal reads</summary><pre>'+esc(raw.trim().slice(0,2500))+'</pre></details>';
+ }catch(e){out.innerHTML='<div class="ar b"><i>!</i><div><b>Could not run the check</b><span>Check your internet and tap again.</span></div></div>';}
+ btn.disabled=false;btn.textContent='Run ATS check again';}
+$('atsRun').addEventListener('click',atsCheck);
+$('atsOut').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const f=b.dataset.fx;
+ if(f==='classic'){S.tpl='classic';}if(f==='nophoto'){$('noPhoto').click();setTimeout(atsCheck,300);return;}save();drawTpls();render();atsCheck();});
+
 $('share').addEventListener('click',async e=>{e.preventDefault();const u='https://samvidstudio.com/cv/';try{if(navigator.share){await navigator.share({title:'Free Smart CV maker',text:'Make a professional CV free in 10 minutes:',url:u});return;}await navigator.clipboard.writeText(u);$('shareT').textContent='Link copied';}catch(err){$('shareT').textContent=u;}});
 
 /* Mobile preview */
