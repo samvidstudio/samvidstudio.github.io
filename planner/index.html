@@ -151,6 +151,12 @@ function table(){const P=sp().pts,T={};S.teams.forEach(x=>T[x]={t:x,p:0,w:0,d:0,
   if(m.w==='draw'){A.d++;B.d++;A.pts+=P[1];B.pts+=P[1];}else{const W=T[m.w],L=m.w===m.a?B:A;W.w++;L.l++;W.pts+=P[0];L.pts+=P[2];}});
  return Object.values(T).sort((a,b)=>b.pts-a.pts||b.w-a.w||a.t.localeCompare(b.t));}
 
+/* League winner: points, then wins. Two teams level: the winner of their own match. Still level: the organiser decides after a tie breaker. */
+function lgTop(){const all=lgRounds().flat();if(!all.length||!all.every(m=>m.w))return{c:'',tie:[]};const t=table(),tie=t.filter(x=>x.pts===t[0].pts&&x.w===t[0].w).map(x=>x.t);
+ if(tie.length===1)return{c:tie[0],tie:[]};
+ if(tie.length===2){const m=all.find(m=>tie.includes(m.a)&&tie.includes(m.b));if(m&&m.w!=='draw')return{c:m.w,tie:[],h2h:true};}
+ return tie.includes(S.tb)?{c:S.tb,tie,tb:true}:{c:'',tie};}
+function ranked(){const t=table(),c=lgTop().c;return c?[t.find(x=>x.t===c)].concat(t.filter(x=>x.t!==c)):t;}
 function steps(n){return'<div class="steps">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';}
 function bar(html){$('#barIn').innerHTML=html;}
 
@@ -162,7 +168,7 @@ function render(){
   '<div class="card"><label class="l">Format</label><div class="two">'+
   '<button class="opt" data-fm="ko" aria-pressed="'+(S.format==='ko')+'"><b>Knockout</b><span>Lose once and you are out. Quick.</span></button>'+
   '<button class="opt" data-fm="lg" aria-pressed="'+(S.format==='lg')+'"><b>League</b><span>Everyone plays everyone. Points table.</span></button></div></div>'+
-  '<div class="card"><label class="l" for="nm">Tournament name</label><input type="text" id="nm" placeholder="'+esc(sp().n)+' Cup 2026" value="'+esc(S.name)+'">'+
+  '<div class="card"><label class="l" for="nm">Tournament name</label><input type="text" id="nm" placeholder="'+esc(sp().n)+' Cup '+new Date().getFullYear()+'" value="'+esc(S.name)+'">'+
   '<div class="row2" style="margin-top:12px"><div><label class="l" for="dt">Date</label><input type="date" id="dt" value="'+esc(S.date)+'"></div><div><label class="l" for="vn">Venue</label><input type="text" id="vn" placeholder="Optional" value="'+esc(S.venue)+'"></div></div></div>'+
   '<div class="card"><label class="l" for="ru">Rules</label><textarea id="ru" style="min-height:110px" placeholder="Add your rules">'+esc(S.rules)+'</textarea><p class="hint">Filled in for '+esc(sp().n)+'. Change anything you like.</p></div>'+foot();
   a.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{rd();const old=S.sport;S.sport=b.dataset.sp;if(!S.rules.trim()||S.rules===SPORTS[old].rules)S.rules=sp().rules;save();render();});
@@ -182,7 +188,7 @@ function render(){
   $('#nx').onclick=async()=>{const l=parseTeams(S.teamsText);if(l.length<2){$('#er').textContent='Add at least 2 names.';return;}if(l.length>64){$('#er').textContent='Up to 64 names, please.';return;}
    if(Object.keys(S.res).length&&!await svConfirm('Make new fixtures?','Results entered so far will be cleared.','Make new',true))return;
    if(S.random)for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}
-   S.teams=l;S.res={};S.round=0;S.step=3;save();render();};
+   S.teams=l;S.res={};S.tb='';S.round=0;S.step=3;save();render();};
  }
  else renderFixtures();
 }
@@ -202,13 +208,14 @@ function matchCard(m,ko,no){
 function renderFixtures(){
  const a=$('#app'),ko=S.format==='ko',rs=ko?koRounds():lgRounds();
  if(S.round>=rs.length)S.round=rs.length-1;
- let champ='';
+ let champ='',top={tie:[]};
  if(ko){const f=rs[rs.length-1][0];if(f.w)champ=f.w;}
- else{const all=rs.flat();if(all.length&&all.every(m=>m.w)){champ=table()[0].t;}}
+ else top=lgTop(),champ=top.c;
  const done=rs.flat().filter(m=>m.w&&!m.bye).length,total=rs.flat().filter(m=>!m.bye&&!(m.a===null&&m.b===null)).length;
  a.innerHTML=steps(3)+'<div class="eyebrow">'+esc(sp().n)+' · '+(ko?'Knockout':'League')+' · '+S.teams.length+' entries</div><h1>'+esc(title())+'</h1><p class="lead">'+done+' of '+total+' matches played'+(S.date?' · '+esc(fmtDate(S.date)):'')+(S.venue?' · '+esc(S.venue):'')+'</p>'+
- (champ?'<div class="champ"><small>'+(ko?'CHAMPION':'LEAGUE WINNER')+'</small><b>'+esc(champ)+'</b></div>':'')+
- (!ko?'<div class="card" style="padding:8px 10px"><table><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th>'+(sp().draw?'<th>D</th>':'')+'<th>L</th><th>Pts</th></tr></thead><tbody>'+table().map((r,i)=>'<tr class="'+(i===0&&r.p?'top':'')+'"><td>'+(i+1)+'</td><td>'+esc(r.t)+'</td><td>'+r.p+'</td><td>'+r.w+'</td>'+(sp().draw?'<td>'+r.d+'</td>':'')+'<td>'+r.l+'</td><td><b>'+r.pts+'</b></td></tr>').join('')+'</tbody></table></div>':'')+
+ (champ?'<div class="champ"><small>'+(ko?'CHAMPION':'LEAGUE WINNER')+'</small><b>'+esc(champ)+'</b>'+(top.h2h?'<small>Level on points. Won their own match.</small>':top.tb?'<small>Level on points. Won the tie breaker.</small>':'')+'</div>':'')+
+ (top.tie.length?'<div class="card"><label class="l">'+(champ?'Tie breaker winner':'Tied at the top')+'</label><p class="hint" style="margin:0 0 10px">'+esc(top.tie.join(', '))+' are level on points and wins. Play a tie breaker, then tap the winner.</p><div class="chips">'+top.tie.map(t=>'<button class="chip" data-tb="'+esc(t)+'" aria-pressed="'+(champ===t)+'">'+esc(t)+'</button>').join('')+'</div></div>':'')+
+ (!ko?'<div class="card" style="padding:8px 10px"><table><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th>'+(sp().draw?'<th>D</th>':'')+'<th>L</th><th>Pts</th></tr></thead><tbody>'+ranked().map((r,i)=>'<tr class="'+(i===0&&r.p?'top':'')+'"><td>'+(i+1)+'</td><td>'+esc(r.t)+'</td><td>'+r.p+'</td><td>'+r.w+'</td>'+(sp().draw?'<td>'+r.d+'</td>':'')+'<td>'+r.l+'</td><td><b>'+r.pts+'</b></td></tr>').join('')+'</tbody></table></div>':'')+
  '<div class="tabs" role="tablist">'+rs.map((r,i)=>'<button class="tab" role="tab" data-r="'+i+'" aria-selected="'+(i===S.round)+'">'+(ko?roundName(i,rs.length):'Round '+(i+1))+'</button>').join('')+'</div>'+
  rs[S.round].filter(m=>!(ko&&m.a===null&&m.b===null)).map((m,i)=>matchCard(m,ko,i+1)).join('')+(!ko&&S.teams.length%2?(()=>{const inR=new Set(rs[S.round].flatMap(m=>[m.a,m.b]));const rest=S.teams.find(t=>!inR.has(t));return rest?'<p class="hint">'+esc(rest)+' rests this round.</p>':'';})():'')+
  '<div class="acts"><button class="act" id="pdf"><i>PDF</i><div><b>Download PDF</b><span>Fixtures and results, ready to print or send</span></div></button>'+
@@ -219,6 +226,7 @@ function renderFixtures(){
  a.querySelectorAll('.tm[data-id]').forEach(el=>el.onclick=e=>{if(e.target.tagName==='INPUT'||el.hasAttribute('disabled'))return;svTap();const id=el.dataset.id,t=el.dataset.t,r=S.res[id]||(S.res[id]={});r.w=r.w===t?null:t;save();
   if(ko&&r.w){const cur=koRounds()[S.round];if(cur.every(m=>m.w)&&S.round<koRounds().length-1){S.round++;toast('Round complete. Next round ready.');}}
   renderFixtures();});
+ a.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{svTap();S.tb=S.tb===b.dataset.tb?'':b.dataset.tb;save();renderFixtures();});
  a.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>{const r=S.res[b.dataset.draw]||(S.res[b.dataset.draw]={});r.w=r.w==='draw'?null:'draw';save();renderFixtures();});
  a.querySelectorAll('.sc').forEach(i=>{i.onclick=e=>e.stopPropagation();i.oninput=()=>{const r=S.res[i.dataset.sid]||(S.res[i.dataset.sid]={});r['s'+i.dataset.side]=i.value;save();};});
  $('#pdf').onclick=makePdf;$('#wa').onclick=shareWa;$('#cert').onclick=()=>certs(champ);
@@ -228,7 +236,7 @@ function renderFixtures(){
 }
 
 /* Pro: winner certificates */
-function runnerUp(){const ko=S.format==='ko';if(ko){const r=koRounds(),f=r[r.length-1][0];if(!f.w)return'';return f.w===f.a?f.b:f.a;}const t=table();return t[1]?t[1].t:'';}
+function runnerUp(){const ko=S.format==='ko';if(ko){const r=koRounds(),f=r[r.length-1][0];if(!f.w)return'';return f.w===f.a?f.b:f.a;}const t=ranked();return t[1]?t[1].t:'';}
 async function certs(champ){
  if(!(window.svPro&&svPro.has('fix'))){const s=await svConfirm('Winner certificates are part of Pro','Champion, runner-up and participation certificates for every team, with your logo and name. Fixture Maker Pro starts at ₹99 for a month.','See Pro plans');if(s)location.href='../pricing/'+(/index\.html$/.test(location.pathname)?'index.html':'')+'#pro';return;}
  if(!champ){toast('Mark the final result first. Certificates are ready once the winner is decided.');return;}
@@ -262,7 +270,7 @@ function lines(){const ko=S.format==='ko',rs=ko?koRounds():lgRounds(),out=[];
  return out;}
 function shareWa(){const ko=S.format==='ko';let t='*'+title()+'*\n'+sp().n+', '+(ko?'Knockout':'League')+(S.date?', '+fmtDate(S.date):'')+(S.venue?', '+S.venue:'')+'\n';
  lines().forEach(r=>{t+='\n*'+r.h+'*\n';r.ms.forEach(m=>{t+=m.t+(m.w?'  >> '+m.w:'')+'\n';});});
- if(!ko){t+='\n*Points table*\n';table().forEach((r,i)=>{t+=(i+1)+'. '+r.t+'  '+r.pts+' pts\n';});}
+ if(!ko){t+='\n*Points table*\n';ranked().forEach((r,i)=>{t+=(i+1)+'. '+r.t+'  '+r.pts+' pts\n';});}
  t+='\nMade free with Samvid Fixture Maker\nsamvidstudio.com/planner';
  if(navigator.share){navigator.share({text:t}).catch(()=>{});}else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
 function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
@@ -272,10 +280,10 @@ async function makePdf(){toast('Making your PDF...');
  body.push({text:title(),fontSize:22,bold:true,color:G});
  body.push({text:[sp().n,ko?'Knockout':'League',S.teams.length+' entries',S.date?fmtDate(S.date):'',S.venue].filter(Boolean).join('  |  '),color:'#555',margin:[0,4,0,10]});
  if(S.rules.trim())body.push({text:'Rules',bold:true,margin:[0,4,0,2]},{text:S.rules.trim(),color:'#333',fontSize:10,margin:[0,0,0,10]});
- let champ='';if(ko){const r=koRounds();champ=r[r.length-1][0].w||'';}else if(lgRounds().flat().every(m=>m.w))champ=table()[0].t;
+ let champ='';if(ko){const r=koRounds();champ=r[r.length-1][0].w||'';}else champ=lgTop().c;
  if(champ)body.push({table:{widths:['*'],body:[[{text:[{text:(ko?'CHAMPION':'LEAGUE WINNER')+'\n',fontSize:9,bold:true,color:L},{text:champ,fontSize:18,bold:true,color:G}],alignment:'center',margin:[0,8,0,8],fillColor:'#ECFCCB'}]]},layout:'noBorders',margin:[0,0,0,12]});
  if(!ko){const d=sp().draw;body.push({text:'Points table',bold:true,fontSize:13,margin:[0,4,0,6]});
-  body.push({table:{headerRows:1,widths:[20,'*',28,28].concat(d?[28]:[]).concat([28,36]),body:[['#','Team','P','W'].concat(d?['D']:[]).concat(['L','Pts']).map(x=>({text:x,bold:true,fillColor:'#F1F2EE'}))].concat(table().map((r,i)=>[i+1,r.t,r.p,r.w].concat(d?[r.d]:[]).concat([r.l,{text:String(r.pts),bold:true}])))},layout:'lightHorizontalLines',margin:[0,0,0,12]});}
+  body.push({table:{headerRows:1,widths:[20,'*',28,28].concat(d?[28]:[]).concat([28,36]),body:[['#','Team','P','W'].concat(d?['D']:[]).concat(['L','Pts']).map(x=>({text:x,bold:true,fillColor:'#F1F2EE'}))].concat(ranked().map((r,i)=>[i+1,r.t,r.p,r.w].concat(d?[r.d]:[]).concat([r.l,{text:String(r.pts),bold:true}])))},layout:'lightHorizontalLines',margin:[0,0,0,12]});}
  lines().forEach(r=>{body.push({text:r.h,bold:true,fontSize:13,margin:[0,8,0,4],color:G});
   body.push({table:{widths:['*',130],body:r.ms.map(m=>[{text:m.t,margin:[0,3,0,3]},{text:m.w,color:L,bold:true,alignment:'right',margin:[0,3,0,3]}])},layout:'lightHorizontalLines'});});
  const doc={pageSize:'A4',pageMargins:[40,40,40,50],defaultStyle:{fontSize:11},content:body,
