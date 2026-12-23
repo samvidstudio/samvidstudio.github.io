@@ -703,7 +703,7 @@ else if(name.endsWith('.docx')){if(!window.mammoth)await loadJs('https://cdnjs.c
 else{upMsg('Please upload a PDF or a Word (.docx) file. Old .doc files: open in Word and save as .docx first.',true);return;}
 if(text.replace(/\s/g,'').length<80){upMsg('We could not read text in this file. It may be a scanned image. Please start fresh below, it only takes a few minutes.',true);return;}
 const found=parseCV(text);
-upMsg('Done. We found '+found.join(', ')+', and improved '+S.imp.filter(x=>!/^Tip/.test(x)).length+' things.');
+const nI=S.imp.filter(x=>!/^Tip/.test(x)).length;upMsg('Done. We found '+found.join(', ')+(nI?', and improved '+nI+(nI===1?' thing':' things'):'')+'.');
 setTimeout(()=>go(1),900);}
 catch(err){upMsg('Sorry, we could not read this file. Please try another file or start fresh below.',true);}});
 
@@ -768,7 +768,7 @@ const all=lines.join('\n'),found=[];
 const em=all.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);if(em){S.email=em[0];}
 const ph=all.match(/(\+?91[\s-]?)?[6-9]\d{2}[\s-]?\d{2}[\s-]?\d{5}|(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/);if(ph)S.phone=ph[0].trim();
 const li=all.match(/(https?:\/\/)?(www\.)?linkedin\.com\/in\/[\w%-]+\/?/i);if(li)S.link=li[0].replace(/^https?:\/\/(www\.)?/i,'');
-const HEAD=[['summary',/^(professional |career |personal |profile )?(summary|profile|objective|career objective|about me)\b/i],['exp',/^(work |professional |employment |job )?(experience|history|employment)\b|^internships?\b/i],['edu',/^(educational |academic )?(education|qualifications?|academics?)\b/i],['skills',/^(key |technical |core |professional )?(skills|competencies|expertise|strengths)\b/i],['certs',/^(certifications?|courses|trainings?|licenses)\b/i],['langs',/^languages?( known)?\b/i],['ach',/^(achievements|awards|accomplishments)\b/i],['skip',/^(personal (details|information|profile|projects)|other details|declaration|hobbies|interests|references|projects|extra.?curricular|activities)\b/i]];
+const HEAD=[['summary',/^(professional |career |personal |profile )?(summary|profile|objective|career objective|about me)\b/i],['exp',/^(work |professional |employment |job )?(experience|history|employment)\b|^internships?\b/i],['edu',/^(educational |academic )?(education|qualifications?|academics?)\b/i],['strn',/^(key |core |personal )?strengths\b/i],['skills',/^(key |technical |core |professional )?(skills|competencies|expertise)\b/i],['certs',/^(certifications?|courses|trainings?|licenses)\b/i],['langs',/^languages?( known)?\b/i],['ach',/^(achievements|awards|accomplishments)\b/i],['skip',/^(personal (details|information|profile|projects)|other details|declaration|hobbies|interests|references|projects|extra.?curricular|activities)\b/i]];
 const sec={head:[]};let k='head';
 lines.forEach(l=>{const t=(l.includes(':')&&l.indexOf(':')<30?l.slice(0,l.indexOf(':')):l).replace(/[:\-–—]+$/,'').trim();const h=t.length<=40&&!/[.@]/.test(t)?HEAD.find(([,re])=>re.test(t)):null;if(h){k=h[0];sec[k]=sec[k]||[];const rest=l.replace(/^[^:]*:/,'').trim();if(l.includes(':')&&rest)sec[k].push(rest);return;}(sec[k]=sec[k]||[]).push(l);});
 const bad=/(resume|curriculum|vitae|cv\b|@|\d{4})/i;
@@ -785,6 +785,7 @@ const clean=l=>l.replace(/^[\s•▪●◦■□➢►✓\-*o·&]+(?=\s)|^[•�
 const split=a=>{const t=(a||[]).join('\n');const out=[];let buf='',dep=0;for(const ch of t){if(ch==='('){dep++;}if(ch===')'){dep=Math.max(0,dep-1);}if(!dep&&/[,•|;·▪●\n]/.test(ch)){out.push(buf);buf='';}else buf+=ch;}out.push(buf);
 return [...new Set(out.flatMap(x=>x.split(/\s{2,}/)).map(x=>clean(x).replace(/\.$/,'').trim()).filter(x=>x.length>1&&x.length<=45&&!/^[(\[]/.test(x)))];};
 if(sec.skills){const s=split(sec.skills).slice(0,15);if(s.length){S.skills=s;S.aSk=false;found.push(s.length+' skills');}}
+let gotStr=false;if(sec.strn){const s=split(sec.strn).slice(0,8);if(s.length){S.strengths=s;gotStr=true;found.push(s.length+(s.length>1?' strengths':' strength'));}}
 if(sec.langs){const ls=split(sec.langs).map(x=>x.replace(/\(.*\)/,'').trim()).filter(x=>x.length<20);if(ls.length)S.langs=ls;}
 if(sec.certs){const c=(sec.certs).map(clean).filter(Boolean);if(c.length)S.certs=c.join('\n');}
 if(sec.ach){const a=sec.ach.filter(l=>/^[A-Z0-9]/.test(l.trim())&&l.length<60&&!/[.!?]$/.test(l.trim())&&l.split(' ').length>=2).map(clean);if(a.length)S.certs=[S.certs||'',...a].filter(Boolean).join('\n');}
@@ -801,8 +802,12 @@ const TOK='(?:'+MON+"\\s*[,'’]?\\s*\\d{2,4}|\\d{1,2}[/.-]\\d{4}|(?:19|20)\\d{2
 const RANGE=new RegExp('('+TOK+')\\s*(?:-|–|—|to|till|until)\\s*(present|current|till date|now|date|'+TOK+')','i');
 const toYM=s=>{if(!s)return '';s=s.toLowerCase();if(/present|current|now|date/.test(s))return 'now';let m=s.match(new RegExp(MONC+"\\s*[,'’]?\\s*(\\d{2,4})"));if(m){const mi=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[1].slice(0,3));let y=m[2];if(y.length===2)y='20'+y;return y+'-'+String(mi+1).padStart(2,'0');}
 m=s.match(/(\d{1,2})[/.-](\d{4})/);if(m)return m[2]+'-'+m[1].padStart(2,'0');m=s.match(/(19|20)\d{2}/);return m?m[0]+'-01':'';};
+/* a job line that ends with only "Present" (no start date) is still a job heading */
+const ROLEW=/\b(executive|manager|trainee|intern|assistant|officer|associate|supervisor|engineer|teacher|nurse|chef|cook|driver|accountant|developer|designer|analyst|consultant|coordinator|specialist|lead|head|director|representative|agent|receptionist|technician|operator|clerk|administrator|captain|steward|cashier)\b/i;
+const isRole=x=>ROLEW.test(x)||!!matchRole(x);
 const exp=sec.exp||[];const jobs=[];let cj=null;const BUL=/^\s*[•▪●◦■□➢►✓\-*·&]\s*/;
-exp.forEach((l,i)=>{const m=l.match(RANGE);
+exp.forEach((l,i)=>{const m=l.match(RANGE);const np=!m&&!BUL.test(l)&&l.length<110&&l.match(/^(.{3,90}?)[\s|,]+(?:present|current)\.?$/i);
+if(np&&/,|\||\bat\b/i.test(np[1])){const q=np[1].match(/^(.+?)(?:\s+at\s+|\s*[|,]\s*)(.+)$/i);cj={t:clean(q[1]),c:q[2].trim(),from:'',to:'',now:true,pts:[],bul:false};jobs.push(cj);return;}
 if(m){let h=l.replace(m[0],'').replace(/^[\s|,–—()-]+|[\s|,–—()-]+$/g,'').trim();
 const hdr=x=>x&&x.length<60&&!BUL.test(x)&&!/[.!?]$/.test(x.trim())&&!RANGE.test(x)&&!/@/.test(x);const back=[];for(let b=i-1;b>=0&&back.length<2;b--){if(hdr(exp[b])&&(b===0||!/[,;]$/.test(exp[b-1]||'')))back.unshift(exp[b]);else break;}
 let t=h,c='';
@@ -814,14 +819,14 @@ else if(cj){const p=clean(l);if(!p)return;const isB=BUL.test(l);if(isB)cj.bul=tr
 const lp0=cj.pts[cj.pts.length-1]||'';if(cj.bul&&cj.lb&&!isB&&lp0&&!/[.!?]$/.test(lp0)){cj.pts[cj.pts.length-1]+=' '+p;return;}
 if(p.length<=50&&/[A-Z]/.test(p)&&p===p.toUpperCase()&&!/\d{3}/.test(p))return;
 if(cj.pts.length===0&&cj.c&&p.length<=40&&!/[.]$/.test(l.trim())&&p.split(' ').length<=5&&/,/.test(p))return;
-if(!cj.c&&cj.pts.length===0&&p.length<50&&!/[.]$/.test(p)&&p.split(' ').length<=6){cj.c=p;return;}
+if(!cj.c&&cj.pts.length===0&&p.length<50&&!/[.]$/.test(p)&&p.split(' ').length<=6){if(isRole(p)&&!isRole(cj.t)){cj.c=cj.t;cj.t=p;}else cj.c=p;return;}
 const lp=cj.pts[cj.pts.length-1]||'';if(lp&&/^[a-z(]/.test(p)&&!/[.]$/.test(lp)&&lp.length>=70&&!/^[a-z]+ing\b/i.test(p))cj.pts[cj.pts.length-1]+=' '+p;else{cj.pts.push(p);cj.lb=isB;}}});
 if(!jobs.length&&exp.length)jobs.push({t:hRole||'',c:'',from:'',to:'',now:false,pts:exp.map(clean).filter(Boolean)});
 jobs.sort((a,b)=>(b.now?'9999':b.from||'0').localeCompare(a.now?'9999':a.from||'0'));if(jobs.length){S.jobs=jobs.slice(0,6).map(j=>({t:j.t,c:j.c,from:j.from,to:j.to,now:j.now,pts:j.pts.join('\n')}));S.aJob=false;found.push(jobs.length+(jobs.length>1?' jobs':' job'));
 const starts=jobs.map(j=>j.from).filter(Boolean).sort();if(starts.length){const[y,mo]=starts[0].split('-').map(Number);const n=new Date(),yr=(n.getFullYear()-y)+((n.getMonth()+1-mo)/12);const opts=[0.5,1,2,3,4,5,6,7,8,10,15];S.yrs=String(opts.filter(o=>o<=Math.max(0.5,yr)).pop()||0.5);}}
-S.role=hRole||(jobs[0]&&jobs[0].t)||S.role;S.comp=(jobs[0]&&jobs[0].c)||S.comp;
+S.role=(hRole&&hRole===hRole.toUpperCase()?hRole.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):hRole)||(jobs[0]&&jobs[0].t)||S.role;S.comp=(jobs[0]&&jobs[0].c)||S.comp;
 const r=R();if(r)S.ind=r.ind;
-S.aSt=true;enhance(all);
+S.aSt=!gotStr;enhance(all);if(gotStr)S.aSt=false;
 save();syncFields();drawRoles();drawDetect();render();return found.length?found:['a few details'];}
 
 /* Model shared by preview and PDF */
@@ -1058,7 +1063,9 @@ const c2=main;
 return{pageSize:'A4',pageMargins:[40,40,40,46],content:c2,defaultStyle:{font:'Roboto',lineHeight:Math.min(1.5,Math.max(1.12,1.25*(1+(sp-1)*0.55))),color:'#1d1d1f'},
 info:{title:(m.name+' CV'),author:m.name,creator:'Samvid Smart CV maker, samvidstudio.com'},
 footer:()=>wmark(0)};}
-$('dl').addEventListener('click',async()=>{const b=$('dl');b.disabled=true;b.textContent='Preparing your PDF...';
+$('dl').addEventListener('click',async()=>{const b=$('dl');
+const br=(S.summary+'\n'+S.jobs.map(j=>j.pts).join('\n')).match(/\[[^\]]*\]/g);
+if(br&&window.svConfirm&&!await svConfirm('Some numbers still need you','Your CV still has '+br.length+' sample '+(br.length===1?'number':'numbers')+' in [brackets], like '+esc(br[0])+'. An employer will see them. Replace them with your real numbers first.','Download anyway')){go(3);return;}b.disabled=true;b.textContent='Preparing your PDF...';
 try{await libs();await buildDoc();
 const fn=(S.name.trim()||'My').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'_')+'_CV.pdf';
 pdfMake.createPdf(safeDef()).download(fn);setTimeout(()=>$('thanks').classList.add('on'),900);

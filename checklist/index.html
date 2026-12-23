@@ -114,6 +114,10 @@ const fmt=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
 let D;try{D=JSON.parse(localStorage.getItem(KEY));}catch(e){}
 if(!D||!D.lists)D={lists:[],runs:[]};
+/* each finished check keeps its own copy of the questions, so editing a list later never changes old results */
+const snap=l=>l.items.map(i=>({t:i.t,crit:!!i.crit,sec:i.sec||''}));
+const asDone=(l,r)=>r.its?Object.assign({},l,{items:r.its}):l;
+D.runs.forEach(r=>{if(r.its)return;const l=D.lists.find(x=>x.id===r.listId);if(l&&Object.keys(r.ans||{}).every(i=>+i<l.items.length))r.its=snap(l);});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 let V={view:'home'};
 
@@ -259,11 +263,11 @@ function run(){const l=D.lists.find(x=>x.id===V.id);const a=$('#app');const n=l.
   const nx=document.getElementById('q'+(i+1));if(nx&&V.ans[i+1]===undefined)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),120);});
  bar('<button class="btn sec2" id="bk">Later</button><button class="btn pri" id="fin"'+(done?'':' disabled')+'>See my score</button>');
  $('#bk').onclick=()=>go({view:'home'});
- $('#fin').onclick=async()=>{const miss=n-Object.keys(V.ans).length;if(miss&&!await svConfirm(miss+' checks not answered','They will be left out of the score. You can still see your score now.','See score'))return;
-  const s=scoreOf(l,V.ans);const prev=lastRun(l.id);const r={id:uid(),listId:l.id,date:today(),t:Date.now(),ans:V.ans,pct:s.pct,crit:s.crit,acts:{},prev:prev?prev.pct:null};
+ $('#fin').onclick=async()=>{if(!Object.values(V.ans).some(v=>v!=='na')){toast('Answer at least one check with Yes, Partly or No.');return;}const miss=n-Object.keys(V.ans).length;if(miss&&!await svConfirm(miss+(miss===1?' check':' checks')+' not answered','They will be left out of the score. You can still see your score now.','See score'))return;
+  const s=scoreOf(l,V.ans);const prev=lastRun(l.id);const r={id:uid(),listId:l.id,date:today(),t:Date.now(),ans:V.ans,its:snap(l),pct:s.pct,crit:s.crit,acts:{},prev:prev?prev.pct:null};
   D.runs.push(r);save();go({view:'result',run:r.id,fresh:true});if(D.runs.length===1)svOfferInstall();};}
 
-function result(){const r=D.runs.find(x=>x.id===V.run);const l=D.lists.find(x=>x.id===r.listId);const a=$('#app');
+function result(){const r=D.runs.find(x=>x.id===V.run);const l=asDone(D.lists.find(x=>x.id===r.listId),r);const a=$('#app');
  const cls=r.pct>=85?'':r.pct>=60?'mid':'low';const diff=r.prev==null?null:r.pct-r.prev;const st=streak();
  const gaps=l.items.map((it,i)=>({it,i,v:r.ans[i]})).filter(g=>g.v==='n'||g.v==='p').sort((x,y)=>(y.it.crit&&y.v==='n')-(x.it.crit&&x.v==='n'));
  let h='<div class="eyebrow">'+esc(l.n)+' · '+fmt(r.date)+'</div><div class="score '+cls+'"><b>'+r.pct+'%</b><small>'+(diff==null?'Your first score. This is your starting line.':diff>0?'Up '+diff+' points from last time':diff<0?'Down '+(-diff)+' points from last time':'Same as last time')+(st>1?' · '+st+' day streak':'')+'</small></div>';
@@ -278,7 +282,7 @@ function result(){const r=D.runs.find(x=>x.id===V.run);const l=D.lists.find(x=>x
  bar('<button class="btn sec2" id="ed">Edit list</button><button class="btn pri" id="hm">Done</button>');$('#ed').onclick=()=>go({view:'edit',id:l.id});$('#hm').onclick=()=>go({view:'home'});}
 
 function hist(){const l=D.lists.find(x=>x.id===V.id);const rs=runsOf(l.id);const a=$('#app');const last=rs.slice(-12);
- let h='<h1 style="margin-top:18px">'+esc(l.n)+'</h1><p class="lead">'+rs.length+' checks done'+(rs.length?' · average '+Math.round(rs.reduce((s,x)=>s+x.pct,0)/rs.length)+'%':'')+'</p>';
+ let h='<h1 style="margin-top:18px">'+esc(l.n)+'</h1><p class="lead">'+rs.length+(rs.length===1?' check done':' checks done')+(rs.length?' · average '+Math.round(rs.reduce((s,x)=>s+x.pct,0)/rs.length)+'%':'')+'</p>';
  h+='<div class="card"><div class="chart">'+(last.length?last.map(r=>'<div><span>'+r.pct+'</span><i style="height:'+Math.max(3,r.pct)+'%;'+(r.crit?'background:var(--red)':'')+'"></i><span>'+fmt(r.date)+'</span></div>').join(''):'<p class="empty">No checks yet</p>')+'</div></div>';
  h+=rs.slice().reverse().map(r=>'<button class="li" data-r="'+r.id+'"><span class="ic">'+r.pct+'%</span><span class="tx"><b>'+fmt(r.date)+'</b><span>'+(r.crit?r.crit+' critical · ':'')+Object.values(r.ans).filter(v=>v==='n'||v==='p').length+' gaps</span></span><span class="go">Open</span></button>').join('');
  if(rs.length)h+='<a class="act" style="margin:12px 0" href="../dashboard/?from=checks&id='+encodeURIComponent(l.id)+'"><i>DASH</i><div><b>Open as dashboard</b><span>Score by area, trend and overdue actions</span></div></a>';
