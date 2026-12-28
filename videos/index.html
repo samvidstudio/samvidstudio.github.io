@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos by Samvid: free tools, stories and motion intros</title>
+<meta name="description" content="Watch the videos made by Samvid: free tool demos, a Dehradun story film with 3D maps, and a LinkedIn profile turned into a motion intro.">
+<link rel="canonical" href="https://samvidstudio.com/videos/">
+<link rel="icon" type="image/png" href="../logo.png">
+<meta property="og:title" content="Videos | Samvid">
+<meta property="og:description" content="Free tool demos, story films and motion intros made by Samvid.">
+<meta property="og:image" content="https://samvidstudio.com/og-image.png">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#111311;--card:#1B1E1B;--card2:#232723;--ink:#F4F4F0;--dim:#A9ADA6;--lime:#A3E635;--lime2:#C8F27A;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+header .w{display:flex;align-items:center;gap:14px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:10px;border:1px solid var(--line)}
+.brand span{font:800 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:4px}
+header nav{margin-left:auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}
+header nav a{color:var(--dim);text-decoration:none}header nav a:hover{color:var(--ink)}
+.wa{background:var(--lime);color:#111311!important;font-weight:700;padding:12px 18px;border-radius:10px}
+.hero{padding:36px 0 8px}
+.kick{color:var(--lime2);font-weight:600;font-size:15px}
+h1{font:800 clamp(38px,5.6vw,66px)/1.04 'Plus Jakarta Sans',sans-serif;letter-spacing:-2px;margin:12px 0 14px}
+h1 span{color:var(--lime)}
+.lead{font-size:19px;color:var(--dim);max-width:660px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;padding:10px 16px;border-radius:99px;cursor:pointer;min-height:44px}
+.chips button.on{background:var(--lime);border-color:var(--lime);color:#111311}
+.chips button span{opacity:.6;margin-left:6px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.v[hidden]{display:none}
+.th{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#0c0d0c;cursor:pointer;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block;color:transparent;font-size:0;transition:transform .5s ease}
+.th img.bad{visibility:hidden}
+.th:hover img{transform:scale(1.04)}
+.th .pl{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 10px 36px rgba(163,230,53,.35)}
+.th .pl svg{margin-left:4px}
+.th .du{position:absolute;right:10px;bottom:10px;background:rgba(17,19,17,.85);color:var(--ink);font:700 12.5px Inter,sans-serif;padding:4px 9px;border-radius:8px}
+.th .fm{position:absolute;left:10px;top:10px;background:rgba(17,19,17,.85);color:var(--lime2);font:700 12px Inter,sans-serif;padding:4px 9px;border-radius:8px}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;text-align:left;background:radial-gradient(120% 90% at 85% 10%,rgba(163,230,53,.35),transparent 55%),linear-gradient(150deg,#1d2a12,#111311 70%)}
+.th.lc .pl{left:auto;top:auto;right:18px;bottom:46px;margin:0}
+.cover b{font:800 26px/1.05 'Plus Jakarta Sans',sans-serif;color:var(--ink);letter-spacing:-.5px}
+.cover i{font-style:normal;color:var(--lime2);font-weight:600;font-size:14px;margin-bottom:6px}
+.vb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vb .tag{font-size:13px;color:var(--lime2);font-weight:600}
+.vb h3{font:800 20px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.3px}
+.vb p{color:var(--dim);font-size:15px}
+.vb .lk{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--lime);text-decoration:none}
+.ask{margin:48px 0 30px;background:var(--lime);color:#111311;border-radius:24px;padding:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.ask h2{font:800 clamp(26px,3vw,34px)/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px}
+.ask p{font-weight:500;max-width:600px;margin-top:6px}
+.ask .bt{display:flex;gap:10px;flex-wrap:wrap}
+.ask a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.ask a.d{background:#111311;color:var(--lime)}.ask a.o{border:2px solid #111311}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--dim)}
+/* player */
+.pop{position:fixed;inset:0;background:rgba(5,6,5,.92);z-index:50;display:none;align-items:center;justify-content:center;padding:56px 16px 16px}
+.pop.on{display:flex}
+.pop .box{position:relative;width:min(100%,1100px);aspect-ratio:16/9;max-height:calc(100vh - 80px);border-radius:16px;overflow:hidden;background:#000}
+.pop .box.tall{width:auto;height:min(calc(100vh - 80px),860px);aspect-ratio:9/16}
+.pop .box.li{width:min(100%,560px);aspect-ratio:auto;height:min(calc(100vh - 80px),760px);background:#fff}
+.pop iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pop .x{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+@media (max-width:600px){header nav a:not(.wa){display:none}.chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px;scrollbar-width:none}.chips button{flex:none}.cover{padding-right:96px}.ask{padding:24px}.pop .box.tall{height:auto;width:100%}}
+</style>
+<script src="/stats.js" defer></script>
+</head>
+<body data-tab="more">
+<header><div class="w">
+<a class="brand" href="../"><img src="../logo.png" alt="Samvid logo"><span>SAMVID</span></a>
+<nav><a href="../">Home</a><a href="../designs/">Designs</a><a href="../pricing/">Prices</a><a class="wa" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Samvid%20videos%20and%20would%20like%20to%20talk.">Chat on WhatsApp</a></nav>
+</div></header>
+
+<main class="w">
+<section class="hero">
+<div class="kick">Videos</div>
+<h1>Made by Samvid. <span>Watch them all.</span></h1>
+<p class="lead">Short demos of our free tools, story films with 3D maps, and a LinkedIn profile turned into a motion intro. Every video here is our own work.</p>
+</section>
+
+<div class="chips" role="tablist" aria-label="Video categories">
+<button class="on" data-c="all">All<span></span></button>
+<button data-c="tools">Free tools<span></span></button>
+<button data-c="story">Stories and places<span></span></button>
+<button data-c="portfolio">LinkedIn portfolio<span></span></button>
+</div>
+
+<div class="grid" id="grid">
+
+<article class="v" data-c="tools">
+<button class="th" data-yt="xiD3CtRoXtc" aria-label="Play: Samvid in 80 seconds"><img src="https://i.ytimg.com/vi/xiD3CtRoXtc/hqdefault.jpg" alt="" loading="lazy" onerror="this.classList.add('bad')" width="480" height="360"><span class="fm">16:9</span><span class="du">1:20</span><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#111311"><path d="M8 5v14l11-7z"/></svg></span></button>
+<div class="vb"><span class="tag">Free tools</span><h3>Samvid in 80 seconds</h3><p>A CV in minutes, a cash book on your phone, a dashboard from any sheet and daily checklists.</p><a class="lk" href="https://youtu.be/xiD3CtRoXtc" target="_blank" rel="noopener">Watch on YouTube</a></div>
+</article>
+
+<article class="v" data-c="tools">
+<button class="th" data-yt="8CWylUgWuBc" aria-label="Play: Seven free tools for everyday work"><img src="https://i.ytimg.com/vi/8CWylUgWuBc/hqdefault.jpg" alt="" loading="lazy" onerror="this.classList.add('bad')" width="480" height="360"><span class="fm">16:9</span><span class="du">1:04</span><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#111311"><path d="M8 5v14l11-7z"/></svg></span></button>
+<div class="vb"><span class="tag">Free tools</span><h3>Seven free tools for everyday work</h3><p>Dashboard Maker, Cash Book, Bill Maker, Smart CV maker, Checklist, Fixture Maker and My Day, on real screens.</p><a class="lk" href="https://youtu.be/8CWylUgWuBc" target="_blank" rel="noopener">Watch on YouTube</a></div>
+</article>
+
+<article class="v" data-c="tools">
+<button class="th" data-yt="qWM6EreAHsI" data-tall="1" aria-label="Play: Free Cash Book on your phone"><img src="https://i.ytimg.com/vi/qWM6EreAHsI/hqdefault.jpg" alt="" loading="lazy" onerror="this.classList.add('bad')" width="480" height="360"><span class="fm">Short</span><span class="du">0:30</span><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#111311"><path d="M8 5v14l11-7z"/></svg></span></button>
+<div class="vb"><span class="tag">Free tools</span><h3>Free Cash Book on your phone</h3><p>Record money in and out in seconds, see today's balance and the month's profit, and download a PDF.</p><a class="lk" href="../cash/">Try Cash Book free</a></div>
+</article>
+
+<article class="v" data-c="tools">
+<button class="th" data-yt="0l4-RzOmwMA" data-tall="1" aria-label="Play: Smart CV maker"><img src="https://i.ytimg.com/vi/0l4-RzOmwMA/hqdefault.jpg" alt="" loading="lazy" onerror="this.classList.add('bad')" width="480" height="360"><span class="fm">Short</span><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#111311"><path d="M8 5v14l11-7z"/></svg></span></button>
+<div class="vb"><span class="tag">Free tools</span><h3>Smart CV maker</h3><p>A clean, ATS friendly CV on your phone, personalised to you. Free, no sign up.</p><a class="lk" href="../cv/">Make your CV free</a></div>
+</article>
+
+<article class="v" data-c="story">
+<button class="th" data-yt="3zLWS0RsAeM" aria-label="Play: Dehradun, 13 places, 13 stories"><img src="https://i.ytimg.com/vi/3zLWS0RsAeM/hqdefault.jpg" alt="" loading="lazy" onerror="this.classList.add('bad')" width="480" height="360"><span class="fm">16:9</span><span class="du">3:50</span><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#111311"><path d="M8 5v14l11-7z"/></svg></span></button>
+<div class="vb"><span class="tag">Stories and places</span><h3>Dehradun: 13 places, 13 stories</h3><p>A temple inside a cave, a river you can walk through and an emperor's message, with 3D map routes. Hindi voice, English subtitles.</p><a class="lk" href="https://youtu.be/3zLWS0RsAeM" target="_blank" rel="noopener">Watch on YouTube</a></div>
+</article>
+
+<article class="v" data-c="portfolio">
+<button class="th lc" data-li="urn:li:ugcPost:7541737169548230656" aria-label="Play: LinkedIn profile as a motion intro"><span class="cover"><i>LinkedIn portfolio</i><b>A profile, told in 33 seconds</b></span><span class="fm">16:9</span><span class="du">0:33</span><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#111311"><path d="M8 5v14l11-7z"/></svg></span></button>
+<div class="vb"><span class="tag">LinkedIn portfolio</span><h3>LinkedIn profile as a motion intro</h3><p>Amit Ghildiyal's own LinkedIn profile, turned into a short motion story: skills, city and highlights in 33 seconds.</p><a class="lk" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7541737169548230656" target="_blank" rel="noopener">Watch on LinkedIn</a></div>
+</article>
+
+</div>
+
+<section class="ask">
+<div><h2>Want a video like this?</h2><p>Promo reels, demo reels, explainers and LinkedIn motion intros. See a free sample first. Only 2 client videos a month.</p></div>
+<div class="bt"><a class="d" href="../pricing/#videos">See video packages</a><a class="o" href="https://wa.me/918193968270?text=Namaste%20Amit%20ji%2C%20I%20saw%20the%20Samvid%20videos%20and%20would%20like%20one%20for%20my%20work.">Chat on WhatsApp</a></div>
+</section>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Video player"><button class="x" id="px" aria-label="Close video">&times;</button><div class="box" id="pbox"></div></div>
+
+<footer><div class="w"><span>&copy; Samvid &middot; samvidstudio.com</span><span><a href="../privacy.html">Privacy</a></span></div></footer>
+<script>(function(){
+var chips=document.querySelectorAll('.chips button'),cards=document.querySelectorAll('.v');
+chips.forEach(function(b){var c=b.dataset.c,n=c==='all'?cards.length:document.querySelectorAll('.v[data-c="'+c+'"]').length;b.querySelector('span').textContent=n;
+b.onclick=function(){chips.forEach(function(x){x.classList.toggle('on',x===b);});cards.forEach(function(v){v.hidden=!(c==='all'||v.dataset.c===c);});};});
+var pop=document.getElementById('pop'),box=document.getElementById('pbox'),last;
+function close(){pop.classList.remove('on');box.innerHTML='';document.body.style.overflow='';if(last)last.focus();}
+document.querySelectorAll('.th').forEach(function(t){t.onclick=function(){last=t;var f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=t.getAttribute('aria-label').replace('Play: ','');
+box.className='box';if(t.dataset.yt){f.src='https://www.youtube-nocookie.com/embed/'+t.dataset.yt+'?autoplay=1&rel=0&playsinline=1';if(t.dataset.tall)box.classList.add('tall');}
+else{f.src='https://www.linkedin.com/embed/feed/update/'+t.dataset.li;box.classList.add('li');}
+box.appendChild(f);pop.classList.add('on');document.body.style.overflow='hidden';document.getElementById('px').focus();};});
+document.getElementById('px').onclick=close;pop.onclick=function(e){if(e.target===pop)close();};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))close();});
+})();</script>
+<script src="../offer.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
