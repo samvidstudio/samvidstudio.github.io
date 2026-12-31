@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free dashboard maker from Excel or CSV on your phone | Samvid Dashboard Maker</title>
 <meta name="description" content="Turn any report into a clear dashboard in one tap: sales, audits, surveys, attendance, marks, stock and more. Excel, CSV or a pasted list. Scores, charts and insights. Free, no signup, data stays on your phone.">
-<meta name="theme-color" content="#0A3D44">
+<meta name="theme-color" content="#0C1A3A">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="canonical" href="https://samvidstudio.com/dashboard/">
@@ -16,7 +16,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Samvid Dashboard Maker","url":"https://samvidstudio.com/dashboard/","description":"Free dashboard maker: upload Excel or CSV, paste a list, or start from a ready template. Get totals, charts and insights, then share as PDF or on WhatsApp.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Samvid","url":"https://samvidstudio.com/"}}</script>
 <script src="/stats.js" defer></script>
 <style>
-:root{--bg:#FFFFFF;--card:#F1F9F9;--line:rgba(10,61,68,.12);--lime:#0E7C80;--lime2:#0E7C80;--txt:#12191C;--mut:#55606A;--red:#F87171}
+:root{--bg:#FFFFFF;--card:#F4F6FB;--line:rgba(12,26,58,.12);--lime:#1E3A8A;--lime2:#1E3A8A;--txt:#111827;--mut:#4B5563;--red:#F87171}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
@@ -29,16 +29,16 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop
 .intro{margin:22px 0 16px}.intro h1{font-size:30px;line-height:1.1}.intro h1 span{color:var(--lime)}.intro p{color:var(--mut);margin:8px 0 0}
 .lbl{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin:22px 0 8px}
 .li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:8px 0;width:100%;text-align:left;cursor:pointer}
-.li .ic{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(14,124,128,.14);display:grid;place-items:center}
+.li .ic{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(30,58,138,.14);display:grid;place-items:center}
 .li .ic svg{width:22px;height:22px}
 .li .tx{flex:1;min-width:0}.li b{display:block;font-weight:700}.li .tx span{display:block;font-size:13px;color:var(--mut)}
 .li .ar{color:var(--mut);font-size:20px}
-.li.hi{border-color:rgba(14,124,128,.45);background:linear-gradient(160deg,rgba(14,124,128,.14),rgba(14,124,128,.03))}
+.li.hi{border-color:rgba(30,58,138,.45);background:linear-gradient(160deg,rgba(30,58,138,.14),rgba(30,58,138,.03))}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;cursor:pointer;min-height:78px}
 .st b{display:block;font-weight:700}.st button[hidden]{display:none}.uses{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;font-size:13px;color:var(--mut)}.uses a{color:var(--mut)}.btn.mx{width:100%;margin-top:10px;background:transparent;border:1px dashed var(--line);color:var(--mut)}.st span{font-size:12.5px;color:var(--mut)}
 .pz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:8px}
-.pz textarea{width:100%;min-height:150px;background:#F4F8F8;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
+.pz textarea{width:100%;min-height:150px;background:#F5F7FB;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
 .pz p{font-size:13px;color:var(--mut);margin:0 0 8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--txt);font-weight:700;cursor:pointer;text-decoration:none}
 .btn.pri{background:var(--lime);color:#FFFFFF;border:0}
@@ -56,11 +56,11 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop
 .kp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
 .kp small{display:block;font-size:12px;color:var(--mut)}.kp b{display:block;font:800 22px/1.2 'Plus Jakarta Sans',Inter,sans-serif;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kp em{display:block;font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kp.big{grid-column:1/3;background:linear-gradient(160deg,rgba(14,124,128,.2),rgba(14,124,128,.04));border-color:rgba(14,124,128,.4)}.kp.big b{font-size:34px}
+.kp.big{grid-column:1/3;background:linear-gradient(160deg,rgba(30,58,138,.2),rgba(30,58,138,.04));border-color:rgba(30,58,138,.4)}.kp.big b{font-size:34px}
 .cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
 .cd h3{font-size:17px}.cd .s{font-size:13px;color:var(--mut);margin:2px 0 12px}
 .hb{display:grid;grid-template-columns:minmax(0,38%) 1fr auto;gap:8px 10px;align-items:center;font-size:14px}
-.hb .n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .tr{display:block;height:12px;background:rgba(10,61,68,.06);border-radius:99px;overflow:hidden}
+.hb .n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .tr{display:block;height:12px;background:rgba(12,26,58,.06);border-radius:99px;overflow:hidden}
 .hb .f{display:block;height:100%;background:var(--lime);border-radius:99px}.hb .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ins{list-style:none;padding:0;margin:0}.ins li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.ins li:first-child{border-top:0}
 .ins i{flex:none;width:8px;height:8px;border-radius:99px;background:var(--lime);margin-top:9px}
@@ -68,10 +68,10 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop
 .lg{flex:1;min-width:0;font-size:13.5px}.lg div{display:flex;gap:8px;align-items:center;padding:3px 0}.lg i{flex:none;width:10px;height:10px;border-radius:3px}.lg span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg b{font-variant-numeric:tabular-nums}
 .tb{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 .tb table{border-collapse:collapse;font-size:13px;min-width:100%}
-.tb th,.tb td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}.tb th{background:#EAF3F3;color:var(--mut);font-weight:600;position:sticky;top:0}
+.tb th,.tb td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}.tb th{background:#EEF2F9;color:var(--mut);font-weight:600;position:sticky;top:0}
 .tb td.r{text-align:right;font-variant-numeric:tabular-nums}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.acts .btn{width:100%}
-.pro{margin-top:16px;border:1px solid rgba(14,124,128,.4);border-radius:18px;padding:16px;background:rgba(14,124,128,.06)}
+.pro{margin-top:16px;border:1px solid rgba(30,58,138,.4);border-radius:18px;padding:16px;background:rgba(30,58,138,.06)}
 .pro b{font-family:'Plus Jakarta Sans',Inter,sans-serif}.pro p{margin:4px 0 12px;font-size:14px;color:var(--mut)}
 @media(min-width:900px){
 .wrap,.hd{max-width:1180px;padding-left:28px;padding-right:28px}
@@ -87,7 +87,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop
 .acts{grid-template-columns:repeat(4,1fr)}
 .dn svg{width:170px;height:170px}
 }
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#12191C;color:#12191C;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111827;color:#111827;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 svg text{font-family:Inter,system-ui,sans-serif}
 </style>
@@ -100,18 +100,18 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <script>
 window.svUndo=window.svUndo||(()=>{});window.svTap=window.svTap||(()=>{});window.svConfirm=window.svConfirm||((t,m)=>Promise.resolve(confirm(t)));
 const KEY='samvid_dash_v1',app=document.getElementById('app');
-const COLS=['#0E7C80','#5EEAD4','#FBBF24','#F87171','#A78BFA','#64748B'];
+const COLS=['#1E3A8A','#5EEAD4','#FBBF24','#F87171','#A78BFA','#64748B'];
 let S=null; // {title,head,rows,types,m,g,agg,src}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function save(){try{const s=JSON.stringify(S);if(s.length<1500000)localStorage.setItem(KEY,s)}catch(e){}}
 const IC={
- up:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E7C80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
- paste:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E7C80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>',
- cash:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E7C80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
- last:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E7C80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
- check:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E7C80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>'};
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
+ paste:'<svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ last:'<svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>'};
 
 /* ---------- parsing ---------- */
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
@@ -309,9 +309,9 @@ function line(se){const W=340,H=170,P=[30,10,22,8];const ys=se.pts.map(p=>p[1]),
  const X=t=>P[0]+(x1===x0?0:(t-x0)/(x1-x0))*(W-P[0]-P[1]),Y=v=>P[3]+(1-(v-mn)/((mx-mn)||1))*(H-P[2]-P[3]);
  const pts=se.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
  const area=`M${X(x0)},${Y(mn)} L${pts.replace(/ /g,' L')} L${X(x1)},${Y(mn)} Z`;
- const gl=[0,.5,1].map(f=>{const v=mn+(mx-mn)*f,y=Y(v);return`<line x1="${P[0]}" x2="${W-P[1]}" y1="${y}" y2="${y}" stroke="rgba(10,61,68,.08)"/><text x="${P[0]-4}" y="${y+3}" fill="#8A8E87" font-size="9" text-anchor="end">${isPct()?Math.round(v)+'%':nf(v)}</text>`;}).join('');
+ const gl=[0,.5,1].map(f=>{const v=mn+(mx-mn)*f,y=Y(v);return`<line x1="${P[0]}" x2="${W-P[1]}" y1="${y}" y2="${y}" stroke="rgba(12,26,58,.08)"/><text x="${P[0]-4}" y="${y+3}" fill="#8A8E87" font-size="9" text-anchor="end">${isPct()?Math.round(v)+'%':nf(v)}</text>`;}).join('');
  const lb=[se.pts[0],se.pts[se.pts.length-1]].map((p,i)=>`<text x="${X(p[0])}" y="${H-6}" fill="#8A8E87" font-size="9" text-anchor="${i?'end':'start'}">${fd(p[0],se.monthly)}</text>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Trend over time"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E7C80" stop-opacity=".35"/><stop offset="1" stop-color="#0E7C80" stop-opacity="0"/></linearGradient></defs>${gl}<path d="${area}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="#0E7C80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${lb}</svg>`;}
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Trend over time"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A8A" stop-opacity=".35"/><stop offset="1" stop-color="#1E3A8A" stop-opacity="0"/></linearGradient></defs>${gl}<path d="${area}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="#1E3A8A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${lb}</svg>`;}
 function donut(G){let top=G.slice(0,5);if(G.length>5)top.push({k:'Others',v:G.slice(5).reduce((a,b)=>a+b.v,0)});top=top.filter(x=>x.v>0);const tot=top.reduce((a,b)=>a+b.v,0)||1;let a=-Math.PI/2;const R=52,r=32,c=65;
  const seg=top.map((x,i)=>{const f=x.v/tot,a2=a+Math.max(f*Math.PI*2-(top.length>1?.02:0),.004);const p=(ang,rad)=>[c+rad*Math.cos(ang),c+rad*Math.sin(ang)];const L=f>.5?1:0;
   const d=f>=.999?`M${c-R},${c} a${R},${R} 0 1,0 ${2*R},0 a${R},${R} 0 1,0 ${-2*R},0 M${c-r},${c} a${r},${r} 0 1,1 ${2*r},0 a${r},${r} 0 1,1 ${-2*r},0`:
@@ -334,7 +334,7 @@ function home(){const last=load();const cashN=((cashData()||{}).e||[]).length;co
  if(CK)h+=`<button class="li" id="ckb"><span class="ic">${IC.check}</span><span class="tx"><b>Use my checklist results</b><span>${CK.runs.length} ${CK.runs.length>1?'checks':'check'} done on this phone</span></span><span class="ar">&rsaquo;</span></button>`;
  if(cashN)h+=`<button class="li" id="cb"><span class="ic">${IC.cash}</span><span class="tx"><b>Use my Cash Book</b><span>${cashN} entries on this phone</span></span><span class="ar">&rsaquo;</span></button>`;
  h+=`</div><div><div class="lbl">Or start from an example</div><div class="st">${starterOrder().map((i,k)=>`<button data-s="${i}"${k>5?' class="more" hidden':''}><b>${STARTERS[i][0]}</b><span>${STARTERS[i][1]}</span></button>`).join('')}</div><button class="btn mx" id="mx">More examples (${STARTERS.length-6})</button>
- <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C80" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this device. Nothing is uploaded to Samvid.</p></div></div><div class="uses"><span>Guides:</span><a href="audit-report/">Audit</a><a href="survey-results/">Survey</a><a href="student-marks-analysis/">Marks</a><a href="sales-report/">Sales</a><a href="expense-report/">Expenses</a><a href="attendance-report/">Attendance</a><a href="youtube-instagram-analytics/">Creators</a><a href="job-application-tracker/">Job search</a><a href="home-budget/">Home budget</a><a href="player-stats/">Sports</a></div>`;
+ <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your data stays on this device. Nothing is uploaded to Samvid.</p></div></div><div class="uses"><span>Guides:</span><a href="audit-report/">Audit</a><a href="survey-results/">Survey</a><a href="student-marks-analysis/">Marks</a><a href="sales-report/">Sales</a><a href="expense-report/">Expenses</a><a href="attendance-report/">Attendance</a><a href="youtube-instagram-analytics/">Creators</a><a href="job-application-tracker/">Job search</a><a href="home-budget/">Home budget</a><a href="player-stats/">Sports</a></div>`;
  app.innerHTML=h;
  const $=id=>document.getElementById(id);
  if(last)$('last').onclick=()=>{S=last;go('dash')};
@@ -410,7 +410,7 @@ async function pdf(G,st,se){try{if(!window.pdfMake){toast('Preparing PDF...');aw
  const mN=S.m>=0?S.head[S.m]:'Entries',gN=S.g>=0?S.head[S.g]:'',ins=insights(G,st,se,true),W=515;
  const kp=(l,v)=>({stack:[{text:l,fontSize:8,color:'#666'},{text:v,fontSize:15,bold:true,margin:[0,2,0,0]}],margin:[8,8,8,8]});
  const C=[{columns:[{text:S.title,fontSize:20,bold:true},{text:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),alignment:'right',fontSize:9,color:'#666',margin:[0,8,0,0]}]},
-  {canvas:[{type:'rect',x:0,y:0,w:W,h:3,color:'#0E7C80'}],margin:[0,6,0,12]}];
+  {canvas:[{type:'rect',x:0,y:0,w:W,h:3,color:'#1E3A8A'}],margin:[0,6,0,12]}];
  if(isSurvey()){const sc=S.rows.map(r=>ansScore(r[S.m])).filter(a=>a!=null),pc=f=>Math.round(sc.filter(f).length/(sc.length||1)*100)+'%';C.push({table:{widths:['*','*','*','*'],body:[[kp('Overall agreement',Math.round(st.avg)+'%'),kp('Positive answers',pc(a=>a>=.75)),kp('Negative answers',pc(a=>a<=.25)),kp('Answers',String(st.cnt))]]},layout:{hLineColor:'#ddd',vLineColor:'#ddd'},margin:[0,0,0,14]});}
  else if(isPct()){const F=findings();C.push({table:{widths:['*','*','*','*'],body:[[kp('Overall score',Math.round(st.avg)+'%'),kp('Need action',String(F.length)),kp(S.g>=0&&G.length?'Weakest '+gN.toLowerCase():'Items checked',S.g>=0&&G.length?G[G.length-1].k+' '+Math.round(G[G.length-1].v)+'%':String(st.cnt)),kp('Items checked',String(st.cnt))]]},layout:{hLineColor:'#ddd',vLineColor:'#ddd'},margin:[0,0,0,14]});}
  else if(S.m>=0)C.push({table:{widths:['*','*','*','*'],body:[[kp((S.agg==='avg'?'Average ':'Total ')+mN.toLowerCase(),fm(S.agg==='avg'?st.avg:st.tot,1)),kp(S.agg==='avg'?'Total':'Average',fm(S.agg==='avg'?st.tot:st.avg,1)),kp('Highest entry',fm(st.hi?st.hi.v:0,1)),kp('Entries',String(st.cnt))]]},layout:{hLineColor:'#ddd',vLineColor:'#ddd'},margin:[0,0,0,14]});

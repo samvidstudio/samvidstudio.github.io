@@ -17,9 +17,9 @@
   + '.svlm{display:block;flex:none;overflow:visible}'
   + '.svlm .bg{transform-origin:50% 50%;transform-box:fill-box}'
   + '.svlm .s{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:6;stroke-linejoin:round}'
-  + '.svlm .dot{fill:#A3E635;transform-origin:403px 374px}'
+  + '.svlm .dot{fill:#FBBF24;transform-origin:403px 374px}'
   + '.svlm.idle .dot{animation:svdotglow 4.5s ease-in-out 1s infinite}'
-  + '@keyframes svdotglow{0%,100%{filter:none;transform:scale(1)}50%{filter:drop-shadow(0 0 22px rgba(14,124,128,.9));transform:scale(1.12)}}'
+  + '@keyframes svdotglow{0%,100%{filter:none;transform:scale(1)}50%{filter:drop-shadow(0 0 22px rgba(30,58,138,.9));transform:scale(1.12)}}'
   + '.svlm.full .bg{animation:svbg .7s cubic-bezier(.2,.9,.3,1.2) both}'
   + '@keyframes svbg{from{transform:perspective(600px) rotateY(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}'
   + '.svlm.full .s{stroke-dasharray:1500;animation:svdraw 1.1s cubic-bezier(.6,0,.2,1) .25s both,svfill .5s ease 1.05s both}'
@@ -51,7 +51,7 @@
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 512 512'); svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('class', 'svlm ' + (FULL ? 'full' : QUICK ? 'quick' : '')); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', img.alt || 'Samvid');
   svg.style.borderRadius = cs.borderRadius; if (cs.borderTopWidth !== '0px') svg.style.border = cs.border; svg.style.margin = cs.margin;
-  svg.innerHTML = '<rect class="bg" x="0" y="0" width="512" height="512" rx="104" fill="#0A3D44"/><text class="s" x="244" y="384" text-anchor="middle" font-family="\'Plus Jakarta Sans\',Inter,system-ui,sans-serif" font-weight="800" font-size="370">S</text><circle class="dot" cx="403" cy="374" r="38"/>';
+  svg.innerHTML = '<rect class="bg" x="0" y="0" width="512" height="512" rx="104" fill="#0C1A3A"/><text class="s" x="244" y="384" text-anchor="middle" font-family="\'Plus Jakarta Sans\',Inter,system-ui,sans-serif" font-weight="800" font-size="370">S</text><circle class="dot" cx="403" cy="374" r="38"/>';
   img.replaceWith(svg);
   setTimeout(function(){ svg.classList.add('idle'); }, FULL ? 2200 : 700);
 

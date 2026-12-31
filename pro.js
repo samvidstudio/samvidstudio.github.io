@@ -54,7 +54,7 @@
   function chip(){
     var t = current(); if (!t || !has(t)) return;
     document.body.classList.add('svpro-on');
-    var st = document.createElement('style'); st.textContent = '.svpro-chip{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font:800 11px Inter,sans-serif;letter-spacing:.6px;background:#0E7C80;color:#FFFFFF;padding:4px 9px;border-radius:99px;text-decoration:none}body.svpro-on .wm{display:none!important}';
+    var st = document.createElement('style'); st.textContent = '.svpro-chip{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font:800 11px Inter,sans-serif;letter-spacing:.6px;background:#1E3A8A;color:#FFFFFF;padding:4px 9px;border-radius:99px;text-decoration:none}body.svpro-on .wm{display:none!important}';
     document.head.appendChild(st);
     var hd = document.querySelector('header .hd a, header.top a, header a'); if (!hd) return;
     var c = document.createElement('a'); c.className = 'svpro-chip'; c.href = '../pro/' + (/index\.html$/.test(location.pathname) ? 'index.html' : ''); c.textContent = 'PRO';
