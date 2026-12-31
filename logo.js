@@ -51,7 +51,7 @@
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 512 512'); svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('class', 'svlm ' + (FULL ? 'full' : QUICK ? 'quick' : '')); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', img.alt || 'Samvid');
   svg.style.borderRadius = cs.borderRadius; if (cs.borderTopWidth !== '0px') svg.style.border = cs.border; svg.style.margin = cs.margin;
-  svg.innerHTML = '<rect class="bg" x="0" y="0" width="512" height="512" rx="104" fill="#12191C"/><text class="s" x="244" y="384" text-anchor="middle" font-family="\'Plus Jakarta Sans\',Inter,system-ui,sans-serif" font-weight="800" font-size="370">S</text><circle class="dot" cx="403" cy="374" r="38"/>';
+  svg.innerHTML = '<rect class="bg" x="0" y="0" width="512" height="512" rx="104" fill="#0A3D44"/><text class="s" x="244" y="384" text-anchor="middle" font-family="\'Plus Jakarta Sans\',Inter,system-ui,sans-serif" font-weight="800" font-size="370">S</text><circle class="dot" cx="403" cy="374" r="38"/>';
   img.replaceWith(svg);
   setTimeout(function(){ svg.classList.add('idle'); }, FULL ? 2200 : 700);
 
