@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Today | Samvid</title>
 <meta name="description" content="Your day on one screen: checks due today, money in and out, your tournament and your CV. Free Samvid tools, data stays on your phone.">
-<meta name="theme-color" content="#111311">
+<meta name="theme-color" content="#0C1A3A">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
 <script src="/stats.js" defer></script>
 <style>
-:root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--lime2:#C8F27A;--txt:#F4F4F0;--mut:#A9ADA6;--red:#F87171;--warn:#FBBF77}
+:root{--bg:#FFFFFF;--card:#F4F6FB;--line:rgba(12,26,58,.12);--lime:#1E3A8A;--lime2:#1E3A8A;--txt:#111827;--mut:#4B5563;--red:#F87171;--warn:#FBBF77}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
 h1,h2{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
@@ -27,21 +27,21 @@ h1{font-size:28px;line-height:1.15;margin:0 0 14px}
 .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .ch b{font:800 17px 'Plus Jakarta Sans',Inter,sans-serif}.ch a,.ch span{font-size:13px;color:var(--lime);text-decoration:none;font-weight:700}
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.s{background:#111311;border-radius:12px;padding:10px;text-align:center}.s b{display:block;font:800 20px 'Plus Jakarta Sans',Inter,sans-serif}.s small{font-size:11.5px;color:var(--mut)}
+.s{background:#FFFFFF;border-radius:12px;padding:10px;text-align:center}.s b{display:block;font:800 20px 'Plus Jakarta Sans',Inter,sans-serif}.s small{font-size:11.5px;color:var(--mut)}
 .in{color:var(--lime)}.out{color:var(--red)}
 .it{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);color:var(--txt);text-decoration:none}
 .it:first-of-type{border-top:0}
-.it .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 12px Inter,sans-serif;background:rgba(163,230,53,.14);color:var(--lime)}
-.it .ic.done{background:var(--lime);color:#111311}
+.it .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 12px Inter,sans-serif;background:rgba(30,58,138,.14);color:var(--lime)}
+.it .ic.done{background:var(--lime);color:#FFFFFF}
 .it .tx{flex:1;min-width:0}.it .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.it .tx span{font-size:12.5px;color:var(--mut)}
 .it .go{font-weight:700;color:var(--lime);font-size:14px}
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .qa a{display:block;text-align:center;padding:13px;border-radius:14px;font-weight:800;text-decoration:none}
-.qa .i{background:var(--lime);color:#111311}.qa .o{background:var(--red);color:#111311}
-.tip{background:rgba(163,230,53,.08);border:1px dashed rgba(163,230,53,.45);border-radius:16px;padding:14px;margin:12px 0;font-size:14.5px}
+.qa .i{background:var(--lime);color:#FFFFFF}.qa .o{background:var(--red);color:#111827}
+.tip{background:rgba(30,58,138,.08);border:1px dashed rgba(30,58,138,.45);border-radius:16px;padding:14px;margin:12px 0;font-size:14.5px}
 .tip b{display:block;color:var(--lime2);font-size:12px;letter-spacing:.6px;margin-bottom:4px}
 .start a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;color:var(--txt);text-decoration:none}
-.start a i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(163,230,53,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
+.start a i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(30,58,138,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
 .start b{display:block}.start span{font-size:13px;color:var(--mut)}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--lime)}
 footer{text-align:center;font-size:13px;color:var(--mut);margin:22px 0 0}footer a{color:var(--mut)}

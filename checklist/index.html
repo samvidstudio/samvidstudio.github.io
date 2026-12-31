@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free checklist app for any business or daily routine | Samvid Checklist</title>
 <meta name="description" content="Make a checklist for anything in seconds: shop opening, kitchen hygiene, car before a trip, morning routine. Daily score, streak, action plan, PDF and WhatsApp sharing. Free, no signup.">
-<meta name="theme-color" content="#111311">
+<meta name="theme-color" content="#0C1A3A">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,13 +16,13 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Samvid Checklist","url":"https://samvidstudio.com/checklist/","description":"Free checklist app for any business or daily routine. Daily score, streak, action plan, PDF and WhatsApp sharing.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"creator":{"@type":"Organization","name":"Samvid","url":"https://samvidstudio.com/"}}</script>
 <script src="/stats.js" defer></script>
 <style>
-:root{--bg:#111311;--card:#1B1E1B;--line:rgba(255,255,255,.12);--lime:#A3E635;--lime2:#C8F27A;--txt:#F4F4F0;--mut:#A9ADA6;--warn:#FBBF77;--red:#F87171}
+:root{--bg:#FFFFFF;--card:#F4F6FB;--line:rgba(12,26,58,.12);--lime:#1E3A8A;--lime2:#1E3A8A;--txt:#111827;--mut:#4B5563;--warn:#FBBF77;--red:#F87171}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.3px;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
-header{position:sticky;top:0;z-index:5;background:rgba(17,19,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
 .hd a.b{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font:800 15px 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:2px}
 .hd img{width:28px;height:28px;border-radius:8px}
@@ -33,7 +33,7 @@ h1{font-size:28px;line-height:1.15;margin:4px 0 8px}
 .lead{color:var(--mut);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
-input[type=text],input[type=time],input[type=date],textarea,select{width:100%;background:#111311;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
+input[type=text],input[type=time],input[type=date],textarea,select{width:100%;background:#FFFFFF;border:1px solid rgba(12,26,58,.18);border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
 input:focus,textarea:focus{border-color:var(--lime)}
 .search{position:relative}.search input{padding-left:44px}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
@@ -41,54 +41,54 @@ input:focus,textarea:focus{border-color:var(--lime)}
 .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
 .st b{display:block;font:800 24px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--lime)}.st span{font-size:12px;color:var(--mut)}
 .li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
-.li .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 13px Inter,system-ui,sans-serif;background:rgba(163,230,53,.14);color:var(--lime)}
-.li .ic.done{background:var(--lime);color:#111311}
+.li .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 13px Inter,system-ui,sans-serif;background:rgba(30,58,138,.14);color:var(--lime)}
+.li .ic.done{background:var(--lime);color:#FFFFFF}
 .li .tx{flex:1;min-width:0}.li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li span{font-size:13px;color:var(--mut)}
 .li .go{flex:none;color:var(--lime);font-weight:700;font-size:14px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:8px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--lime);color:#111311;border-color:var(--lime)}
+.chip{flex:none;padding:8px 13px;border-radius:99px;border:1px solid rgba(12,26,58,.18);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:#FFFFFF;border-color:var(--lime)}
 .prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:var(--lime);transition:width .25s}
 .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
 .q .t{font-weight:600;margin-bottom:10px;display:flex;gap:8px}
-.crit{flex:none;font-size:11px;font-weight:800;color:#111311;background:var(--warn);border-radius:99px;padding:2px 8px;height:fit-content;margin-top:2px}
+.crit{flex:none;font-size:11px;font-weight:800;color:#111827;background:var(--warn);border-radius:99px;padding:2px 8px;height:fit-content;margin-top:2px}
 .ans{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.ans button{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;font-weight:700;font-size:14px;cursor:pointer}
-.ans button[aria-pressed=true][data-v=y]{background:var(--lime);color:#111311;border-color:var(--lime)}
-.ans button[aria-pressed=true][data-v=p]{background:var(--warn);color:#111311;border-color:var(--warn)}
-.ans button[aria-pressed=true][data-v=n]{background:var(--red);color:#111311;border-color:var(--red)}
-.ans button[aria-pressed=true][data-v=na]{background:#3A3E3A;border-color:#3A3E3A}
+.ans button{min-height:46px;border-radius:12px;border:1px solid rgba(12,26,58,.18);background:transparent;font-weight:700;font-size:14px;cursor:pointer}
+.ans button[aria-pressed=true][data-v=y]{background:var(--lime);color:#FFFFFF;border-color:var(--lime)}
+.ans button[aria-pressed=true][data-v=p]{background:var(--warn);color:#111827;border-color:var(--warn)}
+.ans button[aria-pressed=true][data-v=n]{background:var(--red);color:#111827;border-color:var(--red)}
+.ans button[aria-pressed=true][data-v=na]{background:#D5DDEB;border-color:#D5DDEB}
 .sec{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:18px 0 0;text-transform:uppercase}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(17,19,17,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
 .btn{flex:1;min-height:52px;border-radius:14px;border:0;font-weight:700;font-size:16px;cursor:pointer}
-.pri{background:var(--lime);color:#111311}.sec2{background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--txt);flex:.55}
+.pri{background:var(--lime);color:#FFFFFF}.sec2{background:transparent;border:1px solid rgba(12,26,58,.22);color:var(--txt);flex:.55}
 .btn:disabled{opacity:.45}
-.score{text-align:center;padding:22px 16px;border-radius:20px;margin:14px 0;border:1px solid rgba(163,230,53,.45);background:linear-gradient(160deg,rgba(163,230,53,.22),rgba(163,230,53,.04))}
+.score{text-align:center;padding:22px 16px;border-radius:20px;margin:14px 0;border:1px solid rgba(30,58,138,.45);background:linear-gradient(160deg,rgba(30,58,138,.22),rgba(30,58,138,.04))}
 .score.mid{border-color:rgba(251,191,119,.5);background:linear-gradient(160deg,rgba(251,191,119,.2),rgba(251,191,119,.03))}
 .score.low{border-color:rgba(248,113,113,.5);background:linear-gradient(160deg,rgba(248,113,113,.2),rgba(248,113,113,.03))}
 .score b{display:block;font:800 56px/1 'Plus Jakarta Sans',Inter,sans-serif}
 .score small{display:block;margin-top:8px;color:var(--mut);font-size:14px}
 .flag{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#FECACA;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px}
-.tip{background:rgba(163,230,53,.08);border:1px dashed rgba(163,230,53,.45);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
+.tip{background:rgba(30,58,138,.08);border:1px dashed rgba(30,58,138,.45);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
 .gap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
 .gap b{display:block;margin-bottom:8px}.gap .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .gap input{padding:10px 12px;font-size:15px}
 .acts{display:grid;gap:10px;margin:14px 0}
 .act{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;width:100%;color:var(--txt);text-decoration:none}
 .act b{display:block}.act span{font-size:13px;color:var(--mut)}
-.act i{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(163,230,53,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
+.act i{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(30,58,138,.14);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800;font-size:12px}
 .chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:8px 4px 0}
 .chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
 .chart i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--lime);min-height:3px}
 .ed{display:flex;gap:8px;align-items:center;margin:8px 0}
-.ed input{flex:1}.ed button{flex:none;width:44px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;cursor:pointer;font-weight:800}
-.ed button.c[aria-pressed=true]{background:var(--warn);color:#111311;border-color:var(--warn)}
+.ed input{flex:1}.ed button{flex:none;width:44px;height:46px;border-radius:12px;border:1px solid rgba(12,26,58,.18);background:transparent;cursor:pointer;font-weight:800}
+.ed button.c[aria-pressed=true]{background:var(--warn);color:#111827;border-color:var(--warn)}
 .link{background:none;border:0;color:var(--lime);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px}
-.cta{display:block;text-align:center;margin:26px 0 0;padding:16px;border-radius:16px;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.07);color:var(--txt);text-decoration:none}
+.cta{display:block;text-align:center;margin:26px 0 0;padding:16px;border-radius:16px;border:1px solid rgba(30,58,138,.35);background:rgba(30,58,138,.07);color:var(--txt);text-decoration:none}
 .cta b{color:var(--lime)}
 footer{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0}footer a{color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--lime);color:#111311;font-weight:700;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--lime);color:#FFFFFF;font-weight:700;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .empty{text-align:center;color:var(--mut);padding:18px}
 [hidden]{display:none!important}
@@ -182,7 +182,7 @@ function home(){const a=$('#app');const st=streak();const td=D.runs.filter(r=>r.
  const avg=(()=>{const r=D.runs.slice(-10);return r.length?Math.round(r.reduce((s,x)=>s+x.pct,0)/r.length)+'%':'-';})();
  let h='<div class="eyebrow">Free tool by Samvid</div><h1>'+(D.lists.length?'Today\'s checks':'A checklist for anything.')+'</h1>';
  if(!D.lists.length)h+='<p class="lead">Type what you want to check. Shop opening, kitchen hygiene, car before a trip, morning routine. Anything.</p>';
- h+='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9ADA6" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="q" placeholder="What do you want to check?" autocomplete="off"></div>';
+ h+='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="q" placeholder="What do you want to check?" autocomplete="off"></div>';
  if(D.lists.length){h+='<div class="stats"><div class="st"><b>'+st+'</b><span>Day streak</span></div><div class="st"><b>'+td+'</b><span>Done today</span></div><div class="st"><b>'+avg+'</b><span>Recent score</span></div></div>';
   const ls=D.lists.slice().sort((x,y)=>dueToday(y)-dueToday(x));
   ls.forEach(l=>{const r=lastRun(l.id),due=dueToday(l),doneT=r&&r.date===today();
@@ -200,8 +200,8 @@ function home(){const a=$('#app');const st=streak();const td=D.runs.filter(r=>r.
 function addLib(x,custom){const l={id:uid(),n:x.n,f:x.f||'daily',items:x.items.map(i=>({t:i.t,crit:!!i.crit,sec:i.sec||''})),made:today()};D.lists.push(l);save();toast('Added. You can edit it anytime.');go({view:'edit',id:l.id,fresh:true});}
 
 function pick(){const a=$('#app');const q=V.q||'';const g=V.g||'';
- let h='<h1 style="margin-top:18px">'+(q?'Checklists for "'+esc(q)+'"':'Choose a checklist')+'</h1><div class="search" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9ADA6" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="q" placeholder="Type anything: bakery, wedding, car..." value="'+esc(q)+'" autocomplete="off"></div>';
- if(q){const b=build(q);h+='<button class="li" id="mk" style="border-color:rgba(163,230,53,.5)"><span class="ic">NEW</span><span class="tx"><b>Make "'+esc(b.n)+'"</b><span>A starting list of '+b.items.length+' checks. Edit it to fit you.</span></span><span class="go">Make</span></button>';
+ let h='<h1 style="margin-top:18px">'+(q?'Checklists for "'+esc(q)+'"':'Choose a checklist')+'</h1><div class="search" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="q" placeholder="Type anything: bakery, wedding, car..." value="'+esc(q)+'" autocomplete="off"></div>';
+ if(q){const b=build(q);h+='<button class="li" id="mk" style="border-color:rgba(30,58,138,.5)"><span class="ic">NEW</span><span class="tx"><b>Make "'+esc(b.n)+'"</b><span>A starting list of '+b.items.length+' checks. Edit it to fit you.</span></span><span class="go">Make</span></button>';
   const res=search(q);if(res.length)h+='<div class="sec">Ready-made matches</div>'+res.map(libRow).join('');}
  else{h+='<div class="chips" style="margin-top:12px">'+['All'].concat(GROUPS).map(x=>'<button class="chip" data-g="'+x+'" aria-pressed="'+((g||'All')===x)+'">'+x+'</button>').join('')+'</div>'+LIB.filter(x=>!g||g==='All'||x.g===g).map(libRow).join('');}
  h+='<button class="li" id="blank"><span class="ic">+</span><span class="tx"><b>Start from blank</b><span>Write your own checks</span></span><span class="go">Open</span></button>';

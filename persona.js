@@ -76,21 +76,21 @@
   var free = document.getElementById('free'), heroSec = hero.closest('section'), freeNext = free ? free.nextElementSibling : null;
 
   var st = document.createElement('style');
-  st.textContent = '.svfor{margin-top:24px;background:#1B1E1B;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;max-width:620px}'
+  st.textContent = '.svfor{margin-top:24px;background:#F4F6FB;border:1px solid rgba(12,26,58,.12);border-radius:20px;padding:18px;max-width:620px}'
    + '.svfor b{display:block;font:800 18px "Plus Jakarta Sans",Inter,system-ui,sans-serif;margin-bottom:12px}'
-   + '.svfor .ch{display:flex;flex-wrap:wrap;gap:8px}.svfor button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#F4F4F0;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer}'
-   + '@media(max-width:699px){.svfor .ch{display:grid;grid-template-columns:1fr 1fr}.svfor button{border-radius:14px;padding:8px 12px;text-align:left;font-size:14px;line-height:1.3}}.svfor button:hover{border-color:#A3E635}.svfor-on{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#A9ADA6}'
-   + '.svfor-on b{color:#C8F27A}.svfor-on button{background:none;border:0;color:#A3E635;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}'
-   + '.ft.best{border-color:rgba(163,230,53,.55);background:linear-gradient(160deg,rgba(163,230,53,.12),#1B1E1B 60%)}.ft .bf{align-self:flex-start;font:700 11px Inter,sans-serif;background:#111311;color:#A3E635;border:1px solid rgba(163,230,53,.5);padding:3px 9px;border-radius:99px}';
+   + '.svfor .ch{display:flex;flex-wrap:wrap;gap:8px}.svfor button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(12,26,58,.2);background:transparent;color:#111827;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer}'
+   + '@media(max-width:699px){.svfor .ch{display:grid;grid-template-columns:1fr 1fr}.svfor button{border-radius:14px;padding:8px 12px;text-align:left;font-size:14px;line-height:1.3}}.svfor button:hover{border-color:#1E3A8A}.svfor-on{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#4B5563}'
+   + '.svfor-on b{color:#1E3A8A}.svfor-on button{background:none;border:0;color:#1E3A8A;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}'
+   + '.ft.best{border-color:rgba(30,58,138,.55);background:linear-gradient(160deg,rgba(30,58,138,.12),#F4F6FB 60%)}.ft .bf{align-self:flex-start;font:700 11px Inter,sans-serif;background:#FFFFFF;color:#1E3A8A;border:1px solid rgba(30,58,138,.5);padding:3px 9px;border-radius:99px}';
   st.textContent += '.svsw{margin-top:20px;position:relative;display:inline-block;max-width:100%}'
-   + '.svsw .pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 8px 0 16px;border-radius:99px;background:#1B1E1B;border:1px solid rgba(255,255,255,.14);color:#A9ADA6;font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s}'
-   + '.svsw .pill:hover,.svsw.open .pill{border-color:rgba(163,230,53,.6)}.svsw .pill b{color:#F4F4F0;font-weight:700}'
-   + '.svsw .pill i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#A3E635;color:#111311;font-style:normal;transition:transform .25s}.svsw.open .pill i{transform:rotate(180deg)}'
-   + '.svsw .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:40;width:min(440px,calc(100vw - 40px));padding:8px;border-radius:18px;background:#1B1E1B;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;grid-template-columns:1fr 1fr;gap:4px}'
+   + '.svsw .pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 8px 0 16px;border-radius:99px;background:#F4F6FB;border:1px solid rgba(12,26,58,.14);color:#4B5563;font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s}'
+   + '.svsw .pill:hover,.svsw.open .pill{border-color:rgba(30,58,138,.6)}.svsw .pill b{color:#111827;font-weight:700}'
+   + '.svsw .pill i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1E3A8A;color:#FFFFFF;font-style:normal;transition:transform .25s}.svsw.open .pill i{transform:rotate(180deg)}'
+   + '.svsw .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:40;width:min(440px,calc(100vw - 40px));padding:8px;border-radius:18px;background:#F4F6FB;border:1px solid rgba(12,26,58,.14);box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;grid-template-columns:1fr 1fr;gap:4px}'
    + '.svsw.open .menu{display:grid;animation:svIn .18s ease}@keyframes svIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'
    + '.svsw .menu button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:0;background:transparent;color:#D6DAD2;font:600 14px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}'
-   + '.svsw .menu button:hover{background:rgba(255,255,255,.06);color:#fff}.svsw .menu button[aria-checked=true]{background:rgba(163,230,53,.12);color:#C8F27A}'
-   + '.svsw .menu svg{flex:none;width:20px;height:20px}.svsw .pill:focus-visible,.svsw .menu button:focus-visible{outline:2px solid #A3E635;outline-offset:2px}'
+   + '.svsw .menu button:hover{background:rgba(12,26,58,.06);color:#fff}.svsw .menu button[aria-checked=true]{background:rgba(30,58,138,.12);color:#1E3A8A}'
+   + '.svsw .menu svg{flex:none;width:20px;height:20px}.svsw .pill:focus-visible,.svsw .menu button:focus-visible{outline:2px solid #1E3A8A;outline-offset:2px}'
    + '@media(max-width:420px){.svsw .menu{grid-template-columns:1fr}}';
   document.head.appendChild(st);
 
@@ -102,10 +102,10 @@
     if (!P[k]) k = DEF;
     var p = P[k];
     bar.className = 'svsw';
-    hero.innerHTML = p.h1.replace('<span>', '<span style="color:#A3E635">');
+    hero.innerHTML = p.h1.replace('<span>', '<span style="color:#1E3A8A">');
     anchor.innerHTML = p.sub;
-    if (btns) btns.innerHTML = '<a href="' + p.a1[1] + '"' + (/^https/.test(p.a1[1]) ? ' target="_blank" rel="noopener"' : '') + ' style="background:#A3E635;color:#111311;text-decoration:none;font-weight:700;font-size:16px;padding:16px 26px;border-radius:12px">' + p.a1[0] + '</a>'
-      + '<a href="' + p.a2[1] + '" style="border:1px solid rgba(255,255,255,0.22);color:#F4F4F0;text-decoration:none;font-weight:600;font-size:16px;padding:16px 26px;border-radius:12px">' + p.a2[0] + '</a>';
+    if (btns) btns.innerHTML = '<a href="' + p.a1[1] + '"' + (/^https/.test(p.a1[1]) ? ' target="_blank" rel="noopener"' : '') + ' style="background:#1E3A8A;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:16px 26px;border-radius:12px">' + p.a1[0] + '</a>'
+      + '<a href="' + p.a2[1] + '" style="border:1px solid rgba(12,26,58,0.22);color:#111827;text-decoration:none;font-weight:600;font-size:16px;padding:16px 26px;border-radius:12px">' + p.a2[0] + '</a>';
     var SV = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     bar.classList.remove('open');
     bar.innerHTML = '<button type="button" class="pill" aria-haspopup="true" aria-expanded="false">Showing for <b>' + p.short + '</b><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button>'
