@@ -129,7 +129,7 @@
       if (e.getBoundingClientRect().top < innerHeight * .92) return; // already on screen: never hide it
       e.style.setProperty('--sd', Math.min(p[1], 480) + 'ms'); e.classList.add('svr'); io.observe(e); });
     /* headline sheen on section titles */
-    document.querySelectorAll('section h2').forEach(function(h){ if (h.getBoundingClientRect().top > innerHeight * .9 && !h.querySelector('span,a')) { h.dataset.svh = 1; } });
+    document.querySelectorAll('section h2').forEach(function(h){ if (h.getBoundingClientRect().top > innerHeight * .9 && !h.querySelector('span,a')) { var c = getComputedStyle(h).color.match(/\d+/g) || [0,0,0]; if ((+c[0] + +c[1] + +c[2]) < 450) h.dataset.svh = 1; } });
   }
   var ioH = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var h = e.target; if (h.childElementCount === 0 && !h.querySelector('.svh')) h.innerHTML = '<span class="svh">' + h.innerHTML + '</span>'; ioH.unobserve(h); } }); }, { threshold: .6 }) : null;
 
