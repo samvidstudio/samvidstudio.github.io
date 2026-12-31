@@ -16,7 +16,7 @@
   var css = ''
   + '.svlm{display:block;flex:none;overflow:visible}'
   + '.svlm .bg{transform-origin:50% 50%;transform-box:fill-box}'
-  + '.svlm .s{fill:#12191C;stroke:#12191C;stroke-width:6;stroke-linejoin:round}'
+  + '.svlm .s{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:6;stroke-linejoin:round}'
   + '.svlm .dot{fill:#A3E635;transform-origin:403px 374px}'
   + '.svlm.idle .dot{animation:svdotglow 4.5s ease-in-out 1s infinite}'
   + '@keyframes svdotglow{0%,100%{filter:none;transform:scale(1)}50%{filter:drop-shadow(0 0 22px rgba(14,124,128,.9));transform:scale(1.12)}}'
