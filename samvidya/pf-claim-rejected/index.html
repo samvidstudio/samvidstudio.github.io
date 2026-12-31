@@ -6,59 +6,19 @@
 <meta name="theme-color" content="#0C1A3A">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <script src="/stats.js" defer></script>
-<style>
-:root{--bg:#fff;--ink:#111827;--dim:#4B5563;--navy:#1E3A8A;--night:#0C1A3A;--sun:#FBBF24;--card:#F4F6FB;--line:#E3E8F2}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-a{color:var(--navy)}
-.w{max-width:860px;margin:0 auto;padding:0 20px}
-header .w{display:flex;align-items:center;gap:10px;padding-top:20px;padding-bottom:20px;font-size:14px;color:var(--dim)}
-header b{font:800 16px 'Plus Jakarta Sans',sans-serif;letter-spacing:4px;color:var(--ink);margin-right:auto}
-header a{color:var(--dim)}
-h1{font:800 clamp(32px,6vw,48px)/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.2px;margin:10px 0 10px}
-h1 span{color:var(--navy)}
-.lead{color:var(--dim);font-size:17px;margin:0 0 16px}
-.kick{color:var(--navy);font-weight:700;font-size:13px}
-.free{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.free span{font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
-.tip{background:#FEF3C7;border:1px solid #FDE68A;border-radius:16px;padding:14px 16px;font-size:15px;margin-bottom:22px}
-.tip b{color:#92400E}
-.q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 10px 28px -16px rgba(12,26,58,.18)}
-.q h3{font:800 18px/1.3 'Plus Jakarta Sans',sans-serif;margin:0 0 4px}
-.q p{margin:0 0 12px;font-size:14.5px;color:var(--dim)}
-.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--night);color:#fff;font:800 13px Inter;margin-right:8px;vertical-align:2px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
-.opts button:hover{border-color:var(--navy)}
-.opts button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.go{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 30px}
-.btn{min-height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--navy);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
-.btn2{min-height:50px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
-#res{display:none}
-#res h2{font:800 26px 'Plus Jakarta Sans',sans-serif;margin:0 0 6px}
-.fix{border-radius:20px;padding:20px;margin-bottom:14px;background:var(--card);border:1px solid var(--line)}
-.fix.top{background:var(--night);color:#fff;border-color:var(--night)}
-.fix.top p,.fix.top li{color:#D6DEF0}.fix.top a{color:var(--sun)}
-.fix h3{font:800 18px/1.3 'Plus Jakarta Sans',sans-serif;margin:0 0 6px}
-.fix p{margin:0 0 8px;font-size:15px;color:var(--dim)}
-.fix ol{margin:6px 0 10px;padding-left:20px;font-size:15px}
-.fix li{margin:4px 0}
-.src{font-size:13.5px;font-weight:700}
-.ok{border-radius:20px;padding:20px;background:#ECFDF3;border:1px solid #ABEFC6;margin-bottom:14px}
-.ok h3{margin:0 0 6px;font:800 18px 'Plus Jakarta Sans',sans-serif;color:#067647}
-.note{font-size:13.5px;color:var(--dim);background:var(--card);border-radius:14px;padding:14px 16px;margin:24px 0}
-footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;font-size:13px;color:var(--dim)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head>
+<link rel="stylesheet" href="../guide.css"></head>
 <body>
-<header><div class="w"><b>SAMVID</b><a href="../../">Home</a>&nbsp;/&nbsp;<a href="../">Samvidya</a></div></header>
-<main class="w">
+<div class="hero"><header><div class="w"><b><i></i>SAMVID</b><a href="../../">Home</a>&nbsp;/&nbsp;<a href="../">Samvidya</a></div></header>
+<div class="w">
 <div class="kick">SAMVIDYA &middot; PF HELP</div>
 <h1>PF claim rejected? <span>Find the exact fix.</span></h1>
-<p class="lead">Answer 5 quick questions. You get the likely reason and the steps to fix it, with links to the official EPFO pages.</p>
+<p class="lead">Answer 6 quick questions. You get the likely reason and the steps to fix it, with links to the official EPFO pages.</p>
 <div class="free"><span>Free</span><span>No sign up</span><span>Nothing is saved</span><span>2 minutes</span></div>
+</div></div>
+<main class="w">
 <div class="tip"><b>First, read the remark.</b> On the EPFO member portal, open Track Claim Status. The rejection remark names the exact reason. Then use the questions below to fix it.</div>
 
+<div class="prog"><span id="pc">0 of 6 answered</span><div class="bar"><i id="pb"></i></div></div>
 <div id="qs"></div>
 <div class="go"><button class="btn" id="check">Show my fixes</button><button class="btn2" id="reset">Start again</button></div>
 
@@ -67,13 +27,14 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;font
 <div class="note"><b>EPFO services are free.</b> You do not need an agent or a cyber cafe to fix your KYC, mark exit or file a claim. Never share your UAN password or OTP with anyone.<br><br>
 General information, not legal advice, and not a government website. Rules and portal menus can change, so always confirm on the official links. Last checked 31 Dec 2026.</div>
 
-<h2 style="font:800 20px 'Plus Jakarta Sans',sans-serif">Official sources</h2>
-<p style="font-size:14.5px;color:var(--dim)">
-<a href="https://unifiedportal-mem.epfindia.gov.in/memberinterface/" target="_blank" rel="noopener">EPFO Member Portal</a> (KYC, Mark Exit, Joint Declaration, Track Claim Status) &middot;
-<a href="https://www.epfindia.gov.in/site_en/FAQ.php" target="_blank" rel="noopener">EPFO FAQs</a> &middot;
-<a href="https://www.epfindia.gov.in/site_docs/PDFs/MiscPDFs/OCS_FAQ_Eligibility_102017.pdf" target="_blank" rel="noopener">EPFO online claim eligibility (PDF)</a> &middot;
-<a href="https://passbook.epfindia.gov.in" target="_blank" rel="noopener">EPF Passbook</a> &middot;
-<a href="https://epfigms.gov.in" target="_blank" rel="noopener">EPFiGMS grievance portal</a></p>
+<a class="also" href="../uan-kyc-fix/"><span>Fix your KYC first<small>UAN, Aadhaar, bank, name and PAN, step by step</small></span></a>
+<section class="sources"><h2>Official sources</h2>
+<p class="src">
+<a href="https://unifiedportal-mem.epfindia.gov.in/memberinterface/" target="_blank" rel="noopener">EPFO Member Portal</a> (KYC, Mark Exit, Joint Declaration, Track Claim Status)
+<a href="https://www.epfindia.gov.in/site_en/FAQ.php" target="_blank" rel="noopener">EPFO FAQs</a>
+<a href="https://www.epfindia.gov.in/site_docs/PDFs/MiscPDFs/OCS_FAQ_Eligibility_102017.pdf" target="_blank" rel="noopener">EPFO online claim eligibility (PDF)</a>
+<a href="https://passbook.epfindia.gov.in" target="_blank" rel="noopener">EPF Passbook</a>
+<a href="https://epfigms.gov.in" target="_blank" rel="noopener">EPFiGMS grievance portal</a></p></section>
 </main>
 <footer><div class="w">&copy; Samvid &middot; samvidstudio.com &middot; <a href="../">More on Samvidya</a></div></footer>
 <script>
@@ -90,10 +51,11 @@ const A={};
 const qs=document.getElementById('qs');
 qs.innerHTML=Q.map((x,i)=>`<div class="q" id="q-${x.id}"><h3><span class="n">${i+1}</span>${x.q}</h3><p>${x.h}</p><div class="opts">${x.o.map(o=>`<button type="button" data-q="${x.id}">${o}</button>`).join('')}</div></div>`).join('');
 qs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A[b.dataset.q]=b.textContent;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
- document.getElementById('q-exit').style.display=A.job==='No, still working'?'none':'';});
+ document.getElementById('q-exit').style.display=A.job==='No, still working'?'none':'';b.closest('.q').classList.add('done');prog();});
+function prog(){const vis=Q.filter(x=>!(x.id==='exit'&&A.job==='No, still working'));const d=vis.filter(x=>A[x.id]).length;document.getElementById('pc').textContent=d+' of '+vis.length+' answered';document.getElementById('pb').style.width=(d/vis.length*100)+'%';}
 const F={
 name:{t:'Correct your name, date of birth or gender',p:'A mismatch with Aadhaar is one of the most common reasons for rejection.',s:['Log in to the EPFO Member Portal.','Open Manage, then the option to modify basic details (Joint Declaration).','Enter the details exactly as in your Aadhaar and submit.','If asked, your employer approves it, then EPFO updates it. Wait until it shows as updated before filing a new claim.'],l:[[P,'EPFO Member Portal']]},
-kyc:{t:'Complete and verify your KYC and bank details',p:'Online claims need Aadhaar, bank account and IFSC seeded and verified. After bank mergers, an old IFSC can make the payment fail.',s:['Log in to the EPFO Member Portal and open Manage, then KYC.','Add or update your bank account and the current IFSC. Use an active savings account in your own name.','Check that Aadhaar is linked and verified, and add PAN.','Wait until the status shows verified, then file a fresh claim.'],l:[[P,'EPFO Member Portal'],['https://www.epfindia.gov.in/site_docs/PDFs/MiscPDFs/OCS_FAQ_Eligibility_102017.pdf','EPFO online claim eligibility (PDF)']]},
+kyc:{t:'Complete and verify your KYC and bank details',p:'Online claims need Aadhaar, bank account and IFSC seeded and verified. After bank mergers, an old IFSC can make the payment fail.',s:['Log in to the EPFO Member Portal and open Manage, then KYC.','Add or update your bank account and the current IFSC. Use an active savings account in your own name.','Check that Aadhaar is linked and verified, and add PAN.','Wait until the status shows verified, then file a fresh claim.'],l:[[P,'EPFO Member Portal'],['https://www.epfindia.gov.in/site_docs/PDFs/MiscPDFs/OCS_FAQ_Eligibility_102017.pdf','EPFO online claim eligibility (PDF)'],['../uan-kyc-fix/','Samvidya UAN and KYC guide']]},
 exit:{t:'Get the date of exit recorded',p:'Without a date of exit, EPFO treats you as still employed, so a full withdrawal is rejected.',s:['Ask your old employer to update your date of exit.','If they have not done it two months after you left, you can do it yourself: Member Portal, Manage, then Mark Exit.','Select the old PF account, enter the date and reason of exit, and submit.','If the date shown is wrong, correct it through Joint Declaration.'],l:[['https://www.epfindia.gov.in/site_en/FAQ.php','EPFO FAQs (questions 186 and 230)'],[P,'EPFO Member Portal']]},
 working:{t:'Full withdrawal is not possible while you work there',p:'Form 19 (full withdrawal) is for after you leave the job. Filing it while still employed leads to rejection.',s:['If you need money now, check if you qualify for a partial withdrawal or advance (Form 31). The portal shows only the options you are eligible for.','Choose the right purpose and file Form 31 instead.'],l:[['https://www.epfindia.gov.in/site_docs/PDFs/MiscPDFs/OCS_FAQ_Eligibility_102017.pdf','EPFO online claim eligibility (PDF)']]},
 form:{t:'Check that you used the right claim form',p:'The wrong form, or a form you are not yet eligible for, is a common reason for rejection.',s:['Form 19: full PF withdrawal after leaving the job.','Form 31: partial withdrawal or advance, for allowed purposes.','Form 10C: pension withdrawal, for service of less than 10 years.','In the portal, use the claim option it offers for your account. It shows only what you are eligible for.'],l:[['https://www.epfindia.gov.in/site_docs/PDFs/MiscPDFs/OCS_FAQ_Eligibility_102017.pdf','EPFO online claim eligibility (PDF)']]},
@@ -113,7 +75,7 @@ document.getElementById('check').onclick=()=>{
  (out.length?out.map((f,i)=>card(f,i===0)).join(''):`<div class="ok"><h3>No common problem found</h3><p style="margin:0">Read the exact remark in Track Claim Status. If it is still unclear, raise a grievance on the official EPFiGMS portal. It is free.</p></div>`)+
  `<div class="fix"><h3>Still stuck?</h3><p>Raise a free grievance on the official portal with your UAN and the rejection remark.</p><div class="src">Official: <a href="https://epfigms.gov.in" target="_blank" rel="noopener">EPFiGMS grievance portal</a></div></div>`;
  r.scrollIntoView({behavior:'smooth',block:'start'});};
-document.getElementById('reset').onclick=()=>{for(const k in A)delete A[k];qs.querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));document.getElementById('q-exit').style.display='';const r=document.getElementById('res');r.style.display='none';r.innerHTML='';scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('reset').onclick=()=>{for(const k in A)delete A[k];qs.querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));qs.querySelectorAll('.q.done').forEach(q=>q.classList.remove('done'));prog();document.getElementById('q-exit').style.display='';const r=document.getElementById('res');r.style.display='none';r.innerHTML='';scrollTo({top:0,behavior:'smooth'});};
 }
 </script>
 </body></html>
