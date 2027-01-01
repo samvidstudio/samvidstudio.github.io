@@ -12,8 +12,7 @@ a{color:var(--navy)}
 .hero>*{position:relative;z-index:1}
 header .w{display:flex;align-items:center;gap:10px;padding-top:20px;padding-bottom:26px;font-size:14px}
 header b{font:800 16px 'Plus Jakarta Sans',sans-serif;letter-spacing:4px;margin-right:auto;display:flex;align-items:center;gap:8px}
-header b i{width:22px;height:22px;border-radius:7px;background:#0C1A3A;border:1px solid rgba(255,255,255,.18);position:relative;display:inline-block}
-header b i::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--sun);right:3px;top:3px}
+header b i{width:32px;height:32px;border-radius:8px;background:#0C1A3A url(/logo.png) center/cover no-repeat;border:1px solid rgba(255,255,255,.24);display:inline-block;flex:none}
 header a{color:#C7D2EA;text-decoration:none}
 header a:hover{color:#fff}
 .kick{display:inline-flex;align-items:center;gap:8px;color:var(--sun);font-weight:700;font-size:12.5px;letter-spacing:1.2px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.28);padding:5px 12px;border-radius:99px}
